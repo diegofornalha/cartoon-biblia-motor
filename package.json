@@ -1,6 +1,6 @@
 {
   "name": "meu-bot-video-biblia",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Vídeo bíblico: histórias em vídeo vertical no estilo Cartoon 3D, presas ao tempo de cada palavra da narração (módulo do meu-bot, também roda pelo terminal).",
   "license": "MIT",
   "private": true,
@@ -9,7 +9,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test tests/lib.test.mjs tests/tools.test.mjs tests/modulos.test.mjs tests/estudio.test.mjs",
+    "test": "node --test tests/lib.test.mjs tests/tools.test.mjs tests/modulos.test.mjs tests/estudio.test.mjs tests/tema.test.mjs",
     "test:integracao": "node --test tests/integracao.test.mjs",
     "audit": "node tools/audit.mjs",
     "med": "node tools/med.mjs",

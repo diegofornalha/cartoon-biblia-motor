@@ -11,6 +11,8 @@ do repositório, `lib`, `tools`, `vendor`, `modelo`, `exemplos`, `CONTRATO.md`, 
 links para dentro dela, para quem usa pelo terminal.
 - `video-biblia/server.mjs` + `estudio/` + `ui/` — o Estúdio (a página do módulo); `instalar.sh`, `desinstalar.sh`,
   `testar.sh`, `config.sh` (ID e PORTA), `preparar-lemo.sh`, `voz.py` (tempos sem o JSON) e `CHANGELOG.md`.
+  A página tem tema claro (padrão) e escuro por `prefers-color-scheme`, que o app faz seguir o tema escolhido nele;
+  toda cor mora nas variáveis do começo de `ui/estilo.css` (`tests/tema.test.mjs` reprova cor fixa e contraste abaixo de AA).
 - `modulos.json` — a ficha do módulo para o meu-bot. `ferramentas/checar.sh` — a prova do repositório (`erros: 0`).
 - `lib/` — a biblioteca única: palco, céu e ambientes, cenário, elenco (cartões), braços e poses, rostos, câmera,
   adereços, efeitos de luz, a linha do tempo (`timeline.js`) e a auditoria com o contrato da página (`audit-page.js`).
