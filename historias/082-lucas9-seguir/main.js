@@ -1239,7 +1239,7 @@ function gesto(Bp, k) { k = clamp(k); const o = { ...SOLTO_O }, pb = _angPad(Bp)
     let qx = sd < 0 ? Math.min(252, E[0] + 112) : Math.max(348, E[0] - 112), qy = E[1] - Math.sqrt(Math.max(0, 14400 - (qx - E[0]) ** 2));
     if (Bh[1] < 640 && Bh[1] > qy) { qy = Bh[1]; qx = E[0] - sd * Math.sqrt(Math.max(0, 14400 - (qy - E[1]) ** 2)); qx = sd > 0 ? Math.max(qx, 306) : Math.min(qx, 294); }   // [082 revisão 2] a mão sobe só até a altura do destino (nunca passa pela barba/ombro antes do peito)
     const f1 = Math.atan2(qx - E[0], qy - E[1]);
-    const P1 = { ...SOLTO_O, ...angDe(sd, a1, f1) }, q1 = 0.18;   // [082 revisão] o antebraço sobe rápido (a mão cruza a barriga em ≤ 1 quadro)
+    const P1 = { ...SOLTO_O, ...angDe(sd, a1, f1) }, q1 = 0.12;   // [082 revisão] o antebraço sobe rápido (a mão cruza a barriga em ≤ 1 quadro)
     if (k < q1) { const u = sm(k / q1), H1p = [qx, qy]; Object.assign(o, ikRamo(sd, lerp(ba.mao[0], H1p[0], u), lerp(ba.mao[1], H1p[1], u), ramoDe(P1, sd))); }   // [082 revisão 3] a mão sobe em LINHA RETA rente à barriga (nunca passa da linha do meio), o cotovelo colado
     else { const q = sm((k - q1) / (1 - q1)), H1 = [qx, qy], r1 = ramoDe(P1, sd);
       Object.assign(o, ikRamo(sd, lerp(H1[0], Bh[0], q), lerp(H1[1], Bh[1], q), ramoDe(pb, sd))); } }   // [082 revisão 3] sempre em LINHA RETA, com o ramo do cotovelo do destino (o mesmo do caminho todo)
