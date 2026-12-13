@@ -264,12 +264,13 @@ function camaFarao(t, est, luzc) { const A = CAMA2D, key = JSON.stringify([+est.
   A.m.visible = true; A.m.position.set(CAMA.x + 0.2, 0.95, CAMA.z + 0.3); A.m.quaternion.copy(cam.quaternion); A.m.material.color.set(luzc); A.m.updateMatrixWorld(); }
 
 { add(scene, new THREE.Mesh(box(12, 0.06, 10), toon('#ffffff', { map: pisoTx('#8a7a6a', 'rgba(60,40,30,.4)', 4) })), QX, 0, 0, 0);
-  const paredeQ = textura('#34407a', g => { for (const [y, c] of [[60, '#e8b830'], [84, '#c0402a'], [430, '#e8b830']]) { g.fillStyle = c; g.fillRect(0, y, 512, 14); } g.fillStyle = 'rgba(232,184,48,.5)'; for (let i = 0; i < 8; i++) { g.beginPath(); g.ellipse(32 + i * 64, 470, 12, 22, 0, 0, 7); g.fill(); } }, 1);
+  const paredeQ = textura('#34407a', g => { g.strokeStyle = 'rgba(120,140,210,.22)'; g.lineWidth = 3; for (let i = 0; i < 9; i++) for (let j = 0; j < 7; j++) { const x = 28 + i * 58, y = 130 + j * 44; g.beginPath(); g.moveTo(x, y - 14); g.lineTo(x + 12, y); g.lineTo(x, y + 14); g.lineTo(x - 12, y); g.closePath(); g.stroke(); }   // [revisão 2] losangos sutis: a parede não fica chapada
+    for (const [y, c] of [[60, '#e8b830'], [84, '#c0402a'], [430, '#e8b830']]) { g.fillStyle = c; g.fillRect(0, y, 512, 14); } g.fillStyle = 'rgba(232,184,48,.5)'; for (let i = 0; i < 8; i++) { g.beginPath(); g.ellipse(32 + i * 64, 470, 12, 22, 0, 0, 7); g.fill(); } }, 1);
   add(scene, new THREE.Mesh(box(12, 5, 0.4), toon('#ffffff', { map: paredeQ })), QX, 2.5, -2.9, 0.04);
   for (const s of [-1, 1]) add(scene, new THREE.Mesh(box(0.4, 5, 6), toon('#2e3870')), QX + s * 4.6, 2.5, 0.0, 0.04);
-  add(scene, new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.3), new THREE.MeshBasicMaterial({ color: '#1e2a5a', fog: false })), QX + 1.9, 2.9, -2.68, 0);   // a janela (céu da noite)
-  add(scene, new THREE.Mesh(new THREE.CircleGeometry(0.17, 24), new THREE.MeshBasicMaterial({ color: '#fff4d0', fog: false })), QX + 2.1, 3.15, -2.66, 0);   // a lua, acesa desde o início
-  for (const [w, h, x, y] of [[1.16, 0.08, 0, 0.69], [1.16, 0.08, 0, -0.69], [0.08, 1.46, 0.54, 0], [0.08, 1.46, -0.54, 0]]) add(scene, new THREE.Mesh(box(w, h, 0.1), toon('#e8b830')), QX + 1.9 + x, 2.9 + y, -2.64, 0.01);
+  add(scene, new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.3), new THREE.MeshBasicMaterial({ color: '#1e2a5a', fog: false })), QX + 0.95, 2.45, -2.68, 0);   // a janela (céu da noite)
+  add(scene, new THREE.Mesh(new THREE.CircleGeometry(0.17, 24), new THREE.MeshBasicMaterial({ color: '#fff4d0', fog: false })), QX + 1.12, 2.68, -2.66, 0);   // a lua, acesa desde o início
+  for (const [w, h, x, y] of [[1.16, 0.08, 0, 0.69], [1.16, 0.08, 0, -0.69], [0.08, 1.46, 0.54, 0], [0.08, 1.46, -0.54, 0]]) add(scene, new THREE.Mesh(box(w, h, 0.1), toon('#e8b830')), QX + 0.95 + x, 2.45 + y, -2.64, 0.01);
   // [084 revisão] a cama 3D saiu: no quarto, a CAMA e o faraó são um desenho 2D (CAMA2D), visto do alto, com o tronco que se levanta
 }
 function elipG(rx, ry, rz, ws = 18, hs = 12) { const g = new THREE.SphereGeometry(1, ws, hs); g.scale(rx, ry, rz); return g; }
@@ -1175,6 +1176,15 @@ function auditoria() {
     // (G2 · regra 113) palavra de GRUPO: pelo menos n pessoas da lista à vista e inteiras no quadro
     if (_grupo) { let n = 0; for (const k of _grupo.ks) { if (!cards[k].m.visible) continue; let fora = false; for (const u of [80, 520]) for (const v of [150, 960]) { const Q = poseCartao(k, u, v), q = proj(Q.x, Q.y, Q.z); if (q[2] >= 1 || Math.abs(q[0]) > 1 || Math.abs(q[1]) > 1) fora = true; } if (!fora) n++; }
       if (n < _grupo.n) res.caixas.push(`GRUPO "${_grupo.nome}": só ${n} pessoas inteiras (< ${_grupo.n})`); }
+    // (H3 · revisão 2) MÃO NA CABEÇA DE OUTRO: a mão de um cartão a menos de 3% da largura do contorno da cabeça de OUTRO cartão (na tela) = ERRO (lê como afago/tapa)
+    for (const [k] of vis) { const po = _pose[k]; if (!po || !po.arms || po.luz) continue;
+      for (const sd of [-1, 1]) { const Hm = poseCartao(k, ...bracoPos(po.arms, sd).mao), a = proj(Hm.x, Hm.y, Hm.z); if (a[2] >= 1) continue;
+        for (const [o, oc] of vis) { if (o === k || (_pose[o] || {}).luz) continue; const F = rostoCartao(o), E = poseCartao(o, 450, 292), b = proj(F.x, F.y, F.z), e = proj(E.x, E.y, E.z);
+          const r = Math.hypot(e[0] - b[0], (e[1] - b[1]) * H / W) / 2, d = Math.hypot(a[0] - b[0], (a[1] - b[1]) * H / W) / 2, dz = cam.position.distanceTo(Hm) - cam.position.distanceTo(F);
+          if (d - r < 0.03)   /* NA TELA, seja qual for a profundidade: uma mão 2 m atrás ainda parece pousada na cabeça */ { res.caixas.push(`MÃO de ${k} na cabeça de ${o} (${((d - r) * 100).toFixed(1)}% do contorno)`); break; } } } }
+    // (V2 · revisão 2) DEVORAR: a cabeça de uma magra DENTRO da caixa projetada de uma gorda ainda à vista (s > 0,2) = ERRO
+    if (_devora) for (const m of VM) { if (!visivel(m)) continue; const h = m.userData.cab.getWorldPosition(new THREE.Vector3()), q = proj(h.x, h.y, h.z);
+      for (const g of VG) { if (!visivel(g) || g.scale.x < 0.2 * ESC_VACA) continue; const b = caixaTela([g]); if (b && q[0] > b.x0 && q[0] < b.x1 && q[1] > b.y0 && q[1] < b.y1) { res.caixas.push('MAGRA sobre uma GORDA ainda à vista (parece ataque)'); break; } } }
     // (L1 · troca de roupa sem nudez) no instante da troca (72,2 ± 0,2 s) o LENÇOL cobre José do peito aos joelhos (topo ≥ 1,10 m, base ≤ 0,5 m, as duas bordas fora do corpo)
     if (_cena.startsWith('23') && Math.abs(_t - 72.2) < 0.2) { if (!LENCOL.m.visible) res.caixas.push('TROCA DE ROUPA À VISTA (sem o lençol)'); else { const b = new THREE.Box3().setFromObject(LENCOL.m), J = cards[_foco[0]].m.position;
       if (b.max.y < 1.1 || b.min.y > 0.5 || b.min.x > J.x - 0.3 || b.max.x < J.x + 0.3) res.caixas.push(`TROCA DE ROUPA À VISTA (o lençol não cobre: y ${b.min.y.toFixed(2)}–${b.max.y.toFixed(2)})`); } }
@@ -1452,7 +1462,7 @@ function render(t) {
     _cena = '04 magras'; _fora = true; sonho();
     amb('sonho');
     const al = [NX, 0.0, 5.7];
-    camMove(t, 10.95, 12.45, [NX, 14.5, 15.4], [NX, 14.2, 15.0], al, al, 40);   // [084 revisão] de 3/4, alto: as 14 vacas inteiras e contáveis
+    camMove(t, 10.95, 12.45, [NX, 9.0, 17.6], [NX, 8.8, 17.2], al, al, 40);   // [084 revisão 2] mais baixo (40°): as magras se leem como vacas   // [084 revisão] de 3/4, alto: as 14 vacas inteiras e contáveis
     VG.forEach((v, i) => poeVaca(v, NX + VG_POS[i][0], 0, VG_POS[i][1], VG_RY[i], 0));
     VM.forEach((v, i) => poeVaca(v, NX + VM_POS[i][0], VM_POS[i][1] < 2.45 ? RIO.y - 0.05 : 0, VM_POS[i][1], VM_RY[i], 0.15 * Math.sin(t * 2 + i)));
     if (t < 11.76) { contaVacas(VG, 'vacas gordas'); contaVacas(VM, 'vacas magras'); }
@@ -1464,14 +1474,15 @@ function render(t) {
     const al = [NX - 0.05, 0.2, 5.6];
     camMove(t, 12.45, 15.05, [NX + 2.6, 10.4, 19.0], [NX + 2.5, 10.2, 18.6], al, al, 38);
     const devs = [];
-    VM.forEach((v, i) => { const A = VM_POS[i], Bp = VG_POS[i], k = ease(t, 12.75 + i * 0.07, 13.75 + i * 0.07), x = NX + lerp(A[0], Bp[0], k), z = lerp(A[1], Bp[1] - 1.3, k);
-      const ry = k > 0 && k < 1 ? Math.atan2(-((Bp[1] - 1.3) - A[1]), Bp[0] - A[0]) : k >= 1 ? VG_RY[i] : VM_RY[i];
+    // [084 revisão 2] as GORDAS somem no brilho primeiro (13,25–13,95); as magras só então avançam e param ~1 m do lugar de cada gorda, de lado (nunca por cima)
+    VG.forEach((v, i) => { const s = 1 - ease(t, 13.25 + i * 0.05, 13.65 + i * 0.05); poeVaca(v, NX + VG_POS[i][0], 0, VG_POS[i][1], VG_RY[i], 0, s);
+      if (s > 0.02 && s < 0.98) for (let q = 0; q < 3; q++) glow(NX + VG_POS[i][0] + (q - 1) * 0.25, 0.55 + 0.2 * q, VG_POS[i][1], 0.45, 0.5 * (1 - s)); });
+    const ORD = [0, 4, 3, 6, 1, 5, 2];   // cada magra vai para a gorda na MESMA ordem da esquerda para a direita (os caminhos não se cruzam)
+    VM.forEach((v, i) => { const j = ORD[i], A = VM_POS[i], Bp = [VG_POS[j][0] + (i % 2 ? 0.45 : -0.45), VG_POS[j][1] - 0.85], k = ease(t, 13.7 + i * 0.04, 14.6 + i * 0.04), x = NX + lerp(A[0], Bp[0], k), z = lerp(A[1], Bp[1], k);
+      const ry = k > 0 && k < 1 ? Math.atan2(-(Bp[1] - A[1]), Bp[0] - A[0]) : k >= 1 ? VG_RY[j] : VM_RY[i];
       poeVaca(v, x, A[1] < 2.45 ? lerp(RIO.y - 0.05, 0, clamp(k * 3)) : 0, z, ry, k * 9); });
-    const cabs = VM.filter(m => m.visible).map(m => m.userData.cab.getWorldPosition(new THREE.Vector3()));
-    VG.forEach((v, i) => { const C = V3(NX + VG_POS[i][0], 0.62, VG_POS[i][1]), dmin = Math.min(9, ...cabs.map(h => h.distanceTo(C))), s = Math.min(1 - ease(t, 13.2 + i * 0.09, 13.7 + i * 0.09), clamp((dmin - 0.62) / 0.5)); poeVaca(v, NX + VG_POS[i][0], 0, VG_POS[i][1], VG_RY[i], 0, s);
-      if (s > 0.02 && s < 0.98) for (let q = 0; q < 3; q++) glow(NX + VG_POS[i][0] + (q - 1) * 0.25, 0.55 + 0.2 * q, VG_POS[i][1], 0.45, 0.5 * (1 - s)); devs.push([v, s]); });
     _devora = { magras: VM, gordas: VG };
-    if (t > 14.5) contaVacas(VM, 'vacas magras');
+    if (t > 14.75) contaVacas(VM, 'vacas magras');
   } else if (t < 16.50) {
     // ——— 06 · "aí ele dorme de novo": o faraó, na cama, fecha os olhos e a cabeça cai devagar ———
     _cena = '06 dorme'; _foco = []; _alt = 0; _fora = false; _insert = true;   // o faraó se DEITA de novo (o tronco desce até o travesseiro) e fecha os olhos
@@ -1513,7 +1524,7 @@ const SILO2 = { x: GX + 0.35, z: -3.6, r: 0.85 };
   add(scene, new THREE.Mesh(new THREE.SphereGeometry(SILO2.r, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), toon('#c89a62')), SILO2.x, 2.1, SILO2.z, 0.05);
   add(scene, new THREE.Mesh(box(0.62, 1.15, 0.06), new THREE.MeshBasicMaterial({ color: '#3a2620' })), SILO2.x, 0.58, SILO2.z + SILO2.r * 1.02, 0); }
 // a BANCADA de pedra (à esquerda do servo, nunca entre a câmera e ele: regra 167) com os 5 sacos
-const BANC = { x0: GX - 2.05, x1: GX - 0.0, z: -1.15, h: 0.68 };
+const BANC = { x0: GX - 1.9, x1: GX - 0.0, z: -1.15, h: 0.68 };
 const BANC_G = new THREE.Group(); scene.add(BANC_G);   // só no plano 20 (regra 138: peça presa a um plano fica escondida nos outros)
 { add(BANC_G, new THREE.Mesh(box(BANC.x1 - BANC.x0, BANC.h, 0.55), toon('#ffffff', { map: pedraTx })), (BANC.x0 + BANC.x1) / 2, BANC.h / 2, BANC.z, 0.03); }
 const SACO_X = i => BANC.x0 + 0.24 + 0.44 * i, SACO_Y = BANC.h + 0.235;
@@ -1551,13 +1562,13 @@ function renderB(t, getL, setL, Hh) {
   } else if (t < 31.70) {
     // ——— 10 · "e ninguém consegue explicar nada, um silêncio constrangedor": os magos dão de ombros (palmas para cima, sem entender), olham uns para os outros;
     //      em "silêncio" (29,68) todos param e baixam os olhos; o faraó, no estrado, balança a cabeça ———
-    _cena = '10 ninguem'; _foco = ['farao', 'm2']; _alt = 0.18; _fora = false;
+    _cena = '10 ninguem'; _foco = ['farao', 'm1', 'm3']; _alt = 0.15; _fora = false;
     am('paco');
     const al = [-0.1, 1.25, -1.6];
-    camMove(t, 27.35, 31.70, pos(al, 12, 11.4, 1.8), pos(al, 11, 10.8, 1.7), al, al, 36);
+    camMove(t, 27.35, 31.70, pos(al, 0, 13.0, 2.6), pos(al, 0, 12.5, 2.5), al, al, 36);   // [revisão 2] de frente e baixa: as mãos dos de trás ficam abaixo das cabeças da frente   // [revisão 2] câmera ALTA: o faraó, no fundo, fica ACIMA das cabeças dos magos (nenhuma mão dele sobre uma cabeça)
     const dO = conchaDe(SOLTO_O, lin(t, 27.75, 0.5), PERGUNTA), volta = conchaDe(SOLTO_O, 1 - lin(t, 29.35, 0.45), PERGUNTA), braco = t < 29.35 ? dO : volta;
     const cala = ease(t, 29.4, 29.9);
-    magos(Object.fromEntries(MAGOS.map((k, i) => [k, { e: 'perplexo', ...braco, look: (1 - cala) * 0.5 * Math.sin(t * 2.2 + i * 1.7), queixo: 0.3 * cala }])));
+    magos(Object.fromEntries(MAGOS.map((k, i) => [k, { e: 'perplexo', ...(k === 'm1' || k === 'm3' ? braco : { nega: 6 * pulso(t, 28.4, 0.8) * Math.sin(t * 11) }),   /* os das pontas dão de ombros; o do meio e os de trás negam com a cabeça, mãos baixas (nenhuma mão sobre cabeças ou junto de outra mão) */ look: (1 - cala) * 0.5 * Math.sin(t * 2.2 + i * 1.7), queixo: 0.3 * cala }])));
     farao({ e: 'sad', look: 0.4, nega: 6 * pulso(t, 28.3, 0.8) * Math.sin(t * 12), queixo: 0.2 * cala });
   } else if (t < 35.40) {
     // ——— 11 · "aí o copeiro-mor lembra: 'não, para, eu conheço um cara'": o copeiro (com o cálice) de perto; em "lembra" (32,64) ergue o rosto;
@@ -1590,7 +1601,7 @@ function renderB(t, getL, setL, Hh) {
     am('paco');
     const al = [0.55, 1.25, -2.8];
     camMove(t, 39.85, 41.30, pos(al, 12, 8.2, 0.3), pos(al, 11, 7.9, 0.3), al, al, 34);
-    farao({ e: fC(39.95, 41.0), look: 0.5, ...gesto(TU_R, ease(t, 40.1, 40.45)) }); _falam.push('farao');
+    farao({ e: fC(39.95, 41.0), look: -0.5, ...gesto(TU_L, ease(t, 40.1, 40.45)) }); _falam.push('farao');   // [084 revisão 2] aponta a SAÍDA (à esquerda), longe da cabeça do guarda
     P_('guarda', 1.22, -1.95, { e: 'serenoN', look: -0.5, aceno: 22 * pulso(t, 40.75, 0.5), lean: 5 * pulso(t, 40.75, 0.5) });
   } else if (t < 42.48) {
     // ——— 14 · "correndo": câmera FIXA; o guarda atravessa a sala correndo da esquerda para a direita (≥ 1/3 da largura: regras 10/38) ———
@@ -1668,7 +1679,7 @@ function renderB(t, getL, setL, Hh) {
     //      da bancada (cotovelos colados, nada na cintura: regras 4/133); ele leva "um quinto" até a porta do celeiro ———
     _cena = '20 quinto'; _foco = ['s1']; _alt = 0.25; _fora = true; sonho(); BANC_G.visible = true;
     am('lembra'); grao(0.35); hemi.intensity *= 0.88; key.intensity *= 0.88;   // [084 · regra 15] um pouco mais baixo: o corte para o palácio (21) fica com folga
-    const al = [GX - 0.6, 1.0, -1.3], al2 = [SILO2.x + 0.05, 1.05, -1.9];
+    const al = [GX - 0.5, 1.0, -1.3], al2 = [SILO2.x + 0.05, 1.05, -1.9];
     camMove(t, 63.0, 65.2, pos(al, 0, 9.4, 0.5), pos(al2, 0, 5.6, 0.3), al, al2, 34);   // [084 revisão] os 5 sacos no início; depois a câmera fecha no servo levando 'um quinto'
     const kw = clamp((t - 63.0) / 1.8), x = lerp(BANC.x1 + 0.5, SILO2.x + 0.05, kw), z = lerp(BANC.z, SILO2.z + SILO2.r + 0.4, kw);
     for (let i = 0; i < 4; i++) poeAdereco(SACOS[i], V3(SACO_X(i), SACO_Y, BANC.z), L);
@@ -1736,13 +1747,14 @@ function renderB(t, getL, setL, Hh) {
     const kD = ease(t, 73.0, 73.45), kS = ease(t, 73.62, 73.86), J = t < 73.88 ? 'joseL' : 'joseG';
     _foco = ['farao', J]; _alt = 0.40;
     P_(J, JO[0], JO[1], { e: 'alegre', look: -0.4 }); P_('farao', FA[0], FA[1], { e: 'alegre', look: 0.45 });
-    const PEGA_M = [130, 30], Cf = frente(poseCartao('farao', 430, 590), 0.16), Cj = frente(poseCartao(J, 300, 482), 0.14), Cn = frente(poseCartao(J, 300, 477), 0.012);
+    const PEGA_M = [130, 150], Cf = frente(poseCartao('farao', 430, 455), 0.16), Cj = frente(poseCartao(J, 300, 482), 0.14), Cn = frente(poseCartao(J, 300, 477), 0.012);   // [revisão 2] entregue mais BAIXO (a mão do faraó longe do queixo de José)
     const C = kS > 0 ? Cj.clone().lerp(Cn, kS) : Cf.clone().lerp(Cj, kD);
     if (J === 'joseL') ancora(COLAR, 130, 85, C, L);
     const pm = ptAdereco(COLAR, ...PEGA_M);
-    const [fu, fv] = uvVis('farao', pm), naMao = { ...SOLTO_O, ...ikFora(1, fu, fv) };
-    const U0 = V3(0, 1, 0).applyQuaternion(cam.quaternion), pmF = Cj.clone().addScaledVector(U0, 0.11), [fu2, fv2] = uvVis('farao', pmF), solta = { ...SOLTO_O, ...ikFora(1, fu2, fv2) };
-    P_('farao', FA[0], FA[1], { e: 'alegre', look: 0.45, ...(kD < 1 ? naMao : solta), segura: kD < 1 });
+    const pm0 = (() => { const [u0, v0] = uvVis('farao', Cf.clone().addScaledVector(V3(0, 1, 0).applyQuaternion(cam.quaternion), -0.13)); return ramoDe({ ...SOLTO_O, ...ikFora(1, u0, v0) }, 1); })();   // o ramo do cotovelo FIXO no plano (regra 48)
+    const [fu, fv] = uvVis('farao', pm), naMao = { ...SOLTO_O, ...ikRamo(1, fu, fv, pm0) };
+    const U0 = V3(0, 1, 0).applyQuaternion(cam.quaternion), pmF = Cj.clone().addScaledVector(U0, -0.13), [fu2, fv2] = uvVis('farao', pmF), solta = { ...SOLTO_O, ...ikRamo(1, fu2, fv2, pm0) };
+    P_('farao', FA[0], FA[1], { e: 'alegre', look: 0.45, ...(kD < 1 ? naMao : angMix(solta, SOLTO_O, ease(t, 73.5, 73.82))), segura: kD < 1 });   // depois de entregar, a mão volta para o lado do corpo
     const mR = (sd, Wp) => { const [u, v] = uvVis(J, Wp); return ikRamo(sd, u, v, ramoDe(CONCHA_P, sd)); }, sob = [ptAdereco(COLAR, 73, 140), ptAdereco(COLAR, 187, 140)];
     const jo = J === 'joseG' ? conchaDe(SOLTO_O, 1 - lin(t, 73.92, 0.25), CONCHA_P) : kD >= 1 ? { ...SOLTO_O, ...mR(-1, sob[0]), ...mR(1, sob[1]), concha: true } : conchaDe(SOLTO_O, lin(t, 72.98, 0.12), CONCHA_P);
     P_(J, JO[0], JO[1], { e: 'alegre', look: kS > 0 ? 0 : -0.4, queixo: 0.25 * kS, ...jo, segura: kD >= 1 });
@@ -1773,17 +1785,17 @@ function renderB(t, getL, setL, Hh) {
   } else if (t < 83.50) {
     // ——— 27 · "o Egito não quebra porque os armazéns estão cheios": o SILO EM CORTE; o servo, na plataforma, despeja um saco na CALHA e o grão escorre para dentro;
     //      o nível SOBE até a boca em "cheios" (82,80); dois do povo olham e se alegram ———
-    _cena = '27 cheios'; _foco = ['c1', 'c4']; _alt = 0.22; _fora = true; PLAT_G.visible = true;
+    _cena = '27 cheios'; _foco = ['c1', 'c4']; _alt = 0.18; _fora = true; PLAT_G.visible = true;
     am('egito');
-    const al = [GX + 0.15, 1.6, SILO.z + 0.6];
-    camAt(pos(al, 4, 11.0, 0.3), al, 36);
+    const al = [GX + 0.95, 1.6, SILO.z + 0.6];
+    camAt(pos(al, 0, 12.6, 0.3), al, 36);
     const k = lerp(0.12, 1, ease(t, 80.75, 82.8)); grao(k);
-    const LG = { c1: [GX - 0.9, SILO.z + 2.1], c4: [GX - 0.15, SILO.z + 2.3] };
+    const LG = { c1: [GX - 0.45, SILO.z + 2.1], c4: [GX + 0.25, SILO.z + 2.3] };
     grupo(LG, { luz: L, p: { c1: { ...troca(t, 81.2, 'perplexo', 'alegre'), look: 0.6 }, c4: { ...troca(t, 81.25, 'perplexo', 'alegre'), look: 0.6 } } });
     // o servo em cima da plataforma segura o saco inclinado (a boca para a calha) com as duas mãos dos lados
-    P_('s1', PLAT.x, PLAT.z + 0.15, { e: 'serenoN', look: 0.5 }, PLAT.h);
-    const sb = sacoBaixo('s1', SACO_DAR, L, 0, 0), pg = sb.pegas, boca = ptAdereco(SACO_DAR, 110, 40);   // o saco inclinado: a boca vira para a calha
-    P_('s1', PLAT.x, PLAT.z + 0.15, { e: 'serenoN', look: 0.5, ...sb.arms, segura: true }, PLAT.h);
+    P_('s1', PLAT.x, PLAT.z + 0.15, { e: 'serenoN', look: -0.5 }, PLAT.h);
+    const sb = sacoBaixo('s1', SACO_DAR, L, 0, 0), pg = sb.pegas, boca = ptAdereco(SACO_DAR, 110, 40);   // (a boca aberta para a calha, à esquerda dele)   // o saco inclinado: a boca vira para a calha
+    P_('s1', PLAT.x, PLAT.z + 0.15, { e: 'serenoN', look: -0.5, ...sb.arms, segura: true }, PLAT.h);
     segura('saco', 's1', -1, pg[0], '#c8a874'); segura('saco', 's1', 1, pg[1], '#c8a874');
     // o fio de grão: da boca do saco à calha, pela calha e da ponta da calha até o grão
     const nivel = 0.15 + (SILO.h - 0.35) * k, caminho = [boca, CALHA.a, CALHA.b, V3(CALHA.b.x, nivel + 0.05, CALHA.b.z)];
@@ -1794,18 +1806,18 @@ function renderB(t, getL, setL, Hh) {
   } else if (t < 86.45) {
     // ——— 28 · "e gente de todo lugar vem comprar comida dele": José (de colar) junto da sua MESA de sacos, na porta do celeiro, entrega um saco a um estrangeiro
     //      que o recebe no PEITO em "comida" (85,36); atrás dele a FILA de estrangeiros de roupas diferentes avança até a mesa ———
-    _cena = '28 compram'; _foco = ['joseG', 'c5']; _alt = 0.25; _fora = true; MESA_G.visible = true;
+    _cena = '28 compram'; _foco = ['joseG', 'c5']; _alt = 0.2; _fora = true; MESA_G.visible = true;
     am('egito');
-    const J = [GX - 0.6, 1.3], Cc = [GX + 0.05, 1.45], al = [GX + 0.45, 1.2, 0.3];
-    camMove(t, 83.50, 86.45, pos(al, 0, 10.6, 2.0), pos(al, 0, 10.2, 1.9), al, al, 36);
-    const anda = clamp((t - 83.6) / 1.0), FILA = {}; FILA_P.forEach(([k, x, z]) => FILA[k] = [GX + x, z + 0.6 * anda]);
-    grupo(FILA, { luz: L, base: { e: 'serenoN', look: -0.5 }, p: Object.fromEntries(FILA_P.map(([k], i) => [k, { e: 'serenoN', look: -0.5, ...(anda > 0 && anda < 1 ? passo(t, 6.5, i) : {}) }])) });
+    const J = [GX - 0.6, 1.3], Cc = [GX + 0.05, 1.45], al = [GX + 0.95, 1.2, -0.2];
+    camMove(t, 83.50, 86.45, pos(al, 0, 13.4, 2.3), pos(al, 0, 13.0, 2.2), al, al, 36);
+    const anda = clamp((t - 83.6) / 0.9) + clamp((t - 85.5) / 0.75), FILA = {}; FILA_P.forEach(([k, x, z]) => FILA[k] = [GX + x - 0.28 * anda, z + 0.36 * anda]);   // dois passos para a frente, na direção de José
+    grupo(FILA, { luz: L, base: { e: 'serenoN', look: -0.5 }, p: Object.fromEntries(FILA_P.map(([k], i) => [k, { e: 'serenoN', look: -0.5, ...((t > 83.6 && t < 84.5) || (t > 85.5 && t < 86.25) ? passo(t, 6.5, i) : {}) }])) });
     _grupo = { nome: 'gente de todo lugar', ks: ['c5', ...FILA_P.map(q => q[0])], n: 6 };
     for (let i = 0; i < 2; i++) poeAdereco(SACOS[i], V3(MESA.x - 0.2 + 0.4 * i, MESA.h + 0.235, MESA.z), L);
     P_('joseG', J[0], J[1], { e: 'alegre', look: 0.4 }); P_('c5', Cc[0], Cc[1], { e: 'serenoN', look: -0.4 });
     // José segura o saco PELA BOCA amarrada (mão direita); o comprador o recebe no PEITO (v ≈ 505), as duas mãos nos lados; José recolhe o braço pela FRENTE
     const kV = ease(t, 84.6, 85.36), kR = ease(t, 85.45, 85.85);
-    const C0 = frente(poseCartao('joseG', 455, 610), 0.14), C1 = frente(poseCartao('c5', 300, 612), 0.14), C = C0.clone().lerp(C1, kV);
+    const C0 = frente(poseCartao('joseG', 400, 610), 0.14), C1 = frente(poseCartao('c5', 300, 612), 0.14), C = C0.clone().lerp(C1, kV);
     poeAdereco(SACO_DAR, C, L); const boca = ptAdereco(SACO_DAR, 110, 40), lados = [ptAdereco(SACO_DAR, 26, 196), ptAdereco(SACO_DAR, 194, 196)];
     const [ju, jv] = uvVis('joseG', boca), naBoca = { ...SOLTO_O, ...ikBaixo(1, ju, jv) };
     const maosJ = kV < 1 ? naBoca : angMix(naBoca, SOLTO_O, kR);
@@ -1888,9 +1900,9 @@ function desenhaIns(g, t) { const W2 = 1080, H2 = 1920, ink = INK;
   g.save(); g.beginPath(); g.ellipse(mx - 40, my - 30, 98, 60, 0.9, 0, 7); g.fillStyle = '#e8b830'; g.fill(); g.lineWidth = 11; g.strokeStyle = ink; g.stroke(); g.restore();   // o punho dourado
   bola(mx + 40, my + 40, 112, 92, '#c8905e', 0.6);
   if (!pousou) anel();
-  const aberto = pousou ? 1 : 0;
-  tubo([[mx + 95, my + 20], [mx + 150 + 40 * aberto, my + 105 - 60 * aberto]], 46, '#c8905e');   // o indicador (por cima do anel)
-  tubo([[mx + 60, my + 110], [mx + 150 - 30 * aberto, my + 150 + 40 * aberto]], 50, '#c8905e');   // o polegar (por baixo)
+  if (!pousou) { tubo([[mx + 95, my + 20], [mx + 150, my + 105]], 46, '#c8905e');   // o indicador (por cima do anel)
+    tubo([[mx + 60, my + 110], [mx + 150, my + 150]], 50, '#c8905e'); }   // o polegar (por baixo)
+  else for (let q = 0; q < 4; q++) tubo([[mx + 80 + q * 12, my + 40 + q * 26], [mx + 170 + q * 6, my + 70 + q * 26]], 40, '#c8905e');   // [revisão 2] solta: a mão ABERTA, os quatro dedos juntos, de lado (nada de 'arminha')
   if (!pousou) for (let q = 0; q < 3; q++) { const a = t * 3 + q * 2.1; g.fillStyle = 'rgba(255,250,210,.85)'; g.beginPath(); g.arc(rx + 130 * Math.cos(a), ry - 110 + 40 * Math.sin(a), 9, 0, 7); g.fill(); } }
 const INS = mkAdereco(1080, 1920, desenhaIns, INS_PX);
 INS.m.material.depthTest = false; INS.m.material.fog = false; INS.m.renderOrder = 30;
@@ -1901,12 +1913,12 @@ function insertAnel(t) { const A = INS; A.g.clearRect(0, 0, 1080, 1920); desenha
   _dar = { nome: 'anel', obj: ANEL_P, destino: ptAdereco(A, ...R_ANEL.r2), palavra: 71.20, desde: 70.4, dono: null, recebe: null };
   _obj = ['anel', () => (2 * 78 + 58) / 1920]; _objMin = 0.10; }
 // ═════════ [084 revisão] a PLATAFORMA e a CALHA do silo em corte (27): o servo despeja o saco na calha e o grão escorre para dentro ═════════
-const PLAT = { x: SILO.x - SILO.r - 0.5, z: SILO.z + 0.1, h: 1.6 };
+const PLAT = { x: SILO.x + SILO.r + 0.55, z: SILO.z + 0.1, h: 1.6 };   // [084 revisão 2] à DIREITA do silo, longe das cabeças da frente
 const PLAT_G = new THREE.Group(); scene.add(PLAT_G);
-const CALHA = { a: V3(PLAT.x + 0.4, 2.3, PLAT.z + 0.2), b: V3(SILO.x - 0.25, 2.05, SILO.z + 0.2) };
+const CALHA = { a: V3(PLAT.x - 0.4, 2.3, PLAT.z + 0.2), b: V3(SILO.x + 0.25, 2.05, SILO.z + 0.2) };
 { add(PLAT_G, new THREE.Mesh(box(0.95, PLAT.h, 0.95), toon('#ffffff', { map: pedraTx })), PLAT.x, PLAT.h / 2, PLAT.z, 0.03);
-  for (let i = 0; i < 5; i++) add(PLAT_G, new THREE.Mesh(box(0.5, 0.06, 0.18), toon('#8a5a34')), PLAT.x - 0.75, 0.3 + i * 0.32, PLAT.z + 0.5, 0.01);   // os degraus de madeira da escada
-  for (const s of [-1, 1]) add(PLAT_G, new THREE.Mesh(box(0.06, PLAT.h + 0.2, 0.06), toon('#7a4a24')), PLAT.x - 0.75 + s * 0.27, (PLAT.h + 0.2) / 2, PLAT.z + 0.5, 0.01);
+  for (let i = 0; i < 5; i++) add(PLAT_G, new THREE.Mesh(box(0.5, 0.06, 0.18), toon('#8a5a34')), PLAT.x + 0.75, 0.3 + i * 0.32, PLAT.z + 0.5, 0.01);   // os degraus de madeira da escada
+  for (const s of [-1, 1]) add(PLAT_G, new THREE.Mesh(box(0.06, PLAT.h + 0.2, 0.06), toon('#7a4a24')), PLAT.x + 0.75 + s * 0.27, (PLAT.h + 0.2) / 2, PLAT.z + 0.5, 0.01);
   const d = CALHA.b.clone().sub(CALHA.a), L2 = d.length(), m = add(PLAT_G, new THREE.Mesh(box(L2, 0.05, 0.26), toon('#8a5a34')), (CALHA.a.x + CALHA.b.x) / 2, (CALHA.a.y + CALHA.b.y) / 2, CALHA.a.z, 0.012);
   m.rotation.z = Math.atan2(d.y, d.x);
   for (const s of [-1, 1]) { const l = add(PLAT_G, new THREE.Mesh(box(L2, 0.12, 0.03), toon('#6a4022')), (CALHA.a.x + CALHA.b.x) / 2, (CALHA.a.y + CALHA.b.y) / 2 + 0.05, CALHA.a.z + s * 0.13, 0.008); l.rotation.z = Math.atan2(d.y, d.x); } }
@@ -1915,7 +1927,7 @@ const MESA = { x: GX - 1.0, z: 0.45, h: 0.75 };
 const MESA_G = new THREE.Group(); scene.add(MESA_G);
 { add(MESA_G, new THREE.Mesh(box(1.0, 0.08, 0.6), toon('#9a6a3a')), MESA.x, MESA.h - 0.04, MESA.z, 0.02);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(MESA_G, new THREE.Mesh(box(0.07, MESA.h - 0.08, 0.07), toon('#7a4a24')), MESA.x + sx * 0.42, (MESA.h - 0.08) / 2, MESA.z + sz * 0.22, 0.01); }
-const FILA_P = [['c6', 0.55, 0.75], ['c3', 1.15, 0.55], ['c1', 0.85, -0.05], ['c2', 1.45, -0.25], ['c7', 1.15, -0.85], ['c8', 1.75, -1.05]];
+const FILA_P = [['c6', 1.25, 0.5], ['c3', 1.3, 0.15], ['c1', 1.85, -0.55], ['c2', 2.4, -1.25], ['c7', 2.95, -1.95], ['c8', 3.5, -2.65]];   // [084 revisão 2] uma fila só, em DIAGONAL (nenhuma cabeça sobre outra)
 
 // casos que PRECISAM falhar, um por regra da AUDIT (sh scratchpad/084/testes.sh)
 function testeQuebra(T, t) {
@@ -1951,6 +1963,8 @@ function testeQuebra(T, t) {
   if (T === 'piscaMeio' && em('15') && _pose.jose && Math.abs(t - 44.4) < 0.05) _pose.jose.blink = true;
   if (T === 'bracoT' && em('08') && _pose.farao) Object.assign(_pose.farao.arms, TU_D_T);
   if (T === 'grupoPouco' && em('28')) ['c1', 'c2', 'c3'].forEach(k => cards[k].m.visible = false);
+  if (T === 'maoCabeca' && em('13') && _pose.farao) Object.assign(_pose.farao.arms, TU_R);
+  if (T === 'magraSobre' && em('05') && t > 13.0) { VM[0].position.copy(VG[0].position).add(V3(0, 0.1, -0.2)); VM[0].updateMatrixWorld(true); }
   if (T === 'lencolBaixo' && em('23')) { LENCOL.m.position.y = 0.3; LENCOL.m.updateMatrixWorld(); }
 }
 
