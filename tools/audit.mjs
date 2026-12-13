@@ -1,9 +1,16 @@
-// node audit.mjs <dir> [step]  — [052: + olhar para cima < 1 (r.cima), rosto clareado > 25% (r.clareia), cabeça < 60% só do protagonista (r.prot), título com deslocamento < 20% (r.titulo), elenco que pula no plano (r.elenco), brilho > 30 em 0,5 s (r.brilho), nomeado translúcido 0,05–0,95 (q.op)] percorre o vídeo e confere planos (≥0,8 s) e as pessoas nomeadas (_foco): inteiras na horizontal, topo da cabeça dentro, sem bloqueio
+// tools/audit.mjs — percorre a página quadro a quadro (window.AUDIT) e confere planos e regras. Sai com código 1 se houver erro.
+//   node tools/audit.mjs <cena> [passo]                      (o audit.mjs de sempre; passo padrão 1/30 s)
+//   node tools/audit.mjs <cena> --teste <nome> [--de a] [--ate b] [--tudo]
+//     --teste abre a página com ?teste=<nome> (os casos que PRECISAM falhar); --de/--ate limitam o trecho; --tudo lista todos os erros de cada plano
+//   <cena> = a pasta com index.html (ou o nome dela em exemplos/, cenas/ ou historias/). O renderizador vem de LEMO_DIR (padrão: ~/.local/share/meu-bot-video/fontes/lemo-opuscar).
+// [068: + partida lateral ≥ 1/3 da largura com câmera fixa (r.partida, r.camKey)] [052: + olhar para cima < 1 (r.cima), rosto clareado > 25% (r.clareia), cabeça < 60% só do protagonista (r.prot), título com deslocamento < 20% (r.titulo), elenco que pula no plano (r.elenco), brilho > 30 em 0,5 s (r.brilho), nomeado translúcido 0,05–0,95 (q.op)] percorre o vídeo e confere planos (≥0,8 s) e as pessoas nomeadas (_foco): inteiras na horizontal, topo da cabeça dentro, sem bloqueio
 import path from 'path';
-const L = process.env.HOME + '/.local/share/meu-bot-video/fontes/lemo-opuscar/core/render/page.mjs';
-const { openDemo, closeServer } = await import(L);
-// cópia de motor/audit.mjs para os testes: node audit-teste.mjs <dir> <teste> <a> <b>  (abre a página com ?teste=<teste> e só confere de a a b)
-const dir = path.resolve(process.argv[2]), TESTE = process.argv[3], TA = +process.argv[4], TB = +process.argv[5], step = 1 / 30;
+import { lemoDir, pastaDaCena, garanteLinks } from './comum.mjs';
+const args = process.argv.slice(2), opt = {}, pos = [];
+for (let i = 0; i < args.length; i++) { const a = args[i]; if (a === '--tudo') opt.tudo = true; else if (a.startsWith('--')) opt[a.slice(2)] = args[++i]; else pos.push(a); }
+const dir = pastaDaCena(pos[0]), step = +(opt.passo || pos[1] || 1 / 30), TESTE = opt.teste || '', TA = +(opt.de || 0), TB = opt.ate !== undefined ? +opt.ate : Infinity;
+garanteLinks(dir);
+const { openDemo, closeServer } = await import(path.join(lemoDir(), 'core/render/page.mjs'));
 const { browser, page } = await openDemo(dir, { w: 1080, h: 1920, warnings: true, q: TESTE ? 'teste=' + TESTE : '' });
 const DUR = await page.evaluate(() => window.DUR);
 const frames = [];
@@ -43,12 +50,17 @@ for (const p of planos) {
   // [053] rosto do foco clareando mais de 25% por efeito de luz = ERRO
   for (const f of p.fr) for (const q of f.foco) if (q.clareia > 0.25) ruins.push(`${f.t.toFixed(2)} ${q.k} rosto clareia ${(q.clareia * 100).toFixed(0)}%`);
   for (const f of p.fr) if (f.alt) for (const q of f.foco) if (!q.invisivel && q.alt < f.alt) ruins.push(`${f.t.toFixed(2)} ${q.k} pequeno ${(q.alt * 100).toFixed(0)}% < ${(f.alt * 100).toFixed(0)}%`);
+  // [068 · regra 38] PARTIDA (r.partida = {k: x na tela}): quem parte se desloca ≥ 1/3 da largura (0,667 em NDC) dentro do plano, com a câmera FIXA (r.camKey)
+  { const ks = new Set(p.fr.flatMap(f => Object.keys(f.partida || {})));
+    for (const k of ks) { const xs = p.fr.filter(f => f.partida && k in f.partida).map(f => f.partida[k]), d = Math.abs(xs[xs.length - 1] - xs[0]);
+      if (d < 0.667) ruins.push(`PARTIDA de ${k}: ${(d / 2 * 100).toFixed(0)}% da largura (< 33%)`); }
+    if (ks.size && new Set(p.fr.map(f => f.camKey)).size > 1) ruins.push('PARTIDA com a câmera andando'); }
   const ini = p.fr[0], fim = p.fr[p.fr.length - 1];
   const fmt = f => f.foco.map(q => q.invisivel ? `${q.k}:inv` : `${q.k}[${q.xmin.toFixed(2)},${q.xmax.toFixed(2)}] alt ${(q.alt * 100).toFixed(0)}%`).join(' ');
   if (dur < 0.8) ruins.push('PLANO CURTO');
   console.log(`${p.cena.padEnd(18)} ${p.a.toFixed(2)}–${(p.b + step).toFixed(2)} (${dur.toFixed(2)} s)${dur < 0.8 ? '  ← PLANO CURTO' : ''}${p.fr[0].alt ? `  [altura mín. ${(p.fr[0].alt * 100).toFixed(0)}%]` : ''}`);
   console.log(`   1º: ${fmt(ini)}`); console.log(`   últ: ${fmt(fim)}`);
-  if (ruins.length) { erros += ruins.length; console.log('   ✗ ' + ruins.join(' | ')); }
+  if (ruins.length) { erros += ruins.length; console.log('   ✗ ' + (opt.tudo ? ruins : ruins.slice(0, 6)).join(' | ') + (!opt.tudo && ruins.length > 6 ? ` … (+${ruins.length - 6})` : '')); }
 }
 // [048] cartão dentro da caixa de um objeto (r.dentro, se a história informar) e passo sem deslocamento (r.andando = {k: x}; |Δx/Δt| < 0,5 m/s = ERRO)
 { const dentro = {}, lento = {};
@@ -73,3 +85,4 @@ for (const f of frames) { const fech = new Set(f.ora ? [] : f.fechados);
 for (const k of Object.keys(corrida)) if (corrida[k].n * step > 2) avisos.push(`${k} de olhos fechados desde ${corrida[k].a.toFixed(2)} até o fim`);
 if (avisos.length) { erros += avisos.length; console.log('OLHOS FECHADOS > 2 s: ' + avisos.join(' | ')); } else console.log('olhos fechados: nenhum trecho > 2 s fora de oração');
 console.log(erros ? `TOTAL de quadros com problema: ${erros}` : 'OK: nenhum nomeado cortado ou bloqueado; planos conferidos');
+process.exitCode = erros ? 1 : 0;

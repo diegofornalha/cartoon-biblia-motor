@@ -1,0 +1,970 @@
+{
+ "title": "Carta aos Gálatas — Vida segundo o Espírito",
+ "timestamps": [
+  {
+   "word": "tipo",
+   "start": 0.081,
+   "end": 0.241
+  },
+  {
+   "word": "assim:",
+   "start": 0.361,
+   "end": 0.841
+  },
+  {
+   "word": "paulo",
+   "start": 1.041,
+   "end": 1.281
+  },
+  {
+   "word": "chega",
+   "start": 1.361,
+   "end": 1.601
+  },
+  {
+   "word": "pros",
+   "start": 1.681,
+   "end": 1.841
+  },
+  {
+   "word": "gálatas",
+   "start": 1.881,
+   "end": 2.401
+  },
+  {
+   "word": "e",
+   "start": 2.481,
+   "end": 2.561
+  },
+  {
+   "word": "manda",
+   "start": 2.681,
+   "end": 2.801
+  },
+  {
+   "word": "na",
+   "start": 2.881,
+   "end": 3.041
+  },
+  {
+   "word": "lata",
+   "start": 3.121,
+   "end": 3.521
+  },
+  {
+   "word": "que",
+   "start": 3.601,
+   "end": 3.761
+  },
+  {
+   "word": "cristo",
+   "start": 3.801,
+   "end": 4.161
+  },
+  {
+   "word": "libertou",
+   "start": 4.241,
+   "end": 4.641
+  },
+  {
+   "word": "geral",
+   "start": 4.801,
+   "end": 5.041
+  },
+  {
+   "word": "pra",
+   "start": 5.121,
+   "end": 5.201
+  },
+  {
+   "word": "viver",
+   "start": 5.281,
+   "end": 5.521
+  },
+  {
+   "word": "livre",
+   "start": 5.681,
+   "end": 5.921
+  },
+  {
+   "word": "de",
+   "start": 6.001,
+   "end": 6.081
+  },
+  {
+   "word": "verdade,",
+   "start": 6.201,
+   "end": 7.001
+  },
+  {
+   "word": "então",
+   "start": 7.041,
+   "end": 7.441
+  },
+  {
+   "word": "pelo",
+   "start": 7.494,
+   "end": 7.601
+  },
+  {
+   "word": "amor,",
+   "start": 7.681,
+   "end": 8.301
+  },
+  {
+   "word": "não",
+   "start": 8.361,
+   "end": 8.481
+  },
+  {
+   "word": "volta",
+   "start": 8.561,
+   "end": 8.801
+  },
+  {
+   "word": "a",
+   "start": 8.841,
+   "end": 8.881
+  },
+  {
+   "word": "se",
+   "start": 8.921,
+   "end": 8.961
+  },
+  {
+   "word": "enfiar",
+   "start": 9.041,
+   "end": 9.281
+  },
+  {
+   "word": "num",
+   "start": 9.361,
+   "end": 9.441
+  },
+  {
+   "word": "jugo",
+   "start": 9.521,
+   "end": 9.681
+  },
+  {
+   "word": "de",
+   "start": 9.721,
+   "end": 9.761
+  },
+  {
+   "word": "escravidão",
+   "start": 9.841,
+   "end": 10.241
+  },
+  {
+   "word": "de",
+   "start": 10.321,
+   "end": 10.401
+  },
+  {
+   "word": "novo.",
+   "start": 10.441,
+   "end": 11.228
+  },
+  {
+   "word": "e",
+   "start": 11.254,
+   "end": 11.281
+  },
+  {
+   "word": "o",
+   "start": 11.321,
+   "end": 11.361
+  },
+  {
+   "word": "mais",
+   "start": 11.401,
+   "end": 11.601
+  },
+  {
+   "word": "doido?",
+   "start": 11.681,
+   "end": 12.281
+  },
+  {
+   "word": "ele",
+   "start": 12.681,
+   "end": 12.721
+  },
+  {
+   "word": "fala",
+   "start": 12.801,
+   "end": 12.961
+  },
+  {
+   "word": "que",
+   "start": 13.041,
+   "end": 13.121
+  },
+  {
+   "word": "liberdade",
+   "start": 13.201,
+   "end": 13.841
+  },
+  {
+   "word": "não",
+   "start": 13.881,
+   "end": 13.961
+  },
+  {
+   "word": "é",
+   "start": 14.001,
+   "end": 14.161
+  },
+  {
+   "word": "passe",
+   "start": 14.268,
+   "end": 14.481
+  },
+  {
+   "word": "livre",
+   "start": 14.561,
+   "end": 14.881
+  },
+  {
+   "word": "pra",
+   "start": 14.961,
+   "end": 15.041
+  },
+  {
+   "word": "fazer",
+   "start": 15.081,
+   "end": 15.281
+  },
+  {
+   "word": "qualquer",
+   "start": 15.361,
+   "end": 15.841
+  },
+  {
+   "word": "coisa",
+   "start": 15.921,
+   "end": 16.161
+  },
+  {
+   "word": "no",
+   "start": 16.201,
+   "end": 16.241
+  },
+  {
+   "word": "impulso",
+   "start": 16.321,
+   "end": 16.601
+  },
+  {
+   "word": "egoísta,",
+   "start": 16.641,
+   "end": 17.681
+  },
+  {
+   "word": "é",
+   "start": 17.721,
+   "end": 17.761
+  },
+  {
+   "word": "liberdade",
+   "start": 17.841,
+   "end": 18.401
+  },
+  {
+   "word": "pra",
+   "start": 18.441,
+   "end": 18.481
+  },
+  {
+   "word": "servir",
+   "start": 18.641,
+   "end": 19.121
+  },
+  {
+   "word": "um",
+   "start": 19.201,
+   "end": 19.281
+  },
+  {
+   "word": "ao",
+   "start": 19.361,
+   "end": 19.441
+  },
+  {
+   "word": "outro",
+   "start": 19.561,
+   "end": 19.761
+  },
+  {
+   "word": "no",
+   "start": 19.801,
+   "end": 19.841
+  },
+  {
+   "word": "amor.",
+   "start": 19.921,
+   "end": 20.721
+  },
+  {
+   "word": "porque,",
+   "start": 20.801,
+   "end": 21.161
+  },
+  {
+   "word": "basicamente,",
+   "start": 21.201,
+   "end": 22.041
+  },
+  {
+   "word": "a",
+   "start": 22.081,
+   "end": 22.161
+  },
+  {
+   "word": "lei",
+   "start": 22.241,
+   "end": 22.481
+  },
+  {
+   "word": "toda",
+   "start": 22.561,
+   "end": 22.801
+  },
+  {
+   "word": "se",
+   "start": 22.881,
+   "end": 22.961
+  },
+  {
+   "word": "resume",
+   "start": 23.041,
+   "end": 23.361
+  },
+  {
+   "word": "numa",
+   "start": 23.441,
+   "end": 23.601
+  },
+  {
+   "word": "frase",
+   "start": 23.681,
+   "end": 24.001
+  },
+  {
+   "word": "só:",
+   "start": 24.081,
+   "end": 24.721
+  },
+  {
+   "word": "ama",
+   "start": 24.841,
+   "end": 24.961
+  },
+  {
+   "word": "o",
+   "start": 25.041,
+   "end": 25.121
+  },
+  {
+   "word": "próximo",
+   "start": 25.161,
+   "end": 25.681
+  },
+  {
+   "word": "como",
+   "start": 25.761,
+   "end": 25.841
+  },
+  {
+   "word": "você",
+   "start": 25.921,
+   "end": 26.321
+  },
+  {
+   "word": "se",
+   "start": 26.481,
+   "end": 26.561
+  },
+  {
+   "word": "ama.",
+   "start": 26.641,
+   "end": 27.361
+  },
+  {
+   "word": "só",
+   "start": 27.401,
+   "end": 27.481
+  },
+  {
+   "word": "que",
+   "start": 27.521,
+   "end": 27.561
+  },
+  {
+   "word": "ele",
+   "start": 27.601,
+   "end": 27.681
+  },
+  {
+   "word": "já",
+   "start": 27.761,
+   "end": 27.921
+  },
+  {
+   "word": "corta",
+   "start": 28.001,
+   "end": 28.161
+  },
+  {
+   "word": "o",
+   "start": 28.201,
+   "end": 28.241
+  },
+  {
+   "word": "clima:",
+   "start": 28.321,
+   "end": 28.961
+  },
+  {
+   "word": "“se",
+   "start": 28.988,
+   "end": 29.041
+  },
+  {
+   "word": "vocês",
+   "start": 29.121,
+   "end": 29.441
+  },
+  {
+   "word": "ficam",
+   "start": 29.521,
+   "end": 29.681
+  },
+  {
+   "word": "se",
+   "start": 29.761,
+   "end": 29.841
+  },
+  {
+   "word": "mordendo",
+   "start": 29.881,
+   "end": 30.401
+  },
+  {
+   "word": "e",
+   "start": 30.441,
+   "end": 30.481
+  },
+  {
+   "word": "se",
+   "start": 30.521,
+   "end": 30.561
+  },
+  {
+   "word": "devorando,",
+   "start": 30.641,
+   "end": 31.441
+  },
+  {
+   "word": "cuidado",
+   "start": 31.481,
+   "end": 32.001
+  },
+  {
+   "word": "pra",
+   "start": 32.081,
+   "end": 32.161
+  },
+  {
+   "word": "não",
+   "start": 32.241,
+   "end": 32.321
+  },
+  {
+   "word": "acabar",
+   "start": 32.361,
+   "end": 32.641
+  },
+  {
+   "word": "se",
+   "start": 32.721,
+   "end": 32.801
+  },
+  {
+   "word": "consumindo”,",
+   "start": 33.001,
+   "end": 33.841
+  },
+  {
+   "word": "tipo",
+   "start": 34.001,
+   "end": 34.161
+  },
+  {
+   "word": "treta",
+   "start": 34.321,
+   "end": 34.561
+  },
+  {
+   "word": "interna",
+   "start": 34.641,
+   "end": 35.121
+  },
+  {
+   "word": "que",
+   "start": 35.161,
+   "end": 35.201
+  },
+  {
+   "word": "destrói",
+   "start": 35.281,
+   "end": 35.761
+  },
+  {
+   "word": "tudo",
+   "start": 35.801,
+   "end": 36.001
+  },
+  {
+   "word": "por",
+   "start": 36.081,
+   "end": 36.241
+  },
+  {
+   "word": "dentro.",
+   "start": 36.361,
+   "end": 37.121
+  },
+  {
+   "word": "aí",
+   "start": 37.201,
+   "end": 37.441
+  },
+  {
+   "word": "vem",
+   "start": 37.521,
+   "end": 37.601
+  },
+  {
+   "word": "o",
+   "start": 37.681,
+   "end": 37.761
+  },
+  {
+   "word": "ponto",
+   "start": 37.841,
+   "end": 38.081
+  },
+  {
+   "word": "de",
+   "start": 38.121,
+   "end": 38.161
+  },
+  {
+   "word": "virada:",
+   "start": 38.241,
+   "end": 39.041
+  },
+  {
+   "word": "anda",
+   "start": 39.121,
+   "end": 39.361
+  },
+  {
+   "word": "pelo",
+   "start": 39.441,
+   "end": 39.601
+  },
+  {
+   "word": "espírito,",
+   "start": 39.681,
+   "end": 40.561
+  },
+  {
+   "word": "e",
+   "start": 40.601,
+   "end": 40.641
+  },
+  {
+   "word": "você",
+   "start": 40.721,
+   "end": 40.881
+  },
+  {
+   "word": "não",
+   "start": 40.934,
+   "end": 41.041
+  },
+  {
+   "word": "fica",
+   "start": 41.121,
+   "end": 41.281
+  },
+  {
+   "word": "refém",
+   "start": 41.361,
+   "end": 41.761
+  },
+  {
+   "word": "dos",
+   "start": 41.841,
+   "end": 41.921
+  },
+  {
+   "word": "desejos",
+   "start": 42.001,
+   "end": 42.321
+  },
+  {
+   "word": "bagunçados",
+   "start": 42.401,
+   "end": 43.041
+  },
+  {
+   "word": "da",
+   "start": 43.121,
+   "end": 43.201
+  },
+  {
+   "word": "carne,",
+   "start": 43.281,
+   "end": 43.921
+  },
+  {
+   "word": "porque",
+   "start": 44.001,
+   "end": 44.121
+  },
+  {
+   "word": "os",
+   "start": 44.161,
+   "end": 44.321
+  },
+  {
+   "word": "dois",
+   "start": 44.401,
+   "end": 44.641
+  },
+  {
+   "word": "puxam",
+   "start": 44.721,
+   "end": 44.961
+  },
+  {
+   "word": "pra",
+   "start": 45.041,
+   "end": 45.121
+  },
+  {
+   "word": "lados",
+   "start": 45.161,
+   "end": 45.441
+  },
+  {
+   "word": "opostos",
+   "start": 45.561,
+   "end": 46.081
+  },
+  {
+   "word": "e",
+   "start": 46.161,
+   "end": 46.241
+  },
+  {
+   "word": "vivem",
+   "start": 46.321,
+   "end": 46.561
+  },
+  {
+   "word": "em",
+   "start": 46.641,
+   "end": 46.721
+  },
+  {
+   "word": "choque.",
+   "start": 46.801,
+   "end": 47.601
+  },
+  {
+   "word": "e",
+   "start": 47.641,
+   "end": 47.681
+  },
+  {
+   "word": "quando",
+   "start": 47.721,
+   "end": 47.841
+  },
+  {
+   "word": "você",
+   "start": 47.921,
+   "end": 48.081
+  },
+  {
+   "word": "se",
+   "start": 48.161,
+   "end": 48.241
+  },
+  {
+   "word": "deixa",
+   "start": 48.321,
+   "end": 48.561
+  },
+  {
+   "word": "guiar",
+   "start": 48.641,
+   "end": 48.881
+  },
+  {
+   "word": "pelo",
+   "start": 48.961,
+   "end": 49.121
+  },
+  {
+   "word": "espírito,",
+   "start": 49.241,
+   "end": 50.001
+  },
+  {
+   "word": "você",
+   "start": 50.054,
+   "end": 50.161
+  },
+  {
+   "word": "não",
+   "start": 50.214,
+   "end": 50.321
+  },
+  {
+   "word": "fica",
+   "start": 50.374,
+   "end": 50.481
+  },
+  {
+   "word": "mais",
+   "start": 50.561,
+   "end": 50.801
+  },
+  {
+   "word": "preso",
+   "start": 50.921,
+   "end": 51.121
+  },
+  {
+   "word": "naquela",
+   "start": 51.201,
+   "end": 51.441
+  },
+  {
+   "word": "lógica",
+   "start": 51.521,
+   "end": 51.921
+  },
+  {
+   "word": "de",
+   "start": 52.001,
+   "end": 52.081
+  },
+  {
+   "word": "lei",
+   "start": 52.161,
+   "end": 52.321
+  },
+  {
+   "word": "mandando",
+   "start": 52.481,
+   "end": 52.881
+  },
+  {
+   "word": "e",
+   "start": 52.921,
+   "end": 52.961
+  },
+  {
+   "word": "você",
+   "start": 53.041,
+   "end": 53.281
+  },
+  {
+   "word": "só",
+   "start": 53.361,
+   "end": 53.441
+  },
+  {
+   "word": "obedecendo",
+   "start": 53.521,
+   "end": 54.161
+  },
+  {
+   "word": "no",
+   "start": 54.241,
+   "end": 54.321
+  },
+  {
+   "word": "medo",
+   "start": 54.441,
+   "end": 54.641
+  },
+  {
+   "word": "—",
+   "start": 55.041,
+   "end": 55.081
+  },
+  {
+   "word": "vira",
+   "start": 55.121,
+   "end": 55.361
+  },
+  {
+   "word": "outra",
+   "start": 55.481,
+   "end": 55.761
+  },
+  {
+   "word": "vibe",
+   "start": 55.841,
+   "end": 56.161
+  },
+  {
+   "word": "por",
+   "start": 56.241,
+   "end": 56.321
+  },
+  {
+   "word": "dentro.",
+   "start": 56.481,
+   "end": 57.201
+  },
+  {
+   "word": "no",
+   "start": 57.281,
+   "end": 57.361
+  },
+  {
+   "word": "fim,",
+   "start": 57.441,
+   "end": 57.921
+  },
+  {
+   "word": "dá",
+   "start": 57.961,
+   "end": 58.041
+  },
+  {
+   "word": "um",
+   "start": 58.081,
+   "end": 58.161
+  },
+  {
+   "word": "silêncio",
+   "start": 58.241,
+   "end": 58.641
+  },
+  {
+   "word": "real:",
+   "start": 58.721,
+   "end": 59.601
+  },
+  {
+   "word": "liberdade",
+   "start": 59.721,
+   "end": 60.241
+  },
+  {
+   "word": "de",
+   "start": 60.281,
+   "end": 60.321
+  },
+  {
+   "word": "verdade",
+   "start": 60.401,
+   "end": 60.961
+  },
+  {
+   "word": "não",
+   "start": 61.041,
+   "end": 61.121
+  },
+  {
+   "word": "é",
+   "start": 61.201,
+   "end": 61.281
+  },
+  {
+   "word": "fazer",
+   "start": 61.361,
+   "end": 61.601
+  },
+  {
+   "word": "o",
+   "start": 61.628,
+   "end": 61.654
+  },
+  {
+   "word": "que",
+   "start": 61.681,
+   "end": 61.761
+  },
+  {
+   "word": "dá",
+   "start": 61.801,
+   "end": 61.881
+  },
+  {
+   "word": "na",
+   "start": 61.921,
+   "end": 62.081
+  },
+  {
+   "word": "telha,",
+   "start": 62.201,
+   "end": 62.721
+  },
+  {
+   "word": "é",
+   "start": 62.801,
+   "end": 62.841
+  },
+  {
+   "word": "escolher",
+   "start": 62.881,
+   "end": 63.281
+  },
+  {
+   "word": "amor",
+   "start": 63.441,
+   "end": 63.841
+  },
+  {
+   "word": "quando",
+   "start": 63.921,
+   "end": 64.081
+  },
+  {
+   "word": "seria",
+   "start": 64.161,
+   "end": 64.561
+  },
+  {
+   "word": "tão",
+   "start": 64.668,
+   "end": 64.881
+  },
+  {
+   "word": "fácil",
+   "start": 64.988,
+   "end": 65.201
+  },
+  {
+   "word": "escolher",
+   "start": 65.281,
+   "end": 65.601
+  },
+  {
+   "word": "guerra.",
+   "start": 65.681,
+   "end": 66.321
+  }
+ ]
+}
