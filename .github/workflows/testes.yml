@@ -1,0 +1,24 @@
+# Testes em todo PR (inclusive de forks): só leitura, sem segredos, só o evento pull_request.
+name: testes
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  unidade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: sintaxe de todo JS/MJS da lib, dos exemplos e das ferramentas
+        run: for f in lib/*.js exemplos/*/cena.js tools/*.mjs tests/*.mjs; do node --check "$f" || exit 1; done
+      - name: testes de unidade (sem navegador)
+        run: npm test
+      - name: sh -n nos scripts
+        run: for f in tools/*.sh; do sh -n "$f" || exit 1; done

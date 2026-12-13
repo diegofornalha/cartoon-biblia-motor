@@ -12,6 +12,7 @@ export function lemoDir() {
   if (!fs.existsSync(path.join(d, 'core/render/page.mjs'))) {
     console.error(`lemo-opuscar não encontrado em ${d}.\n` +
       '  git clone https://github.com/lemomo-ai/lemo-opuscar "$LEMO_DIR" && cd "$LEMO_DIR" && git checkout 439b98a && npm install\n' +
+      '  node node_modules/playwright-core/cli.js install chromium-headless-shell\n' +
       '  (ou aponte LEMO_DIR para um clone que já existe)');
     process.exit(2);
   }
