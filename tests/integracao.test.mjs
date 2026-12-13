@@ -24,6 +24,7 @@ for (const [nome, de, ate, msg] of [
   ['cangaPinos', 9, 9.5, /pinos para baixo/],
   ['golpe', 30, 30.5, /GOLPE/],
   ['semMoldura', 52, 52.3, /sem a moldura/],
+  ['pilar', 30, 30.5, /primeiro plano/],
 ]) test(`081: ?teste=${nome} falha`, opts, () => {
   const r = audit('exemplos/081-galatas5', '--teste', nome, '--de', String(de), '--ate', String(ate), '--tudo');
   assert.equal(r.status, 1, r.stdout + r.stderr); assert.match(r.stdout, msg);
