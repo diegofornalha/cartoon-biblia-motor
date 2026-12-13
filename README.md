@@ -20,6 +20,9 @@ links para dentro dela, para quem usa pelo terminal.
 - `modelo/` — o ponto de partida de uma cena nova.
 - `tools/` — `audit.mjs` (auditoria quadro a quadro), `render.sh` (render + áudio), `med.mjs` (brilho e céu no MP4).
 - `tests/` — `npm test` (sem navegador) e `npm run test:integracao` (abre as páginas; precisa do lemo-opuscar).
+- `audit.mjs`, `render.sh`, `ferramentas/med.mjs` e `ferramentas/audit-teste.mjs` na raiz — as ferramentas ORIGINAIS do
+  acervo, iguais às da produção (`node audit.mjs historias/<x> [passo]`, `sh render.sh <x> <áudio> <saída>`, mesma trava e
+  respiro). As versões novas, para as cenas sobre a `lib/`, ficam em `tools/`.
 - `historias/` — o acervo das 84 histórias no formato antigo (um `main.js` por história), como referência.
 - `vendor/` — three.js (licença MIT em `vendor/THREE-LICENSE`).
 
