@@ -1,0 +1,12 @@
+# renders e fotos geradas (grandes, reconstruíveis)
+historias/*/out/
+historias/*/stills/
+historias/*/*.png
+historias/*/*.jpg
+st3/
+*.mp4
+*.mov
+*.wav
+*.mp3
+node_modules/
+.DS_Store
