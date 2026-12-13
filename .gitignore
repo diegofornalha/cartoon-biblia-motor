@@ -1,9 +1,10 @@
 # renders e fotos geradas (grandes, reconstruíveis)
-historias/*/out/
-historias/*/stills/
+out/
+stills/
 historias/*/*.png
 historias/*/*.jpg
 st3/
+# áudio e vídeo nunca entram no repositório
 *.mp4
 *.mov
 *.wav

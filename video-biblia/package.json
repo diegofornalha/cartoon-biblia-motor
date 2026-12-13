@@ -1,0 +1,8 @@
+{
+  "name": "video-biblia",
+  "private": true,
+  "type": "module",
+  "description": "O módulo Vídeo bíblico do meu-bot: o Estúdio (server.mjs) e o motor (lib/, tools/, vendor/, modelo/). Sem dependências npm.",
+  "license": "MIT",
+  "engines": { "node": ">=20" }
+}

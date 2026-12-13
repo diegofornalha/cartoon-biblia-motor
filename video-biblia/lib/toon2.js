@@ -1,4 +1,9 @@
-
+// lib/toon2.js — o desenho dos personagens (cartões 2D). Uma só versão com todas as opções p.* das cópias 078–084:
+//   base 081/084 + p.sentadoDesce (080) + rostos gritaChoque/falaSerio/maravilha/assombro (083) + p.faL/p.faR, falaSerenoN, p.tabua/p.tabuaCinto, p.avental, p.veste, p.cajadoTopo (078/079/082), p.maoDeitada (082 revisão).
+// 066-corintios11: cópia de 062-joao16/toon2.js (versão de 12/12 02:03) + [066] p.calice/p.caliceK/p.caliceFrente (de 032-ultima-ceia, vinho ESCURO), p.paoK (pão maior),
+//   p.bracoFrente 'd'|'e' (o braço e o pão da mão desenhados POR CIMA do rosto: comer, beber), p.bochecha 0..1 (bochechas cheias), p.concha aceita 'e'|'d' (uma mão só), p.paoFrente (o pão por cima da barba), p.paoNaMao (a metade centrada na mão).
+// 062-joao16 (refeito): cópia INTEIRA de 064-rute/toon2.js (superconjunto do antigo: 058-visao-jope + falaAlegre/falaD de 060). [062 revisão] + p.concha (mãos em concha, palmas para cima: receber). Novidades herdadas: 'ternura' (olhar para baixo, regra 39), p.cabeca, p.obede (bebê ≤ 0,6 no colo), p.pontaManto, foice/feixe/espigas.
+// [064 · Rute] parte do toon2.js de 063-elias-baal + 'ternura', p.cabeca, p.obede (bebê 0,6 no colo), p.foice, p.feixe, p.espigaMao, p.cestaEspigas; [revisão v65] 'ternura' com pupilas para baixo e centradas, p.pontaManto.
 // Personagens 2D próprios (cabeça de feijão, membros de palito, contorno ameixa), desenhados em Canvas2D.
 // Espaço de desenho 600 x 1000, sola dos pés em y = 975 (mesma convenção do toon.ts da skill cartoon-3d-short).
 export const INK = '#241726';
@@ -33,28 +38,93 @@ const mix = (a, b, t) => { const A = parseInt(a.slice(1), 16), B = parseInt(b.sl
 const dk = (c, k) => mix(c, '#2a2350', k);
 
 // um braço: ombro → cotovelo → mão; ang = ângulo a partir da vertical para baixo (rad, + = para fora), bend = dobra do cotovelo
-function arm(g, sx, sy, side, ang, bend, color, skin, L = 120) {
+function arm(g, sx, sy, side, ang, bend, color, skin, L = 120, fa = 1) {   // [078] fa: o antebraço encurtado (vindo para a frente, em direção a quem vê)
   const a1 = ang * side, ex = sx + Math.sin(a1) * L, ey = sy + Math.cos(a1) * L;
-  const a2 = a1 + bend * side, hx = ex + Math.sin(a2) * L, hy = ey + Math.cos(a2) * L;
+  const a2 = a1 + bend * side, hx = ex + Math.sin(a2) * L * fa, hy = ey + Math.cos(a2) * L * fa;
   limb(g, [[sx, sy], [ex, ey], [hx, hy]], color, 30);
   ell(g, hx, hy, 19, 19, skin, 9);
   return [hx, hy];
 }
 
+// [073] + p.ergue 0..1 (olhar para cima erguendo o rosto: os traços sobem na cabeça, pupilas no centro), 'serenoN', 'perplexo', p.semOrelhas
+// [073] + falaChoque (olhos de choque fixos, boca falaN: "ai de mim")
 // [027] expressões combinadas: olhos e sobrancelhas de uma, boca de fala (sem as sobrancelhas sumirem a cada sílaba)
 const FALA = { falaTriste: 'sad', falaFocus: 'focus', falaConfuso: 'confuso', falaAngustia: 'angustia', falaSereno: 'semi',
   falaCalmo: 'calmo', falaSurpreso: 'surprised', falaFeliz: 'alegre',   // [031/034] trazidos da 034-emaus
-  falaMedo: 'medo', falaChora: 'chora' };   // [035] falaMedo: olhos de medo fixos, só a boca anima (negar com medo); falaChora: olhos fechados de choro fixos   // [033] falaSereno: olhos semiabertos fixos, só a boca anima   // [033] falaAngustia
-const FALA_N = new Set(['falaMedo', 'falaFocus', 'falaTriste', 'falaAngustia', 'falaChora']);
+  falaMedo: 'medo', falaChoque: 'choque', falaSerenoN: 'serenoN', falaChora: 'chora', falaFirme: 'firme', falaCorajoso: 'corajoso' };   // [049] falaCorajoso   // [042] falaFirme   // [035] falaMedo: olhos de medo fixos, só a boca anima (negar com medo); falaChora: olhos fechados de choro fixos   // [033] falaSereno: olhos semiabertos fixos, só a boca anima   // [033] falaAngustia
+const FALA_N = new Set(['falaChoque', 'falaFirme', 'falaMedo', 'falaFocus', 'falaTriste', 'falaAngustia', 'falaChora']);
+// [052] expressões de olhos abertos que aceitam o "olhar para o alto" forte (cima ≥ 0,9) e o tipo de sobrancelha de cada uma
+const OLHO_CIMA = { neutral: 'neutro', focus: 'neutro', surprised: 'neutro', choque: 'neutro', confuso: 'neutro', talk: 'neutro', calmo: 'neutro',
+  alegre: 'alegre', corajoso: 'alegre', sad: 'triste', medo: 'triste', angustia: 'triste', firme: 'firme', chama: 'firme' };
+// [077 revisão · regra 107] SACO DE PANO cru (fosco, sem brilho de verniz): silhueta torta e caída para um lado, a boca FRANZIDA com cordão e duas orelhas de pano,
+//   dobras irregulares na diagonal. k = quão cheio (1 bojudo … 0 pano murcho). modo: 'apoiado' (pousado: a base achata e espalha), 'pendurado' (preso pela boca na mão;
+//   vazio = pano chato e mole em dobras largas, a BOCA ABERTA), 'abraco' (contra o peito). (x, y) = o meio da boca (em cima); s = escala. Moedas lisas na boca só com k ≥ 0,5.
+export function desenhaSaco(g, x, y, s, k, modo = 'apoiado') {
+  k = Math.max(0, Math.min(1, k)); const pend = modo === 'pendurado', apo = modo === 'apoiado', vazio = 1 - k;
+  const H = (pend ? 250 + 40 * vazio : apo ? 215 : 210 + 10 * vazio) * s, pano = '#e6d2a6', sombra = '#cdb486';
+  const lado = apo ? 1 : pend ? -1 : 1;   // para que lado o pano cai
+  const hw = f => { const cheio = f < 0.13 ? 24 : 24 + 96 * Math.pow(Math.sin(Math.PI * Math.min(1, (f - 0.13) / 0.92) * 0.78), 0.9) * (f > 0.9 ? 1 - (f - 0.9) * 2.2 : 1);
+    const mole = 22 + 62 * Math.pow(f, 0.8) + 9 * Math.sin(f * 17);   // vazio: abre em leque até a barra
+    return (cheio * k + mole * vazio) * s; };
+  const desv = f => lado * (14 * k + 22 * vazio) * Math.pow(f, 1.6) * s;   // o corpo cai torto para um lado
+  const N = 26, L = [], R = [];
+  for (let i = 0; i <= N; i++) { const f = i / N, yy = y + 20 * s + f * (H - 20 * s), w = hw(f) * (apo && f > 0.8 ? 1 + (f - 0.8) * 0.9 : 1), d = desv(f);
+    L.push([x + d - w * (lado > 0 ? 0.9 : 1.1), yy]); R.push([x + d + w * (lado > 0 ? 1.1 : 0.9), yy]); }
+  // a barra de baixo: achatada se pousado; ondulada (bainha mole) se vazio
+  const base = []; for (let i = 1; i < 12; i++) { const a = i / 12, bx = L[N][0] + (R[N][0] - L[N][0]) * a; base.push([bx, y + H + (apo ? 4 * s : (10 * k + 14 * vazio * Math.sin(a * 9.4)) * s * Math.sin(Math.PI * a))]); }
+  const contorno = () => { g.beginPath(); g.moveTo(...L[0]); for (const q of L) g.lineTo(...q); for (const q of base) g.lineTo(...q); for (let i = N; i >= 0; i--) g.lineTo(...R[i]); g.closePath(); };
+  g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+  contorno(); g.fillStyle = pano; g.fill();
+  g.save(); contorno(); g.clip();
+  g.beginPath(); g.moveTo(R[0][0] - 6 * s, R[0][1]); for (let i = 0; i <= N; i++) g.lineTo(R[i][0] - (hw(i / N) * 0.38), R[i][1]); for (let i = N; i >= 0; i--) g.lineTo(R[i][0] + 30 * s, R[i][1]); g.closePath(); g.fillStyle = sombra; g.fill();   // um lado na sombra (chapado, sem degradê)
+  g.strokeStyle = 'rgba(120,88,40,.75)';
+  const dobras = k > 0.5 ? [[0.12, -0.2, 0.55, 0.35], [0.14, 0.25, 0.48, 0.6], [0.3, -0.55, 0.85, -0.15], [0.55, 0.15, 0.9, 0.55], [0.2, 0.05, 0.4, -0.3]]
+    : [[0.08, -0.15, 0.95, -0.55], [0.1, 0.1, 0.9, 0.2], [0.12, 0.3, 0.98, 0.75], [0.3, -0.05, 0.75, -0.3], [0.45, 0.4, 0.92, 0.5]];
+  for (const [f0, u0, f1, u1] of dobras) { const P = f => { const i = Math.round(f * N), cx = (L[i][0] + R[i][0]) / 2, w = (R[i][0] - L[i][0]) / 2; return [cx, w, L[i][1]]; };
+    const [c0, w0, y0] = P(f0), [c1, w1, y1] = P(f1); g.lineWidth = (5 + 3 * vazio) * s; g.beginPath(); g.moveTo(c0 + u0 * w0, y0); g.quadraticCurveTo((c0 + c1) / 2 + (u0 - u1) * 18 * s, (y0 + y1) / 2, c1 + u1 * w1, y1); g.stroke(); }
+  g.restore();
+  contorno(); g.lineWidth = 8 * s; g.strokeStyle = INK; g.stroke();
+  // a boca: franzida e amarrada (cheio) ou ABERTA e caída (vazio); duas orelhas de pano; o cordão com a ponta solta
+  const by = y + 20 * s;
+  if (k >= 0.35 || !pend) {
+    for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(x + sd * 8 * s, by); g.quadraticCurveTo(x + sd * 30 * s, y - 14 * s, x + sd * 40 * s, y - 2 * s); g.quadraticCurveTo(x + sd * 26 * s, y + 6 * s, x + sd * 14 * s, by + 4 * s); g.closePath(); g.fillStyle = pano; g.fill(); g.lineWidth = 7 * s; g.strokeStyle = INK; g.stroke(); }
+    for (let i = -2; i <= 2; i++) stroke(g, [[x + i * 6 * s, by - 6 * s], [x + i * 5 * s, by + 12 * s]], 3 * s, 'rgba(120,88,40,.8)');   // o pano franzido
+    if (k >= 0.5) for (const [dx, dy] of [[-12, -4], [6, -9], [16, -2]]) ell(g, x + dx * s, by - 4 * s + dy * s, 12 * s, 6 * s, '#f2c230', 5 * s);   // moedas lisas na boca
+  } else { ell(g, x + 4 * s, by + 4 * s, 26 * s, 9 * s, '#5a3a1c', 6 * s); for (const sd of [-1, 1]) stroke(g, [[x + sd * 24 * s, by + 2 * s], [x + sd * 38 * s, by + 22 * s]], 7 * s); }   // a boca ABERTA e caída
+  stroke(g, [[x - 22 * s, by + 10 * s], [x + 22 * s, by + 12 * s]], 9 * s, '#7a5428'); stroke(g, [[x + 20 * s, by + 12 * s], [x + 30 * s, by + 40 * s], [x + 24 * s, by + 58 * s]], 5 * s, '#7a5428');   // o cordão e a ponta solta
+  g.restore();
+}
 export function face(g, cx, cy, e, blink, look = 0, cima = 0) {
+  // [083] gritaChoque: clamor desesperado (regra 36): olhos de CHOQUE fixos e boca em "O" grande — nunca sorriso; falaSerio: olhos neutros abertos + boca falaN;
+  //   maravilha: "o Senhor é Deus" (espanto alegre SEM festa): olhos de espanto (surprised) e boca aberta em "D" pequena, sem braços para o alto
+  if (e === 'gritaChoque') return face0(g, cx, cy, 'choque', blink, look, cima, 'gritaO');
+  if (e === 'falaSerio') return face0(g, cx, cy, 'serenoN', blink, look, cima, 'falaN');
+  if (e === 'maravilha') return face0(g, cx, cy, 'surprised', blink, look, cima, 'falaD');
+  if (e === 'assombro') return face0(g, cx, cy, 'perplexo', blink, look, cima, 'choque');   // [083 rev] assombro reverente: sobrancelhas neutras erguidas, pupilas no centro, boca em "O" (nunca sorriso)
+  if (e === 'falaSerenoN') return face0(g, cx, cy, 'serenoN', blink, look, cima, 'falaNeu');   // [078] fala neutra: olhos abertos, boca aberta reta (nem sorriso, nem "o")
   // [035 revisão] fala de medo, foco, tristeza, angústia e choro: boca aberta de cantos para baixo ('falaN'), nunca o 'talk' (lia como sorriso)
+  if (e === 'falaAlegre') return face0(g, cx, cy, 'alegre', blink, look, cima, 'falaD');   // [060 revisão → 061, regra 30] fala alegre: olhos do 'alegre' fixos e boca em "D" bem aberta (o 'talk' redondo lia como espanto)
   if (FALA[e]) return face0(g, cx, cy, FALA[e], blink, look, cima, FALA_N.has(e) ? 'falaN' : 'talk');
   return face0(g, cx, cy, e, blink, look, cima);
 }
 function face0(g, cx, cy, e, blink, look = 0, cima = 0, boca) { // [021] cima = olhos para o alto
   const ex = 40, ey = cy + 10 - cima * 14, lx = look * 8;
-  if (blink || e === 'sleep' || e === 'sereno' || e === 'serenoSorri') {   // [032→038] serenoSorri: olhos fechados em paz, sorriso de boca fechada
+  if (cima >= 0.9 && !blink && OLHO_CIMA[e]) { // [052] olhar para o alto que se lê sem som: branco do olho inteiro, pupila colada no alto (o branco aparece EMBAIXO dela), sobrancelhas erguidas
+    const sy = cy + 2, up = Math.min(1, (cima - 0.9) / 0.3), tipo = OLHO_CIMA[e];
+    for (const s of [-1, 1]) { const x = cx + s * ex;
+      ell(g, x, sy, 22, 27, '#ffffff', 6);
+      g.save(); g.beginPath(); g.ellipse(x, sy, 19, 24, 0, 0, Math.PI * 2); g.clip();
+      ell(g, x + look * 6, sy - 9 - 5 * up, 12, 15, INK, 0);
+      if (tipo === 'alegre') ell(g, x + look * 6 + 4, sy - 16 - 5 * up, 4, 4.5, '#ffffff', 0);
+      g.restore();
+      if (tipo === 'triste') stroke(g, [[x - s * 14, sy - 50], [x + s * 22, sy - 34]], 9);          // pontas de dentro para cima (preocupação)
+      else if (tipo === 'firme') stroke(g, [[x - 22, sy - 40], [x + 22, sy - 40]], 9);
+      else arc(g, x, sy - 44, 19, 9, 200, 340, 8); }                                          // erguidas (espanto, esperança)
+  } else if (blink || e === 'sleep' || e === 'sereno' || e === 'serenoSorri') {   // [032→038] serenoSorri: olhos fechados em paz, sorriso de boca fechada
     arc(g, cx - ex, ey, 18, 10, 20, 160, 9); arc(g, cx + ex, ey, 18, 10, 20, 160, 9);
+  } else if (e === 'reverente') { // [050 revisão] carinho reverente: olhos fechados para baixo, sobrancelhas suaves e SIMÉTRICAS (boca fechada e reta, abaixo)
+    arc(g, cx - ex, ey + 2, 18, 9, 20, 160, 9); arc(g, cx + ex, ey + 2, 18, 9, 20, 160, 9);
+    arc(g, cx - ex, ey - 34, 18, 6, 200, 340, 7); arc(g, cx + ex, ey - 34, 18, 6, 200, 340, 7);
   } else if (e === 'happy') {
     arc(g, cx - ex, ey + 6, 18, 16, 200, 340, 10); arc(g, cx + ex, ey + 6, 18, 16, 200, 340, 10);
   } else if (e === 'angry' || e === 'bravo') { // [026] bravo = olhos de raiva com a boca aberta gritando
@@ -106,15 +176,31 @@ function face0(g, cx, cy, e, blink, look = 0, cima = 0, boca) { // [021] cima = 
     ell(g, cx - ex + lx, ey, 13, 19, INK, 0); ell(g, cx + ex + lx, ey, 13, 19, INK, 0);
     ell(g, cx - ex + lx + 4, ey - 7, 4.5, 5.5, '#ffffff', 0); ell(g, cx + ex + lx + 4, ey - 7, 4.5, 5.5, '#ffffff', 0);
     arc(g, cx - ex, ey - 38, 19, 9, 200, 340, 8); arc(g, cx + ex, ey - 38, 19, 9, 200, 340, 8);
+  } else if (e === 'corajoso') { // [046] coragem: olhos abertos e decididos, sobrancelhas retas um pouco erguidas (sem raiva)
+    ell(g, cx - ex + lx, ey + 2, 12, 18, INK, 0); ell(g, cx + ex + lx, ey + 2, 12, 18, INK, 0);
+    ell(g, cx - ex + lx + 4, ey - 5, 4, 5, '#ffffff', 0); ell(g, cx + ex + lx + 4, ey - 5, 4, 5, '#ffffff', 0);
+    stroke(g, [[cx - ex - 22, ey - 34], [cx - ex + 18, ey - 32]], 9); stroke(g, [[cx + ex - 18, ey - 32], [cx + ex + 22, ey - 34]], 9);
+  } else if (e === 'firme') { // [042] firme: olhos de foco e sobrancelhas baixas e retas, um pouco inclinadas para o meio
+    ell(g, cx - ex + lx, ey + 4, 11, 17, INK, 0); ell(g, cx + ex + lx, ey + 4, 11, 17, INK, 0);
+    stroke(g, [[cx - ex - 22, ey - 30], [cx - ex + 18, ey - 23]], 9); stroke(g, [[cx + ex - 18, ey - 23], [cx + ex + 22, ey - 30]], 9);
   } else if (e === 'chora') { // [035] choro amargo: olhos bem fechados (curva para baixo, apertada), sobrancelhas de dor com as pontas de dentro bem altas, ruga
     arc(g, cx - ex, ey + 2, 19, 9, 15, 165, 10); arc(g, cx + ex, ey + 2, 19, 9, 15, 165, 10);
     stroke(g, [[cx - ex - 24, ey - 18], [cx - ex + 16, ey - 38]], 9); stroke(g, [[cx + ex - 16, ey - 38], [cx + ex + 24, ey - 18]], 9);
     stroke(g, [[cx - 6, ey - 44], [cx - 4, ey - 30]], 5); stroke(g, [[cx + 6, ey - 44], [cx + 4, ey - 30]], 5);
+  } else if (e === 'ternura') { // [064 → revisão v65, 3ª] carinho olhando PARA BAIXO (lição 047): olho branco aberto e redondo, pupila colada EMBAIXO e
+    // centrada em x (lê como "olhando para o colo", sem pálpebra a meio olho, que lia como malícia); sobrancelhas suaves e SIMÉTRICAS; sorriso fechado
+    for (const s of [-1, 1]) { const x = cx + s * ex; ell(g, x, ey + 2, 19, 22, '#ffffff', 6);
+      g.save(); g.beginPath(); g.ellipse(x, ey + 2, 16, 19, 0, 0, Math.PI * 2); g.clip(); ell(g, x + look * 7, ey + 14, 11, 12, INK, 0); g.restore(); }
+    arc(g, cx - ex, ey - 34, 17, 6, 200, 340, 7); arc(g, cx + ex, ey - 34, 17, 6, 200, 340, 7);
+  } else if (e === 'abatido') { // [048→056] cansado e triste: olhos semiabertos (pálpebra reta e baixa) com sobrancelhas de tristeza
+    for (const sd of [-1, 1]) { g.save(); g.beginPath(); g.rect(cx + sd * ex - 20, ey - 2, 40, 30); g.clip(); ell(g, cx + sd * ex + lx, ey + 4, 11, 16, INK, 0); g.restore(); stroke(g, [[cx + sd * ex - 18, ey - 2], [cx + sd * ex + 18, ey - 2]], 8); }
+    stroke(g, [[cx - ex - 22, ey - 22], [cx - ex + 16, ey - 34]], 9); stroke(g, [[cx + ex - 16, ey - 34], [cx + ex + 22, ey - 22]], 9);
   } else if (e === 'sad') {
     ell(g, cx - ex + lx, ey + 4, 11, 16, INK, 0); ell(g, cx + ex + lx, ey + 4, 11, 16, INK, 0);
     stroke(g, [[cx - ex - 22, ey - 22], [cx - ex + 16, ey - 34]], 9); stroke(g, [[cx + ex - 16, ey - 34], [cx + ex + 22, ey - 22]], 9);
   } else {
     ell(g, cx - ex + lx, ey + (e === 'focus' ? 4 : 0), 11, 18, INK, 0); ell(g, cx + ex + lx, ey + (e === 'focus' ? 4 : 0), 11, 18, INK, 0);
+    if (e === 'perplexo') { arc(g, cx - ex, ey - 40, 19, 9, 200, 340, 8); arc(g, cx + ex, ey - 40, 19, 9, 200, 340, 8); }   // [073] sem entender: sobrancelhas neutras ERGUIDAS e simétricas (nada de deboche)
     if (e === 'tired') { // pálpebras pesadas + olheiras
       stroke(g, [[cx - ex - 20, ey - 4], [cx - ex + 20, ey - 1]], 9); stroke(g, [[cx + ex - 20, ey - 1], [cx + ex + 20, ey - 4]], 9);
       arc(g, cx - ex, ey + 22, 14, 6, 20, 160, 5, '#b77f6a'); arc(g, cx + ex, ey + 22, 14, 6, 20, 160, 5, '#b77f6a');
@@ -124,6 +210,10 @@ function face0(g, cx, cy, e, blink, look = 0, cima = 0, boca) { // [021] cima = 
   arc(g, cx + 4, cy + 40, 12, 9, -60, 110, 8);
   const my = cy + 78;
   if (boca) e = boca;
+  if (e === 'falaD') { // [060 revisão] boca em "D": borda de cima reta, fundo bem redondo, língua rosada
+    g.beginPath(); g.moveTo(cx - 30, my - 8); g.lineTo(cx + 30, my - 8); g.quadraticCurveTo(cx + 32, my + 50, cx, my + 52); g.quadraticCurveTo(cx - 32, my + 50, cx - 30, my - 8); g.closePath();
+    g.fillStyle = '#5a1e28'; g.fill(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke(); g.save(); g.clip(); ell(g, cx, my + 40, 20, 13, '#e86e78', 0); g.restore(); return; }
+  if (e === 'gritaO') { g.beginPath(); g.ellipse(cx, my + 14, 24, 32, 0, 0, Math.PI * 2); g.fillStyle = '#5a1e28'; g.fill(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke(); return; }   // [083, de 063] boca em "O" de grito, alta
   if (e === 'sorrisoFalso') { stroke(g, [[cx - 24, my - 2], [cx + 2, my + 4], [cx + 22, my - 2], [cx + 32, my - 12]], 8); return; } // [027] sorriso torto de boca fechada
   if (e === 'happy') {
     g.beginPath(); g.moveTo(cx - 38, my - 6); g.quadraticCurveTo(cx, my + 50, cx + 38, my - 6); g.closePath();
@@ -157,16 +247,21 @@ function face0(g, cx, cy, e, blink, look = 0, cima = 0, boca) { // [021] cima = 
     g.fillStyle = '#5a1e28'; g.fill(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke(); }
   else if (e === 'chama') { g.beginPath(); g.ellipse(cx, my + 8, 30, 30, 0, 0, Math.PI * 2); g.fillStyle = '#5a1e28'; g.fill(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke();
     g.save(); g.clip(); ell(g, cx, my + 32, 20, 11, '#e86e78', 0); g.restore(); }
-  else if (e === 'serenoSorri') arc(g, cx, my - 8, 24, 13, 25, 155, 8);   // [032→038]
+  else if (e === 'serenoSorri' || e === 'ternura') arc(g, cx, my - 8, 24, 13, 25, 155, 8);   // [064] ternura: o mesmo sorriso de boca fechada   // [032→038]
   else if (e === 'sopra') { ell(g, cx + 4, my, 13, 11, '#e89a8a', 7); ell(g, cx + 4, my, 5, 4, '#5a1e28', 0); }   // [038] lábios em bico, soprando
   else if (e === 'talk') ell(g, cx, my - 2, 20, 13, '#5a1e28', 8);
-  else if (e === 'sad') arc(g, cx, my + 14, 24, 14, 200, 340, 8);
+  else if (e === 'falaNeu') { g.beginPath(); g.roundRect(cx - 21, my - 9, 42, 15, 7); g.fillStyle = '#5a1e28'; g.fill(); g.lineWidth = 7; g.strokeStyle = INK; g.stroke(); }
+  else if (e === 'sad' || e === 'abatido') arc(g, cx, my + 14, 24, 14, 200, 340, 8);   // [056] abatido (de 048)
   else if (e === 'sleep') ell(g, cx, my + 2, 9, 8, '#5a1e28', 6);
   else if (e === 'bravo') { g.beginPath(); g.moveTo(cx - 34, my + 4); g.quadraticCurveTo(cx, my - 18, cx + 34, my + 4); g.quadraticCurveTo(cx + 30, my + 40, cx, my + 42); g.quadraticCurveTo(cx - 30, my + 40, cx - 34, my + 4); g.closePath();
     g.fillStyle = '#5a1e28'; g.fill(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke(); g.save(); g.clip(); g.fillStyle = '#ffffff'; g.fillRect(cx - 40, my - 20, 80, 16); g.restore(); }
   else if (e === 'angry') arc(g, cx, my + 16, 26, 16, 200, 340, 9);
   else if (e === 'tired') stroke(g, [[cx - 24, my + 4], [cx - 8, my - 2], [cx + 8, my + 4], [cx + 24, my - 1]], 8);
   else if (e === 'focus') stroke(g, [[cx - 18, my], [cx + 18, my]], 8);
+  else if (e === 'reverente') stroke(g, [[cx - 14, my - 4], [cx + 14, my - 4]], 7);
+  else if (e === 'serenoN' || e === 'perplexo') stroke(g, [[cx - 16, my - 2], [cx + 16, my - 2]], 7);   // [073] boca fechada e reta (sereno neutro de olhos abertos; perplexo)   // [050 revisão] boca fechada, sem bico, sem sorriso torto
+  else if (e === 'firme') stroke(g, [[cx - 22, my + 4], [cx, my], [cx + 22, my + 4]], 8);   // [042]
+  else if (e === 'corajoso') arc(g, cx, my - 10, 20, 10, 25, 155, 8);   // [046→049] coragem: sorriso pequeno e firme
   else arc(g, cx, my - 14, 26, 18, 30, 150, 8);
 }
 
@@ -178,7 +273,7 @@ function face0(g, cx, cy, e, blink, look = 0, cima = 0, boca) { // [021] cima = 
 // [025] e: 'chama'; p.faixas (enrolado em ataduras de linho: túnica, braços e pés), p.faixaSolta [[u,v],[u,v]], p.choro 0..1 + p.choroFase, p.cobertor (cor ou true)
 // [016] figura de luz (D.luz ou p.luz): a mesma silhueta do drawRobed, branco-dourado luminoso, contorno dourado claro,
 // auréola escura fina (contraste contra o fogo) e halo claro em volta; SEM rosto.
-let _luzCv = null;
+let _luzCv = null, _luzCv2 = null;
 function drawLuz(g, p, D) {
   if (!_luzCv) { _luzCv = document.createElement('canvas'); _luzCv.width = 600; _luzCv.height = 1000; }
   const o = _luzCv.getContext('2d', { willReadFrequently: true }); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, 600, 1000);
@@ -188,6 +283,14 @@ function drawLuz(g, p, D) {
     if (L < 0.45) { d[i] = 255; d[i + 1] = 196; d[i + 2] = 60; }                       // contorno: dourado claro
     else { d[i] = 255; d[i + 1] = Math.round(252 - 26 * k - (1 - L) * 40); d[i + 2] = Math.round(236 - 90 * k - (1 - L) * 80); } }   // corpo: branco em cima, dourado embaixo
   o.putImageData(im, 0, 0);
+  if (p.luzHalo === false || D.luzHalo === false) { // [052] sem halo no cartão (o degradê semitransparente apagava o cartão vizinho, lições 044/046): contorno OPACO dourado-escuro; o brilho fica num glow 3D separado
+    if (!_luzCv2) { _luzCv2 = document.createElement('canvas'); _luzCv2.width = 600; _luzCv2.height = 1000; }
+    const o2 = _luzCv2.getContext('2d'); o2.globalCompositeOperation = 'source-over'; o2.clearRect(0, 0, 600, 1000); o2.drawImage(_luzCv, 0, 0);
+    o2.globalCompositeOperation = 'source-in'; o2.fillStyle = D.luzContorno || '#b8862a'; o2.fillRect(0, 0, 600, 1000); o2.globalCompositeOperation = 'source-over';
+    g.clearRect(0, 0, 600, 1000);
+    for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; g.drawImage(_luzCv2, Math.cos(a) * 7, Math.sin(a) * 7); }
+    g.drawImage(_luzCv, 0, 0); return;
+  }
   g.clearRect(0, 0, 600, 1000); g.save();
   g.shadowColor = 'rgba(255,244,200,1)'; g.shadowBlur = 70; g.drawImage(_luzCv, 0, 0); g.drawImage(_luzCv, 0, 0);   // halo claro largo
   g.shadowColor = 'rgba(110,30,10,.75)'; g.shadowBlur = 16; g.drawImage(_luzCv, 0, 0);                          // auréola escura fina
@@ -205,6 +308,13 @@ export function bebe(g, x, y, acordado) {
   else { arc(g, bx - 18, by + 2, 11, 7, 20, 160, 6); arc(g, bx + 18, by + 2, 11, 7, 20, 160, 6); arc(g, bx, by + 22, 9, 5, 20, 160, 5); }
   g.fillStyle = 'rgba(230,110,120,.5)'; g.beginPath(); g.ellipse(bx - 32, by + 18, 9, 6, 0, 0, 7); g.ellipse(bx + 32, by + 18, 9, 6, 0, 0, 7); g.fill();
 }
+// [078] geometria da TABUINHA no cartão a partir da palma esquerda (hl): a palma fica sob a borda de baixo, a 50 unidades da borda esquerda
+export const TAB_W = 176, TAB_H = 124, TAB_LIN = 3, TAB_MAO = [30, 32], TAB_CINTO = [336, 666];   // TAB_CINTO: o meio da borda DIREITA da tabuinha pendurada na faixa (onde a mão a pega)   // TAB_MAO: a mão que escreve fica 30 à direita e 32 abaixo da ponta do estilete
+export function tabuaGeo(hx, hy) { const x0 = hx - 50, y0 = hy - 8 - TAB_H; return { x0, y0, w: TAB_W, h: TAB_H, cx: x0 + TAB_W / 2, cy: y0 + TAB_H / 2, xa: x0 + 36, xb: x0 + TAB_W - 36 }; }
+export function tabuaGeoD(hx, hy) { const x0 = hx - (TAB_W - 50), y0 = hy - 8 - TAB_H; return { x0, y0, w: TAB_W, h: TAB_H, cx: x0 + TAB_W / 2, cy: y0 + TAB_H / 2, xa: x0 + 36, xb: x0 + TAB_W - 36 }; }
+const onda = (s, r) => 7 * Math.sin(s * 0.21 + r * 1.7) * (0.65 + 0.35 * Math.sin(s * 0.06 + r));
+// ponta do estilete para o progresso k (0..1): as 3 linhas onduladas, uma depois da outra
+export function tabuaPonta(hx, hy, k) { const G = tabuaGeo(hx, hy), L = G.xb - G.xa, kk = Math.min(0.99999, Math.max(0, k)) * TAB_LIN, r = Math.floor(kk), s2 = (kk - r) * L; return [G.xa + s2, G.y0 + 34 + r * 28 + onda(s2, r)]; }
 export function drawRobed(g, p, D) {
   if (D.luz || p.luz) return drawLuz(g, p, D);
   const skin = D.pele, robe = D.manto, hair = D.cabelo || '#3a2a20';
@@ -221,20 +331,40 @@ export function drawRobed(g, p, D) {
   // [017] p.ajoelhado refeito: tronco ereto, corpo só 210 mais baixo (~25%), túnica reta até o chão com base estreita,
   // dois joelhos pequenos marcando a barra, sem pés na frente; atrás da barra aparece a sola de um pé
   // [033] p.chao: sentado no chão de pernas cruzadas (a túnica faz uma roda larga no chão, os dois joelhos dos lados, corpo 330 mais baixo)
-  const AJ = !!p.ajoelhado, CH = !!p.chao && !AJ, RB = AJ ? 748 : CH ? 640 : p.sentado ? 700 : 940, RW = AJ ? -6 : CH ? 40 : p.sentado ? 30 : 0;
-  if (p.sentado) { limb(g, [[250, 830], [248, 946]], dk(robe, .25), 58); limb(g, [[350, 830], [352, 946]], dk(robe, .25), 58); }
+  // [036→044] p.ajoelhado aceita 0..1 (descida contínua; pés escondidos sob a barra, joelhos opacos a partir de 0,5)
+  // [044] p.sentado aceita 0..1: levantar/sentar contínuo (o corpo desce 150·k, a barra sobe até o colo, as canelas aparecem)
+  const aj = p.ajoelhado === true ? 1 : Math.max(0, Math.min(1, +p.ajoelhado || 0));
+  const sd = aj > 0 ? 0 : (p.sentado === true ? 1 : Math.max(0, Math.min(1, +p.sentado || 0)));
+  const SDV = p.sentadoDesce || 150;   // [080 ← 069 rev] assento baixo: o corpo desce SDV·sd (padrão 150; um toco baixo ≈ 300)
+  const AJ = aj > 0, CH = !!p.chao && !AJ, SD = sd > 0 && !CH, RB = AJ ? 940 + (748 - 940) * aj : CH ? 640 : SD ? 940 - (SDV + 90) * sd : 940, RW = AJ ? -6 * aj : CH ? 40 : SD ? 30 * sd : 0;
+  if (SD) { const y0 = 946 - (SDV > 200 ? 70 : 116) * Math.min(1, sd * 1.4); limb(g, [[250, y0], [248, 946]], dk(robe, .25), 58); limb(g, [[350, y0], [352, 946]], dk(robe, .25), 58); }
   if (CH) { ell(g, 300, 938, 190, 46, dk(robe, .3), 11); ell(g, 300, 930, 150, 30, dk(robe, .18), 0); }
-  else if (AJ) { // as solas dos dois pés, atrás, saindo pelos lados da barra (dedos no chão, calcanhar para cima)
-    for (const sd of [-1, 1]) { ell(g, 300 + sd * 150, 926, 26, 44, '#5a3a28', 9, sd * 0.25); ell(g, 300 + sd * 153, 918, 14, 25, '#a07a5a', 0, sd * 0.25); } }
+  else if (aj >= 0.5) { /* [038 revisão] de joelhos: os pés ficam escondidos sob a barra */
+    if (p.solas) { // [070 revisão] as SOLAS dos pés aparecem atrás da barra, dos dois lados (de joelhos não lê como "baixinho"): sola clara, calcanhar e dedinhos
+      const k = Math.min(1, (aj - 0.5) * 2);
+      for (const [x, s] of [[150, -1], [450, 1]]) { g.save(); g.translate(x, 952 - 6 * k); g.rotate(s * 0.35);
+        g.beginPath(); g.ellipse(0, 0, 30, 40 * k + 4, 0, 0, 7); g.fillStyle = '#5a3a28'; g.fill(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke();
+        g.beginPath(); g.ellipse(0, 2, 20, 30 * k + 2, 0, 0, 7); g.fillStyle = mix(skin, '#ffe8d0', .35); g.fill();
+        for (let i = 0; i < 4; i++) ell(g, -14 + i * 9, -30 * k - 4, 5, 5, mix(skin, '#ffe8d0', .35), 3);
+        g.restore(); } } }
+  else if (p.pesDescalcos) { // [050] pés descalços (cor de pele, dedinhos), maiores para ler no close; p.pesMolhados 0..1 = brilho de água; p.pesPerfume 0..1 = brilho dourado do perfume
+    for (const [x, sdp] of [[255 + st, -1], [345 - st, 1]]) {
+      g.beginPath(); g.ellipse(x + sdp * 6, 956, 42, 20, 0, 0, 7); g.fillStyle = skin; g.fill(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke();
+      for (let k = 0; k < 5; k++) ell(g, x + sdp * 6 + (k - 2) * 14, 966 - Math.abs(k - 2) * 2, 7, 6, skin, 4);   // dedinhos na frente
+      if (p.pesMolhados > 0) { g.save(); g.globalAlpha = Math.min(1, p.pesMolhados); g.fillStyle = 'rgba(150,215,250,.55)'; g.beginPath(); g.ellipse(x + sdp * 4, 952, 30, 11, 0, 0, 7); g.fill();
+        g.fillStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.ellipse(x - 10, 947, 9, 3.5, -0.2, 0, 7); g.fill(); g.beginPath(); g.ellipse(x + 12, 958, 5, 2.5, 0, 0, 7); g.fill(); g.restore(); }
+      if (p.pesPerfume > 0) { g.save(); g.globalAlpha = Math.min(1, p.pesPerfume); g.fillStyle = 'rgba(250,200,90,.6)'; g.beginPath(); g.ellipse(x + sdp * 2, 950, 34, 13, 0, 0, 7); g.fill();
+        g.fillStyle = 'rgba(255,248,210,.95)'; g.beginPath(); g.ellipse(x + 6, 944, 8, 3.5, 0.2, 0, 7); g.fill(); g.restore(); } } }
   else { const pe = p.faixas ? '#efe8d8' : '#5a3a28'; ell(g, 255 + st, 958, 34, 17, pe, 8); ell(g, 345 - st, 958, 34, 17, pe, 8);
     if (p.faixas) for (const x of [255 + st, 345 - st]) stroke(g, [[x - 8, 944], [x + 4, 972]], 4, '#bdb29a'); }
-  if (p.sentado && !AJ && !CH) g.translate(0, 150);
+  if (SD) g.translate(0, SDV * sd);
   if (CH) g.translate(0, 330);
-  if (AJ) g.translate(0, 210);
+  if (AJ) g.translate(0, 210 * aj);
   if (D.capa) { // capa de general caindo dos ombros, atrás do corpo
     g.beginPath(); g.moveTo(205, 410); g.quadraticCurveTo(300, 392, 395, 410); g.lineTo(488 + sw, RB + 10); g.quadraticCurveTo(300, RB + 40, 112 + sw, RB + 10); g.closePath();
     g.fillStyle = shadeGrad(g, 150, 420, 450, 900, D.capa, dk(D.capa, .4)); g.fill(); g.lineWidth = 12; g.strokeStyle = INK; g.lineJoin = 'round'; g.stroke();
   }
+  if (p.bracoTras === 'd') limb(g, [[386, 455], [462, 556], [360, 640]], dk(robe, .25), 30);   // [070 revisão] o braço direito dobrado para TRÁS das costas (a mão some atrás do corpo; o cotovelo aparece)
   // túnica longa
   g.beginPath(); g.moveTo(215, 405); g.quadraticCurveTo(300, 380, 385, 405); g.lineTo(445 + RW + sw, RB); g.quadraticCurveTo(300, RB + 22, 155 - RW + sw, RB); g.closePath();
   g.fillStyle = shadeGrad(g, 200, 420, 420, 900, robe, dk(robe, .35)); g.fill();
@@ -248,7 +378,12 @@ export function drawRobed(g, p, D) {
     for (let x = 110; x < 500; x += 22) stroke(g, [[x, 380], [x - 8, 990]], 3, mix(robe, '#ffffff', .18));
     for (const [x, y] of [[220, 560], [360, 760]]) { g.fillStyle = dk(robe, .15); g.fillRect(x, y, 60, 50); g.lineWidth = 5; g.strokeStyle = dk(robe, .45); g.setLineDash([10, 8]); g.strokeRect(x, y, 60, 50); g.setLineDash([]); }
   }
-  if (D.barra) { g.fillStyle = D.barra; g.fillRect(100, RB - 56, 400, 26); g.fillRect(287, 430, 26, RB - 480); }
+  if (p.sujo > 0) { // [056] corpo "marcado": manchas cinza-arroxeadas e um remendo na túnica (sem sangue, sem ferida); p.sujo 0..1 = quantas manchas já apareceram (uma a uma, crescendo)
+    const M = [[232, 520, 34, 24, 0.3], [372, 612, 30, 22, -0.4], [260, 760, 40, 26, 0.1], [352, 860, 34, 20, 0.5], [318, 470, 22, 16, -0.2], [208, 880, 26, 18, 0.2]];
+    M.forEach(([x, y, rx, ry, r], i) => { const k = Math.max(0, Math.min(1, p.sujo * M.length - i)); if (k <= 0) return; g.beginPath(); g.ellipse(x, y, rx * (0.4 + 0.6 * k), ry * (0.4 + 0.6 * k), r, 0, 7); g.fillStyle = `rgba(48,36,44,${0.8 * k})`   /* [075] mais escuras: precisam se ler no manto verde */; g.fill(); });
+    // [075 revisão] sem o remendo tracejado (lia como caixa de seleção): só as manchas cheias
+  }
+  if (D.barra) { g.fillStyle = D.barra; g.fillRect(100, RB - 56, 400, 26); if (!D.faixa) g.fillRect(287, 430, 26, RB - 480); }   // [047] com cinto, sem a listra vertical (listra + cinto formavam uma cruz)
   if (D.pelos) { // roupa de pelos de camelo: tufos mais escuros e mais claros
     for (let i = 0; i < 140; i++) { const x = 150 + ((i * 97) % 300), y = 420 + ((i * 53) % 520); g.strokeStyle = i % 3 ? dk(robe, .3) : mix(robe, '#ffffff', .25); g.lineWidth = 5; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 8, y + 18); g.stroke(); }
   }
@@ -281,6 +416,12 @@ export function drawRobed(g, p, D) {
   }
   g.beginPath(); g.moveTo(215, 405); g.quadraticCurveTo(300, 380, 385, 405); g.lineTo(445 + RW + sw, RB); g.quadraticCurveTo(300, RB + 22, 155 - RW + sw, RB); g.closePath();
   g.lineWidth = 12; g.strokeStyle = INK; g.lineJoin = 'round'; g.stroke();
+  if (p.pontaManto) { // [revisão v65] a ponta do manto puxada por outra mão: uma aba de pano sai da barra (lado esquerdo do desenho) até p.pontaManto = [u, v]
+    const [tu, tv] = p.pontaManto, a0 = [160 - RW + sw, RB - 24], a1 = [236, RB + 14];
+    g.beginPath(); g.moveTo(a0[0], a0[1]); g.quadraticCurveTo((a0[0] + tu) / 2 - 10, (a0[1] + tv) / 2, tu, tv); g.quadraticCurveTo((a1[0] + tu) / 2, (a1[1] + tv) / 2 + 14, a1[0], a1[1]); g.closePath();
+    g.fillStyle = dk(robe, .12); g.fill(); g.lineWidth = 10; g.strokeStyle = INK; g.lineJoin = 'round'; g.stroke();
+    if (D.barra) stroke(g, [[(a1[0] + tu) / 2 + 6, (a1[1] + tv) / 2 + 2], [tu + 4, tv - 6]], 10, D.barra);
+  }
   if (D.pelos) { // barra em franja
     g.beginPath(); for (let k = 0; k <= 12; k++) { const x = 160 + sw + k * 23.5; g.lineTo(x, 936 + (k % 2) * 26); } g.lineTo(445 + sw, 936); g.closePath();
     g.fillStyle = dk(robe, .2); g.fill(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke();
@@ -294,8 +435,10 @@ export function drawRobed(g, p, D) {
     g.fillStyle = D.nemes[0]; g.fill(); g.clip(); g.fillStyle = D.nemes[1]; for (let y = 220; y < 520; y += 44) g.fillRect(100, y, 400, 20); g.restore();
     g.beginPath(); g.moveTo(168, 210); g.lineTo(128, 520); g.lineTo(472, 520); g.lineTo(432, 210); g.closePath(); g.lineWidth = 12; g.strokeStyle = INK; g.stroke();
   } else if (D.estilo === 'longo') {
+    if (p.acenoCabelo) g.translate(0, p.acenoCabelo);   // [050 revisão] curvada: o cabelo comprido desce junto com a cabeça (sem a "mancha" de cabelo parada no lugar)
     g.beginPath(); g.moveTo(150, 230); g.quadraticCurveTo(122, 440, 175, 485); g.lineTo(425, 485); g.quadraticCurveTo(478, 440, 450, 230); g.quadraticCurveTo(300, 80, 150, 230); g.closePath();
     g.fillStyle = hair; g.fill(); g.lineWidth = 12; g.strokeStyle = INK; g.stroke();
+    if (p.acenoCabelo) g.translate(0, -p.acenoCabelo);
   }
   if (p.barriga) { // [019] barriga de grávida: a túnica arredonda na frente da cintura
     g.beginPath(); g.ellipse(300, 660, 128, 108, 0, 0, Math.PI * 2); g.fillStyle = shadeGrad(g, 200, 560, 420, 770, mix(robe, '#ffffff', .12), dk(robe, .25)); g.fill(); g.lineWidth = 11; g.strokeStyle = INK; g.stroke();
@@ -303,14 +446,59 @@ export function drawRobed(g, p, D) {
   }
   if (CH) { // [033] os joelhos das pernas cruzadas, dos dois lados da roda da túnica
     for (const x of [232, 368]) { ell(g, x, 600, 74, 44, dk(robe, .12), 11); ell(g, x - 14, 588, 30, 12, mix(robe, '#ffffff', .2), 0); } }
-  if (AJ) { // [019] os dois joelhos no chão, na frente da túnica
+  if (AJ && aj >= 0.5) { // [019] os dois joelhos no chão, na frente da túnica ([038] opacos junto com os pés escondidos)
     for (const x of [240, 360]) { ell(g, x, RB + 12, 62, 30, dk(robe, .18), 10); ell(g, x - 12, RB + 2, 28, 9, mix(robe, '#ffffff', .22), 0); } }
+  if (p.obede) { // [064] o bebê (Obede) no colo: manta e cabeça na escala 0,6 (≤ 0,6, lição 040), deitado de lado com a cabeça à esquerda do desenho,
+    // desenhado ANTES dos braços: com a pose COLO (armL/R 0.6, bendL/R -1.9) os antebraços passam por cima da manta e as mãos ficam por cima
+    const x = 300 + (p.obedeX || 0), y = 548 + (p.obedeY || 0);
+    const e = p.obedeEsc ?? 0.6; g.save(); g.translate(x, y); g.scale(e, e); bebe(g, 0, 0, p.bebeAcordado); g.restore();   // p.obedeEsc só para o teste da AUDIT (> 0,6 PRECISA falhar)
+  }
+  if (p.tabuaCinto) { // [078] a TABUINHA pendurada na faixa (lado esquerdo do desenho), com o mesmo tamanho da tabuinha 3D/da mão (regra 43): borda direita em u = TAB_CX
+    const x0 = TAB_CINTO[0] - TAB_W, y0 = TAB_CINTO[1] - TAB_H / 2;
+    stroke(g, [[x0 + 40, 618], [x0 + 40, y0 + 6]], 7, '#7a5a3a'); stroke(g, [[x0 + TAB_W - 40, 618], [x0 + TAB_W - 40, y0 + 6]], 7, '#7a5a3a');   // as duas alças presas na faixa
+    g.beginPath(); g.roundRect(x0, y0, TAB_W, TAB_H, 10); g.fillStyle = '#9a6030'; g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.stroke();
+    g.beginPath(); g.roundRect(x0 + 15, y0 + 15, TAB_W - 30, TAB_H - 30, 5); g.fillStyle = '#3e2a1c'; g.fill(); g.lineWidth = 4; g.strokeStyle = '#24160c'; g.stroke();
+    stroke(g, [[x0 + 14, y0 + 4], [x0 + 70, y0 + 4]], 14); stroke(g, [[x0 + 14, y0 + 4], [x0 + 70, y0 + 4]], 7, '#e8d098');
+  }
+  if (p.avental > 0.02) { // [076] AVENTAL de servo (pano cru amarrado na faixa); p.avental 0..1 = comprimento: ao ser trocado pelo manto ele ENROLA para cima até a faixa (sem fade)
+    const k = Math.min(1, p.avental), y0 = 640, y1 = y0 + 210 * k;
+    g.beginPath(); g.moveTo(206, y0); g.lineTo(394, y0); g.lineTo(404, y1); g.quadraticCurveTo(300, y1 + 10, 196, y1); g.closePath();
+    g.fillStyle = '#e0d2ae'; g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.lineJoin = 'round'; g.stroke();
+    if (k > 0.25) { stroke(g, [[226, y0 + 40], [234, y1 - 20]], 4, '#bca878'); stroke(g, [[374, y0 + 40], [366, y1 - 20]], 4, '#bca878'); }   // dobras do pano
+    if (k < 0.98) { g.beginPath(); g.ellipse(300, y1, 106, 15, 0, 0, 7); g.fillStyle = '#cdbd92'; g.fill(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke(); }   // o rolo do pano enrolado
+    stroke(g, [[156, 626], [444, 626]], 18); stroke(g, [[156, 626], [444, 626]], 9, '#bca878');   // a tira amarrada
+  }
+  if (p.veste > 0.01) { // [076 revisão] o MANTO DE LUZ: um XALE fino branco-dourado que CAI dos ombros (sem volume, sem gomos): a faixa sobre os ombros e as duas
+    //   pontas que descem pela frente, com a borda de baixo em RAIOS irregulares. p.veste 0..1 = quanto já desceu (nasce nos ombros, nunca como anel no pescoço)
+    const k = Math.min(1, p.veste), yb = 420 + 200 * k;
+    const ponta = s => { const xo = 300 + s * 118, xi = 300 + s * 44, P = [[300 + s * 22, 392], [300 + s * 96, 398], [xo + s * 6, 418]];
+      const n = 5, raio = [26, 14, 34, 18, 28]; P.push([xo + s * 2, yb - 10]);
+      for (let i = 0; i <= n; i++) { const x = lerp(xo, xi, i / n), y = yb + (i % 2 ? raio[i % 5] * k : 0); P.push([x, y]); }
+      P.push([xi, 430]); return P; };
+    const lerp = (a, b, q) => a + (b - a) * q;
+    const forma = s => { const P = ponta(s); g.beginPath(); P.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); };
+    for (const s of [-1, 1]) { forma(s); const gr = g.createLinearGradient(0, 392, 0, yb + 30); gr.addColorStop(0, '#fffdf2'); gr.addColorStop(0.7, '#fff1c4'); gr.addColorStop(1, '#ffd870'); g.fillStyle = gr; g.fill();
+      g.save(); forma(s); g.clip(); for (let i = 0; i < 3; i++) { const x = 300 + s * (62 + i * 20); g.beginPath(); g.moveTo(x, 420); g.lineTo(x + s * 4, yb + 20); g.lineWidth = 3; g.strokeStyle = 'rgba(230,170,50,.55)'; g.stroke(); } g.restore();   // vincos finos (sem volume)
+      forma(s); g.lineWidth = 7; g.strokeStyle = '#c8861a'; g.lineJoin = 'round'; g.stroke(); }
+    g.beginPath(); g.moveTo(222, 404); g.quadraticCurveTo(300, 384, 378, 404); g.lineTo(372, 416); g.quadraticCurveTo(300, 398, 228, 416); g.closePath(); g.fillStyle = '#fff6d8'; g.fill(); g.lineWidth = 6; g.strokeStyle = '#c8861a'; g.stroke();   // a faixa sobre os ombros (atrás do pescoço)
+    if (k > 0.6) for (const [x, y, r] of [[232, 470, 7], [370, 500, 6], [252, 560, 5]]) { const q = r * Math.min(1, (k - 0.6) / 0.3); g.beginPath(); g.moveTo(x, y - q * 1.8); g.lineTo(x + q * 0.45, y - q * 0.45); g.lineTo(x + q * 1.8, y); g.lineTo(x + q * 0.45, y + q * 0.45); g.lineTo(x, y + q * 1.8); g.lineTo(x - q * 0.45, y + q * 0.45); g.lineTo(x - q * 1.8, y); g.lineTo(x - q * 0.45, y - q * 0.45); g.closePath(); g.fillStyle = '#ffffff'; g.fill(); }
+  }
+  // [077] p.sacoAbraco = k (0..1, quão cheio): saco de pano ABRAÇADO contra o peito, desenhado ANTES dos braços (os braços passam por cima: nunca "mão sem braço").
+  //   Cheio: bojudo, com moedas lisas (sem marca) aparecendo na boca amarrada. Vazio (k → 0): murcho, estreito, a boca caída, sem moedas.
+  if (p.sacoAbraco !== undefined) desenhaSaco(g, 300, 486, 1.0, p.sacoAbraco, 'abraco');   // [077 revisão] o MESMO pano do saco 3D da metáfora (cheio → murcho, sem moedas abaixo de 0,5)
   // braços (mangas da túnica)
   // p.jarroAgua = inclinação do jarro (0 em pé, ~1.9 derramando para a direita); braços próprios
   const JA = p.jarroAgua !== undefined && p.jarroAgua !== null, JX = 440, JY = 430;
-  const hl = JA ? (limb(g, [[214, 455], [262, 580], [JX - 30, JY + 70]], robe, 30), [JX - 30, JY + 70])
+  // [033→041→050] p.maosChao 0..1 (de 041-cornelio): o braço passa aos poucos da pose normal até as palmas no chão; p.maosChaoY = altura das palmas (padrão 772)
+  const MCk = p.maosChao === true ? 1 : Math.max(0, Math.min(1, +p.maosChao || 0)), MY = p.maosChaoY ?? 772;
+  const bracoMC = (sx, side, a, b, chao) => { const a1 = a * side, e = [sx + Math.sin(a1) * 120, 455 + Math.cos(a1) * 120], a2 = a1 + b * side, h = [e[0] + Math.sin(a2) * 120, e[1] + Math.cos(a2) * 120];
+    const L = (P, Q) => [P[0] + (Q[0] - P[0]) * MCk, P[1] + (Q[1] - P[1]) * MCk], E = L(e, chao[0]), Hh = L(h, chao[1]);
+    limb(g, [[sx, 455], E, Hh], robe, 30); if (MCk < 0.5) ell(g, Hh[0], Hh[1], 19, 19, skin, 9); return Hh; };
+  const MC = MCk > 0, palmaC = (x, y, sd) => { if (MCk < 0.5) return; ell(g, x, y, 48, 19, skin, 8); for (let k = -1; k <= 2; k++) stroke(g, [[x + k * 14 - 6, y - 2], [x + k * 17 - 6, y + 13]], 4, dk(skin, .3)); ell(g, x - sd * 40, y - 8, 12, 9, skin, 6); };
+  const hl = MC ? bracoMC(214, -1, p.armL ?? 0.2, p.bendL ?? 0.12, [[176, 610], [182, MY - 16]]) : JA ? (limb(g, [[214, 455], [262, 580], [JX - 30, JY + 70]], robe, 30), [JX - 30, JY + 70])
     : p.cruza ? (limb(g, [[214, 455], [204, 596], [372, 566]], robe, 30), ell(g, 372, 566, 19, 19, skin, 9), [372, 566])   // [038] braços cruzados no peito (teimosia)
-    : p.decreto ? (limb(g, [[214, 455], [176, 560], [196, 648]], robe, 30), [196, 648]) : arm(g, 214, 455, -1, p.armL ?? 0.2, p.bendL ?? 0.12, robe, skin);
+    : p.decreto ? (limb(g, [[214, 455], [176, 560], [196, 648]], robe, 30), [196, 648]) : p.semBraco === 'e' ? [214, 455] : p.bracoFrente === 'e' ? (() => { const a1 = -(p.armL ?? 0.2), ex = 214 + Math.sin(a1) * 120, ey = 455 + Math.cos(a1) * 120, a2 = a1 - (p.bendL ?? 0.12); return [ex + Math.sin(a2) * 120, ey + Math.cos(a2) * 120]; })()   // [066] braço esquerdo depois do rosto
+    : arm(g, 214, 455, -1, p.armL ?? 0.2, p.bendL ?? 0.12, robe, skin, 120, p.faL ?? 1);
   if (p.bracoNu && !JA) { // manga/braçadeira puxada: antebraço esquerdo à mostra, com manchas claras (p.bracoNu 0..1 = manchas)
     const a1 = -(p.armL ?? 0.2), ex = 214 + Math.sin(a1) * 120, ey = 455 + Math.cos(a1) * 120;
     limb(g, [[ex, ey], hl], skin, 26);
@@ -322,6 +510,8 @@ export function drawRobed(g, p, D) {
   }
   let hr;
   if (JA) { limb(g, [[386, 455], [470, 500], [JX + 10, JY - 40]], robe, 30); hr = [JX + 10, JY - 40]; }
+  else if (MC) { hr = bracoMC(386, 1, p.armR ?? 0.2, p.bendR ?? 0.12, [[424, 610], [418, MY - 16]]); palmaC(176, MY, -1); palmaC(424, MY, 1); }
+  else if (p.maoQueixo) hr = [322, 472]; // [041→050] mão sob o queixo, desenhada depois do rosto   // [058 revisão] mais baixa: abaixo da barba
   else if (p.orelha) { limb(g, [[386, 455], [500, 430], [476, 306]], robe, 30); hr = [476, 306]; }
   else
   if (p.shofar) { limb(g, [[386, 455], [470, 520], [392, 392]], robe, 30); hr = [392, 392]; }
@@ -335,7 +525,8 @@ export function drawRobed(g, p, D) {
   else if (p.decreto) { // [017] mão direita do rei descendo para selar (p.carimbo 0..1)
     const k = p.carimbo || 0, hx = 400 - 52 * k, hy = 548 + 92 * k;
     limb(g, [[386, 455], [462, 500 + 40 * k], [hx, hy]], robe, 30); hr = [hx, hy]; }
-  else hr = arm(g, 386, 455, 1, p.armR ?? 0.2, p.bendR ?? 0.12, robe, skin);
+  else if (p.bracoFrente === 'd') { const a1 = p.armR ?? 0.2, ex = 386 + Math.sin(a1) * 120, ey = 455 + Math.cos(a1) * 120, a2 = a1 + (p.bendR ?? 0.12); hr = [ex + Math.sin(a2) * 120, ey + Math.cos(a2) * 120]; }   // [066] desenhado DEPOIS do rosto (comer, beber)
+  else hr = p.semBraco === 'd' ? [386, 455] : arm(g, 386, 455, 1, p.armR ?? 0.2, p.bendR ?? 0.12, robe, skin, 120, p.faR ?? 1);   // [042] p.semBraco 'e'|'d'
   if (p.faixas) { // [025] braços enfaixados: risquinhos de atadura ao longo das mangas
     for (const [sx, side, a, b] of [[214, -1, p.armL ?? 0.2, p.bendL ?? 0.12], [386, 1, p.armR ?? 0.2, p.bendR ?? 0.12]]) {
       const a1 = a * side, ex = sx + Math.sin(a1) * 120, ey = 455 + Math.cos(a1) * 120, a2 = a1 + b * side, hx = ex + Math.sin(a2) * 120, hy = ey + Math.cos(a2) * 120;
@@ -412,6 +603,40 @@ export function drawRobed(g, p, D) {
     ell(g, x - 10, y - 40, 11, 7, MOEDA, 5); ell(g, x + 9, y - 42, 11, 7, MOEDA, 5);
     ell(g, x, mao[1], 19, 19, skin, 9);
   }
+  if (p.alabastro) { // [050] frasco de alabastro (branco-creme com veios suaves, corpo arredondado, gargalo comprido) nas DUAS mãos, na frente do peito
+    // p.alabastro = { a: inclinação (rad, + = boca para a esquerda do desenho), aberto: gargalo quebrado, k: fio de perfume 0..1, ate: [u,v] onde o fio cai, fase }
+    const A = p.alabastro, a = A.a || 0, cx = (hl[0] + hr[0]) / 2, cy = (hl[1] + hr[1]) / 2 - 30;
+    const bx = cx - Math.sin(a) * 0, by = cy, top = [cx - Math.sin(a) * 118, cy - Math.cos(a) * 118];
+    if (A.k > 0 && A.ate) { // o fio de perfume: âmbar claro, sai da boca e cai em curva até o ponto (nunca reto como bastão)
+      const w = 14 * Math.min(1, A.k), ex = A.ate[0], ey = A.ate[1], mx = (top[0] + ex) / 2 - 18, my = Math.min(top[1], ey) + 30;
+      g.lineCap = 'round'; g.beginPath(); g.moveTo(top[0], top[1]); g.quadraticCurveTo(mx, my, ex, ey); g.strokeStyle = INK; g.lineWidth = w + 9; g.stroke();
+      g.beginPath(); g.moveTo(top[0], top[1]); g.quadraticCurveTo(mx, my, ex, ey); g.strokeStyle = '#f6cf72'; g.lineWidth = w; g.stroke();
+      g.beginPath(); g.moveTo(top[0], top[1]); g.quadraticCurveTo(mx, my, ex, ey); g.strokeStyle = 'rgba(255,250,220,.8)'; g.lineWidth = w * 0.35; g.stroke();
+      for (let i = 0; i < 3; i++) { const k = ((A.fase || 0) * 1.6 + i / 3) % 1; ell(g, ex + (i - 1) * 16 * k, ey + 4 + k * 10, 8 * (1 - 0.5 * k), 6 * (1 - 0.5 * k), '#f6cf72', 3); } }
+    g.save(); g.translate(bx, by); g.rotate(-a);
+    g.beginPath(); g.moveTo(0, -112); g.quadraticCurveTo(-14, -100, -15, -70); g.quadraticCurveTo(-62, -40, -52, 20); g.quadraticCurveTo(-40, 62, 0, 64);
+    g.quadraticCurveTo(40, 62, 52, 20); g.quadraticCurveTo(62, -40, 15, -70); g.quadraticCurveTo(14, -100, 0, -112); g.closePath();
+    g.fillStyle = shadeGrad(g, -40, -80, 50, 60, '#fbf5e8', '#d8ccb4'); g.fill(); g.save(); g.clip();
+    for (const [y0, c] of [[-30, '#e6d6bc'], [6, '#eadcc4'], [36, '#e2d2b6']]) { g.beginPath(); g.moveTo(-60, y0); g.quadraticCurveTo(-10, y0 - 22, 60, y0 + 8); g.lineWidth = 5; g.strokeStyle = c; g.stroke(); }
+    g.fillStyle = 'rgba(255,255,255,.7)'; g.beginPath(); g.ellipse(-26, -14, 8, 22, 0.25, 0, 7); g.fill(); g.restore();
+    g.beginPath(); g.moveTo(0, -112); g.quadraticCurveTo(-14, -100, -15, -70); g.quadraticCurveTo(-62, -40, -52, 20); g.quadraticCurveTo(-40, 62, 0, 64);
+    g.quadraticCurveTo(40, 62, 52, 20); g.quadraticCurveTo(62, -40, 15, -70); g.quadraticCurveTo(14, -100, 0, -112); g.closePath();   // refaz o caminho antes do contorno (lição 044)
+    g.lineWidth = 8; g.strokeStyle = INK; g.lineJoin = 'round'; g.stroke();
+    if (A.aberto) { g.beginPath(); g.moveTo(-14, -104); g.lineTo(-6, -114); g.lineTo(0, -106); g.lineTo(7, -116); g.lineTo(14, -104); g.closePath(); g.fillStyle = '#c8a24a'; g.fill(); g.lineWidth = 5; g.strokeStyle = INK; g.stroke(); }
+    else { ell(g, 0, -114, 15, 7, '#c89a4a', 6); }   // a tampa (selo) dourada
+    stroke(g, [[-16, -70], [16, -70]], 5, '#c8b89a');
+    g.restore();
+    ell(g, hl[0], hl[1], 19, 19, skin, 9); ell(g, hr[0], hr[1], 19, 19, skin, 9);
+  }
+  if (p.mecha && p.mecha.k > 0) { // [050] secar com o cabelo: uma mecha comprida do cabelo sai de trás da cabeça (lado esquerdo do desenho) e desce em curva até p.mecha.ate,
+    // segurada pela mão esquerda (o ik da mão esquerda vai a p.mecha.mao); o topo fica escondido sob a cabeça (desenhada depois)
+    const M = p.mecha, k = Math.min(1, M.k), hc = hair, s0 = [176, 360], e = [s0[0] + (M.ate[0] - s0[0]) * k, s0[1] + (M.ate[1] - s0[1]) * k], c1 = [Math.min(s0[0], e[0]) - 40, (s0[1] + e[1]) / 2];
+    const faixa = (w, cor) => { g.lineCap = 'round'; g.beginPath(); g.moveTo(s0[0], s0[1]); g.quadraticCurveTo(c1[0], c1[1], e[0], e[1]); g.strokeStyle = cor; g.lineWidth = w; g.stroke(); };
+    faixa(62, INK); faixa(48, hc);
+    for (const d of [-12, 0, 12]) { g.beginPath(); g.moveTo(s0[0] + d, s0[1]); g.quadraticCurveTo(c1[0] + d, c1[1], e[0] + d * 0.6, e[1]); g.lineWidth = 3; g.strokeStyle = dk(hc, .35); g.stroke(); }
+    for (let i = 0; i < 4; i++) { const ang = Math.PI * (0.35 + i * 0.12) + Math.sin((M.fase || 0) * 6 + i) * 0.15; stroke(g, [[e[0], e[1]], [e[0] + Math.cos(ang) * 34, e[1] + Math.sin(ang) * 34]], 14, INK); stroke(g, [[e[0], e[1]], [e[0] + Math.cos(ang) * 32, e[1] + Math.sin(ang) * 32]], 7, hc); }
+    if (M.mao) ell(g, M.mao[0], M.mao[1], 20, 20, skin, 9);
+  }
   if (p.frasco !== undefined && p.frasco !== null) { // [024] frasquinho de óleo na mão direita; p.frasco = inclinação (rad, + = bico para a esquerda/baixo);
     // p.oleo 0..1 = fio de óleo dourado saindo do bico; p.oleoY = onde as gotas param; p.fase = gotas
     const a = p.frasco, [x, y] = hr, tx = x - Math.sin(a) * 78, ty = y - Math.cos(a) * 78;
@@ -459,6 +684,26 @@ export function drawRobed(g, p, D) {
     ell(g, x, y - 52, 58, 16, '#f2c230', 7); stroke(g, [[x - 40, y - 30], [x + 40, y - 30]], 6, '#8a6a3a');
     ell(g, hl[0], hl[1], 19, 19, skin, 9); ell(g, hr[0], hr[1], 19, 19, skin, 9);
   }
+  if (p.rede) { // [054] rede de pesca vazia, pendurada entre as duas mãos (ou só na direita, p.rede = 'd'): saco de malha com bóias de cortiça na borda de cima
+    const dois = p.rede !== 'd' && p.rede !== 'e', A = dois ? hl : (p.rede === 'e' ? hl : hr), Bm = dois ? hr : [A[0] + 70, A[1] + 10];
+    const fundo = Math.max(A[1], Bm[1]) + (p.redeFundo ?? 230), mx = (A[0] + Bm[0]) / 2, abre = Math.max(60, Math.abs(Bm[0] - A[0]) * 0.55);
+    const contornoRede = () => { g.beginPath(); g.moveTo(A[0], A[1]); g.quadraticCurveTo(A[0] - abre * 0.35, fundo - 40, mx - abre * 0.3, fundo); g.quadraticCurveTo(mx, fundo + 26, mx + abre * 0.3, fundo); g.quadraticCurveTo(Bm[0] + abre * 0.35, fundo - 40, Bm[0], Bm[1]); g.quadraticCurveTo(mx, Math.min(A[1], Bm[1]) + 34, A[0], A[1]); g.closePath(); };
+    contornoRede(); g.fillStyle = 'rgba(196,168,112,.30)'; g.fill();
+    g.save(); contornoRede(); g.clip();   // a malha: losangos finos, dá para ver o vazio através dela
+    const x0 = Math.min(A[0], Bm[0]) - abre, x1 = Math.max(A[0], Bm[0]) + abre, y0 = Math.min(A[1], Bm[1]) - 10;
+    for (let s = x0 - 300; s < x1 + 300; s += 26) { stroke(g, [[s, y0], [s + 300, y0 + 300]], 4, '#8a6a3a'); stroke(g, [[s, y0], [s - 300, y0 + 300]], 4, '#8a6a3a'); }
+    g.restore();
+    contornoRede(); g.lineWidth = 8; g.strokeStyle = INK; g.lineJoin = 'round'; g.stroke();   // [044] refaz o caminho antes do contorno final
+    const nb = 4; for (let i = 0; i <= nb; i++) { const u = i / nb, bx = A[0] + (Bm[0] - A[0]) * u, by = A[1] + (Bm[1] - A[1]) * u + Math.sin(u * Math.PI) * 30; ell(g, bx, by, 13, 9, '#e0a040', 5); }
+    ell(g, A[0], A[1], 19, 19, skin, 9); if (dois) ell(g, Bm[0], Bm[1], 19, 19, skin, 9);
+  }
+  if (p.remo !== undefined && p.remo !== null && p.remo !== false) { // [054] remo seguro com as duas mãos: o cabo passa pela mão direita e desce em diagonal (p.remo = ângulo a partir da vertical, + = pá para a direita), a pá larga na ponta de baixo
+    const a = +p.remo, dx = Math.sin(a), dy = Math.cos(a), x = hr[0], y = hr[1], L = p.remoL || 560;
+    const p0 = [x - dx * 50, y - dy * 50], p1 = [x + dx * L, y + dy * L];
+    stroke(g, [p0, p1], 30); stroke(g, [p0, p1], 16, '#a8743e');
+    g.save(); g.translate(p1[0], p1[1]); g.rotate(-a); g.beginPath(); g.ellipse(0, 40, 30, 70, 0, 0, Math.PI * 2); g.fillStyle = '#b8844e'; g.fill(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke(); g.restore();
+    ell(g, hl[0], hl[1], 19, 19, skin, 9); ell(g, hr[0], hr[1], 19, 19, skin, 9);
+  }
   if (p.lanca !== undefined && p.lanca !== null) { // lança na mão direita; p.lanca = inclinação (rad) a partir da vertical, + = ponta para fora
     const a = p.lanca, dx = Math.sin(a), dy = -Math.cos(a), x = hr[0], y = hr[1];
     const p0 = [x - dx * 230, y - dy * 230], p1 = [x + dx * 330, y + dy * 330];
@@ -476,9 +721,11 @@ export function drawRobed(g, p, D) {
   if (p.cesto) { // cesto de pães e queijo seguro com as duas mãos
     const x = (hl[0] + hr[0]) / 2, y = (hl[1] + hr[1]) / 2 - 10;
     ell(g, x - 40, y - 34, 46, 26, '#e8c07a', 8); ell(g, x + 36, y - 38, 44, 24, '#d8a85a', 8);
-    path(g, [[x - 4, y - 70], [x + 40, y - 20], [x - 30, y - 20]]); g.fillStyle = '#f2d040'; g.fill(); g.lineWidth = 7; g.strokeStyle = INK; g.stroke();
+    if (p.cesto === 'pao') ell(g, x + 2, y - 56, 42, 26, '#e0a858', 8);   // [047] cesta só de pães (sem o queijo)
+    else { path(g, [[x - 4, y - 70], [x + 40, y - 20], [x - 30, y - 20]]); g.fillStyle = '#f2d040'; g.fill(); g.lineWidth = 7; g.strokeStyle = INK; g.stroke(); }
     g.beginPath(); g.moveTo(x - 110, y - 24); g.lineTo(x + 110, y - 24); g.lineTo(x + 84, y + 70); g.lineTo(x - 84, y + 70); g.closePath();
     g.fillStyle = '#b07838'; g.fill(); g.save(); g.clip(); for (let i = 0; i < 4; i++) stroke(g, [[x - 120, y - 6 + i * 22], [x + 120, y - 6 + i * 22]], 5, '#7a4a20'); g.restore();
+    g.beginPath(); g.moveTo(x - 110, y - 24); g.lineTo(x + 110, y - 24); g.lineTo(x + 84, y + 70); g.lineTo(x - 84, y + 70); g.closePath();   // [047 revisão] idem
     g.lineWidth = 9; g.strokeStyle = INK; g.stroke();
     ell(g, hl[0], hl[1], 19, 19, skin, 9); ell(g, hr[0], hr[1], 19, 19, skin, 9);
   }
@@ -537,8 +784,39 @@ export function drawRobed(g, p, D) {
   }
   };
   if (p.funda && p.funda !== 'gira') desenhaFunda();
-  if (p.cajado) { const x = hl[0]; stroke(g, [[x - 4, hl[1] - 360], [x + 4, 965]], 28); stroke(g, [[x - 4, hl[1] - 360], [x + 4, 965]], 15, '#8a6a44'); ell(g, x, hl[1], 19, 19, skin, 9); }
+  if (p.cajado) { const x = hl[0], y0 = p.cajadoTopo ?? hl[1] - 360; stroke(g, [[x - 4, y0], [x + 4, 965]], 28); stroke(g, [[x - 4, y0], [x + 4, 965]], 15, '#8a6a44'); ell(g, x, hl[1], 19, 19, skin, 9); }
 
+  // [064] espiga de trigo: haste fina e a espiga dourada de grãos em escama; (x, y) = onde a mão segura, a = inclinação a partir da vertical (para cima)
+  const espiga = (x, y, a, L = 150, cor = '#e8b840') => { const dx = Math.sin(a), dy = -Math.cos(a), tx = x + dx * L, ty = y + dy * L;
+    stroke(g, [[x - dx * 20, y - dy * 20], [tx, ty]], 13); stroke(g, [[x - dx * 20, y - dy * 20], [tx, ty]], 6, '#c8a04a');
+    for (let k = 0; k < 6; k++) { const ex = tx + dx * (k * 13), ey = ty + dy * (k * 13); for (const sd of [-1, 1]) ell(g, ex - dy * sd * 9, ey + dx * sd * 9, 9, 13, cor, 4, a + sd * 0.5); }
+    stroke(g, [[tx + dx * 76, ty + dy * 76], [tx + dx * 110, ty + dy * 112]], 3, '#a8803a'); };
+  if (p.foice !== undefined && p.foice !== null) { // [064] foice de ceifeiro na mão direita: cabo de madeira e lâmina em meia-lua (p.foice = inclinação do cabo)
+    const a = p.foice, dx = Math.sin(a), dy = -Math.cos(a), x = hr[0], y = hr[1], tx = x + dx * 70, ty = y + dy * 70;
+    stroke(g, [[x - dx * 30, y - dy * 30], [tx, ty]], 28); stroke(g, [[x - dx * 30, y - dy * 30], [tx, ty]], 14, '#8a5a30');
+    g.save(); g.translate(tx, ty); g.rotate(a); g.beginPath(); g.arc(46, 0, 52, Math.PI, Math.PI * 1.95, false); g.arc(46, 10, 40, Math.PI * 1.9, Math.PI * 1.02, true); g.closePath();
+    g.fillStyle = '#d8dce4'; g.fill(); g.lineWidth = 7; g.strokeStyle = INK; g.stroke(); g.restore();
+    ell(g, x, y, 19, 19, skin, 9);
+  }
+  if (p.feixe) { // [064] feixe de trigo: amarrado no meio, preso pela mão ('e' | 'd') ou pelas duas (true), espigas para cima
+    const h = p.feixe === 'e' ? hl : p.feixe === 'd' ? hr : [(hl[0] + hr[0]) / 2, (hl[1] + hr[1]) / 2], x = h[0], y = h[1];
+    for (let k = -4; k <= 4; k++) stroke(g, [[x + k * 5, y], [x + k * 9, y + 120]], 12, '#b8903a');
+    for (let k = -4; k <= 4; k++) stroke(g, [[x + k * 5, y], [x + k * 9, y + 120]], 5, '#e0b850');
+    for (let k = -3; k <= 3; k++) espiga(x + k * 4, y - 10, k * 0.16, 110 - Math.abs(k) * 8);
+    stroke(g, [[x - 26, y + 4], [x + 26, y + 4]], 16); stroke(g, [[x - 26, y + 4], [x + 26, y + 4]], 8, '#a8703a');
+    if (p.feixe === true) { ell(g, hl[0], hl[1], 19, 19, skin, 9); ell(g, hr[0], hr[1], 19, 19, skin, 9); } else ell(g, x, y, 19, 19, skin, 9);
+  }
+  if (p.espigaMao) { const h = p.espigaMao === 'e' ? hl : hr; espiga(h[0], h[1], p.espigaAng ?? (p.espigaMao === 'e' ? -0.35 : 0.35)); ell(g, h[0], h[1], 19, 19, skin, 9); }   // [064] uma espiga na mão
+  if (p.cestaEspigas !== undefined && p.cestaEspigas !== null) { // [064] cesto de respiga pendurado no antebraço esquerdo, com p.cestaEspigas espigas (0..7) aparecendo por cima
+    const x = hl[0] + 4, y = hl[1] + 58, n = Math.max(0, Math.min(7, Math.round(p.cestaEspigas)));
+    for (let i = 0; i < n; i++) espiga(x - 54 + i * 18, y - 4, (i - 3) * 0.13, 70 + (i % 2) * 14);
+    g.beginPath(); g.moveTo(x - 96, y - 22); g.lineTo(x + 96, y - 22); g.lineTo(x + 72, y + 62); g.lineTo(x - 72, y + 62); g.closePath();
+    g.fillStyle = '#b07838'; g.fill(); g.save(); g.clip(); for (let i = 0; i < 4; i++) stroke(g, [[x - 110, y - 6 + i * 20], [x + 110, y - 6 + i * 20]], 5, '#7a4a20'); g.restore();
+    g.beginPath(); g.moveTo(x - 96, y - 22); g.lineTo(x + 96, y - 22); g.lineTo(x + 72, y + 62); g.lineTo(x - 72, y + 62); g.closePath();   // refaz o trapézio antes do contorno (lição 044)
+    g.lineWidth = 9; g.strokeStyle = INK; g.stroke();
+    g.beginPath(); g.moveTo(x - 80, y - 22); g.quadraticCurveTo(x, y - 120, x + 80, y - 22); g.lineWidth = 16; g.strokeStyle = INK; g.stroke(); g.lineWidth = 8; g.strokeStyle = '#b07838'; g.stroke();
+    ell(g, hl[0], hl[1], 19, 19, skin, 9);
+  }
   if (p.vara !== undefined && p.vara !== null) { // vara de malhar trigo na mão direita; p.vara = inclinação a partir da vertical
     const a = p.vara, dx = Math.sin(a), dy = -Math.cos(a), x = hr[0], y = hr[1];
     const p0 = [x - dx * 50, y - dy * 50], p1 = [x + dx * 300, y + dy * 300];
@@ -683,6 +961,65 @@ export function drawRobed(g, p, D) {
     if (p.palmas === true || p.palmas === 'e') palma(hl[0], hl[1], -1);
     if (p.palmas === true || p.palmas === 'd') palma(hr[0], hr[1], 1);
   }
+  if (p.maoDeitada) { // [082 revisão] a mão DEITADA sobre o peito, de dorso para quem vê: os dedos juntos apontam para o meio do peito (nunca a palma de frente, que lê como "oi"/"juro")
+    const deitada = (x0, y, sd) => { const d = -sd, x = x0 + d * 12;   // os dedos para DENTRO (para o meio do corpo); [082 revisão 3] a mão um pouco para dentro, longe do cabelo
+      g.beginPath(); g.moveTo(x - d * 14, y - 18); g.lineTo(x + d * 30, y - 20); g.quadraticCurveTo(x + d * 50, y - 12, x + d * 48, y + 2); g.quadraticCurveTo(x + d * 46, y + 14, x + d * 28, y + 16); g.lineTo(x - d * 14, y + 18); g.quadraticCurveTo(x - d * 26, y, x - d * 14, y - 18); g.closePath();
+      g.fillStyle = skin; g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.lineJoin = 'round'; g.stroke();
+      for (const k of [-7, 3]) stroke(g, [[x + d * 20, y + k], [x + d * 42, y + k + 1]], 3, dk(skin, .28));   // as juntas dos dedos (dorso)
+      ell(g, x - d * 6, y - 22, 9, 7, skin, 5); };                                     // o polegar por cima
+    if (p.maoDeitada === 'e') deitada(hl[0], hl[1], -1); if (p.maoDeitada === 'd') deitada(hr[0], hr[1], 1);
+  }
+  // [081] p.carta portado de 076-galatas3/toon2.js
+  if (p.carta === 'rolo') { // [076 revisão 2] a carta ENROLADA, na horizontal, segura pelas duas pontas (oferecida): cilindro claro com as tampas e um cordão
+    const y = (hl[1] + hr[1]) / 2 - 8, x0 = hl[0] - 22, x1 = hr[0] + 22;
+    g.beginPath(); g.roundRect(x0, y - 20, x1 - x0, 40, 18); const gr = g.createLinearGradient(0, y - 20, 0, y + 20); gr.addColorStop(0, '#fbf0cf'); gr.addColorStop(1, '#e2cc98'); g.fillStyle = gr; g.fill(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke();
+    for (const x of [x0, x1]) ell(g, x, y, 10, 20, '#8a5a2a', 6);
+    stroke(g, [[(x0 + x1) / 2 - 6, y - 20], [(x0 + x1) / 2 + 6, y + 20]], 7, '#b8402a');   // o cordão
+    ell(g, hl[0], hl[1], 19, 19, skin, 9); ell(g, hr[0], hr[1], 19, 19, skin, 9);
+  } else   if (p.carta) { // [076] a CARTA: rolo EM BRANCO (sem letras nem traços de escrita), um cabo de madeira em cada mão; o pergaminho fica entre as mãos
+    //   (fechado = os dois cabos encostados). Os cabos são desenhados NA mão (regra 93: o objeto encosta na mão sempre)
+    const yA = hl[1] - 6, yB = hr[1] - 6, top = Math.min(yA, yB) - 48, bot = Math.max(yA, yB) + 48;
+    if (hr[0] - hl[0] > 46) { g.beginPath(); g.moveTo(hl[0], yA - 48); g.lineTo(hr[0], yB - 48); g.lineTo(hr[0], yB + 48); g.lineTo(hl[0], yA + 48); g.closePath();
+      const gr = g.createLinearGradient(0, top, 0, bot); gr.addColorStop(0, '#f8ecc8'); gr.addColorStop(1, '#e8d4a0'); g.fillStyle = gr; g.fill(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke(); }
+    for (const [x, y] of [[hl[0], yA], [hr[0], yB]]) { g.beginPath(); g.roundRect(x - 14, y - 58, 28, 116, 12); g.fillStyle = '#e2cc98'; g.fill(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke();
+      for (const s of [-1, 1]) { g.beginPath(); g.roundRect(x - 9, y + s * 66 - 9, 18, 18, 5); g.fillStyle = '#8a5a2a'; g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke(); } }
+    ell(g, hl[0], hl[1], 19, 19, skin, 9); ell(g, hr[0], hr[1], 19, 19, skin, 9);
+  }
+  if (p.tabua) { // [078] a TABUINHA de cera: moldura de madeira, cera escura e RABISCOS ONDULADOS claros (sem letras nem números, regra 20).
+    //   T.mao 'd' = apoiada na palma DIREITA (hr) e escrita pela mão ESQUERDA; senão, na palma esquerda e escrita pela direita. T.k 0..1 = quanto já foi escrito;
+    //   T.estilete: 'tabua' (preso na moldura) | 'mao' (na mão que escreve); T.escreve: o braço que escreve é desenhado POR CIMA da tabuinha
+    const T = p.tabua, dir = T.mao === 'd', P0 = dir ? hr : hl, G = dir ? tabuaGeoD(P0[0], P0[1]) : tabuaGeo(P0[0], P0[1]);
+    g.beginPath(); g.roundRect(G.x0, G.y0, G.w, G.h, 10); g.fillStyle = '#9a6030'; g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.stroke();
+    g.beginPath(); g.roundRect(G.x0 + 15, G.y0 + 15, G.w - 30, G.h - 30, 5); g.fillStyle = '#3e2a1c'; g.fill(); g.lineWidth = 4; g.strokeStyle = '#24160c'; g.stroke();
+    const k = Math.max(0, Math.min(1, T.k || 0));
+    for (let r = 0; r < TAB_LIN; r++) { const f = Math.max(0, Math.min(1, k * TAB_LIN - r)); if (f <= 0) break; const pts = [], L = G.xb - G.xa;
+      for (let s2 = 0; s2 <= f * L + 0.01; s2 += 3) pts.push([G.xa + s2, G.y0 + 34 + r * 28 + onda(s2, r)]); if (pts.length > 1) stroke(g, pts, 6, '#f2dca8'); }
+    if (T.estilete !== 'mao') { const sx0 = dir ? G.x0 + 14 : G.x0 + G.w - 70; stroke(g, [[sx0, G.y0 + 4], [sx0 + 56, G.y0 + 4]], 14); stroke(g, [[sx0, G.y0 + 4], [sx0 + 56, G.y0 + 4]], 7, '#e8d098'); }
+    ell(g, P0[0], P0[1], 19, 19, skin, 9);   // a palma sob a borda de baixo (por cima da madeira)
+    if (T.escreve || T.estilete === 'mao') { const sd = dir ? -1 : 1, sx = dir ? 214 : 386, a1 = dir ? -(p.armL ?? 0.2) : (p.armR ?? 0.2), a2 = dir ? a1 - (p.bendL ?? 0.12) : a1 + (p.bendR ?? 0.12);
+      const ex = sx + Math.sin(a1) * 120, ey = 455 + Math.cos(a1) * 120, hx = ex + Math.sin(a2) * 120, hy = ey + Math.cos(a2) * 120;
+      if (T.escreve) limb(g, [[sx, 455], [ex, ey], [hx, hy]], robe, 30);
+      if (T.estilete === 'mao') { const tx = hx - sd * TAB_MAO[0], ty = hy - TAB_MAO[1]; stroke(g, [[hx + sd * 8, hy + 10], [tx, ty]], 14); stroke(g, [[hx + sd * 8, hy + 10], [tx, ty]], 7, '#e8d098'); }
+      ell(g, hx, hy, 19, 19, skin, 9); }
+  }
+  if (p.palmaLado) { // [077 revisão] "não espalhem": a palma em pé, DE LADO (virada para quem está ao lado), à frente do meio do peito; nunca de frente para a lente (lê "oi")
+    const [x, y] = p.palmaLado === 'e' ? hl : hr, sd = p.palmaLado === 'e' ? -1 : 1;
+    g.beginPath(); g.moveTo(x - 13, y + 18); g.quadraticCurveTo(x - 16, y - 30, x - 4, y - 46); g.quadraticCurveTo(x + 8, y - 50, x + 12, y - 36); g.quadraticCurveTo(x + 16, y - 6, x + 12, y + 18); g.closePath();
+    g.fillStyle = skin; g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.lineJoin = 'round'; g.stroke();
+    stroke(g, [[x - sd * 2, y - 40], [x - sd * 2, y - 8]], 3, dk(skin, .3));                 // a junta dos dedos (a mão vista pela borda)
+    ell(g, x - sd * 14, y - 4, 10, 13, skin, 7);                                                 // o polegar, do lado da câmera
+  }
+  if (p.concha) { // [062 · regra 32] RECEBER: mãos em concha com as palmas PARA CIMA. A mão vista de frente vira uma tigela rasa (fundo redondo para baixo),
+    // com a borda de cima clara (a palma aberta) e as pontas dos dedos na borda de fora. Nunca a palma virada para a câmera (que lê como "não").
+    const concha = (x, y, sd) => {
+      g.beginPath(); g.moveTo(x - 36, y - 10); g.quadraticCurveTo(x, y + 48, x + 36, y - 10); g.closePath();
+      g.fillStyle = skin; g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.lineJoin = 'round'; g.stroke();
+      ell(g, x, y - 10, 34, 10, mix(skin, '#fff4e4', .35), 6);                       // a palma aberta, vista quase de lado
+      for (let i = 0; i < 3; i++) ell(g, x + sd * (34 - i * 3), y - 14 + i * 10, 9, 7, skin, 5);   // pontas dos dedos na borda de fora
+      ell(g, x - sd * 30, y - 4, 10, 8, skin, 5);                                    // o polegar do lado de dentro
+    };
+    if (p.concha !== 'd') concha(hl[0], hl[1], -1); if (p.concha !== 'e') concha(hr[0], hr[1], 1);   // [066] 'e' | 'd' = uma mão só
+  }
   if (p.lado > 0) { // [038] mostrar o lado: a túnica afastada um pouco do lado direito do desenho, com uma marquinha suave (sem sangue); a mão direita segura a dobra
     const k = Math.min(1, p.lado), x = 352, y = 590;
     g.save(); g.globalAlpha = k;
@@ -691,29 +1028,73 @@ export function drawRobed(g, p, D) {
     g.beginPath(); g.moveTo(x + 18, y - 54); g.quadraticCurveTo(x + 52, y, x + 22, y + 54); g.quadraticCurveTo(x + 38, y, x + 18, y - 54); g.closePath(); g.fillStyle = dk(robe, .22); g.fill(); g.lineWidth = 7; g.strokeStyle = INK; g.stroke();
     g.restore();
   }
+  if (p.dedoE) { // [050] dedo indicador da mão ESQUERDA, na direção do antebraço (apontar para a esquerda da tela)
+    const a2 = -(p.armL ?? 0.2) - (p.bendL ?? 0.12), dx = Math.sin(a2), dy = Math.cos(a2);
+    stroke(g, [[hl[0] + dx * 10, hl[1] + dy * 10], [hl[0] + dx * 50, hl[1] + dy * 50]], 24); stroke(g, [[hl[0] + dx * 10, hl[1] + dy * 10], [hl[0] + dx * 50, hl[1] + dy * 50]], 12, skin);
+    ell(g, hl[0], hl[1], 19, 19, skin, 9);
+  }
   if (p.dedo) { // [038] dedo indicador esticado da mão direita, na direção do antebraço (apontar, tocar)
     const a1 = p.armR ?? 0.2, a2 = a1 + (p.bendR ?? 0.12), dx = Math.sin(a2), dy = Math.cos(a2);
     stroke(g, [[hr[0] + dx * 10, hr[1] + dy * 10], [hr[0] + dx * 50, hr[1] + dy * 50]], 24); stroke(g, [[hr[0] + dx * 10, hr[1] + dy * 10], [hr[0] + dx * 50, hr[1] + dy * 50]], 12, skin);
     ell(g, hr[0], hr[1], 19, 19, skin, 9);
   }
-  if (p.maoAlheia) { // [032→038] a mão de outra pessoa pousada neste corpo (ex.: no ombro, na cabeça), desenhada por cima: { de: [x,y], ate: [x,y], pele, manga }
-    const m = p.maoAlheia; limb(g, [m.de, m.ate], m.manga, 30); ell(g, m.ate[0], m.ate[1], 21, 19, m.pele, 9);
+  if (p.maoAlheia && !p.maoAlheia.topo) { // [032→038] a mão de outra pessoa pousada neste corpo (ex.: no ombro, na cabeça), desenhada por cima: { de: [x,y], ate: [x,y], pele, manga }
+    const m = p.maoAlheia; limb(g, m.cot ? [m.de, m.cot, m.ate] : [m.de, m.ate], m.manga, 30); ell(g, m.ate[0], m.ate[1], 21, 19, m.pele, 9);   // [047] m.cot = cotovelo (braço dobrado, não régua)
   }
-  if (p.pao) { // [021] pão redondo: 'inteiro' nas duas mãos, 'metades' (uma em cada mão), 'metade' (direita) ou 'metadeE' (esquerda)
-    const pao = (x, y, sd) => {
+  const desenhaPao = () => { // [066] (p.paoFrente: desenhado DEPOIS do rosto, na frente da barba) · [021] pão redondo: 'inteiro' nas duas mãos, 'metades' (uma em cada mão), 'metade' (direita) ou 'metadeE' (esquerda)
+    const K = p.paoK || 1;   // [066] pão maior (objeto-chave ≥ 10% da altura)
+    const pao = (x, y, sd) => { g.save(); g.translate(x, y); g.scale(K, K); pao0(0, 0, sd); g.restore(); };
+    const pao0 = (x, y, sd) => {
       if (!sd) { ell(g, x, y, 66, 42, '#d89a4a', 9); g.fillStyle = 'rgba(255,240,200,.45)'; g.beginPath(); g.ellipse(x - 18, y - 14, 22, 9, -0.2, 0, 7); g.fill(); return; }   // [027] sem os riscos (pareciam carinhas)
-      g.beginPath(); g.moveTo(x - sd * 6, y - 42); g.quadraticCurveTo(x + sd * 70, y - 40, x + sd * 64, y + 4); g.quadraticCurveTo(x + sd * 58, y + 42, x - sd * 6, y + 40);
-      g.lineTo(x + sd * 8, y + 18); g.lineTo(x - sd * 8, y); g.lineTo(x + sd * 8, y - 20); g.closePath();
-      g.fillStyle = '#d89a4a'; g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.lineJoin = 'round'; g.stroke();
-      g.fillStyle = '#f6e2b0'; g.beginPath(); g.ellipse(x + sd * 6, y, 7, 26, 0, 0, 7); g.fill();
+      // [066 revisão] a METADE: a face partida (miolo claro, borda irregular) virada para a câmera, dentro da casca; a mão segura a ponta de FORA
+      //   (x, y) = a mão; a metade vai para DENTRO (d = −sd), sem mão entre as duas metades e sem fenda escura no meio
+      const d = -sd, c = p.paoNaMao ? x : x + d * 40, cy = y - 28;   // [066 revisão 2] p.paoNaMao: a metade centrada NA mão (passar de mão em mão sem salto)
+      ell(g, c, cy, 44, 40, '#c8843a', 9);                                             // a casca (o corte de um pão redondo: quase um círculo)
+      g.beginPath(); for (let i = 0; i <= 28; i++) { const a = i / 28 * Math.PI * 2, j = 1 + 0.1 * Math.sin(a * 7 + sd) + 0.06 * Math.sin(a * 13);   // o miolo rasgado
+        const px = c + Math.cos(a) * 34 * j, py = cy + 2 + Math.sin(a) * 30 * j; i ? g.lineTo(px, py) : g.moveTo(px, py); } g.closePath();
+      g.fillStyle = '#f6e2b0'; g.fill(); g.lineWidth = 4; g.strokeStyle = '#d8b070'; g.stroke();
+      for (const [dx, dy, r] of [[-14, -8, 5], [8, -14, 4], [16, 8, 5], [-4, 12, 4], [-20, 8, 3], [20, -6, 3]]) ell(g, c + d * dx, cy + dy, r, r * 0.8, '#e4c48a', 0);
     };
-    if (p.pao === 'inteiro') pao((hl[0] + hr[0]) / 2, (hl[1] + hr[1]) / 2 - 24);
-    if (p.pao === 'metades' || p.pao === 'metadeE') pao(hl[0] - 6, hl[1] - 30, -1);
-    if (p.pao === 'metades' || p.pao === 'metade') pao(hr[0] + 6, hr[1] - 30, 1);
+    if (p.pao === 'inteiro') pao((hl[0] + hr[0]) / 2, (hl[1] + hr[1]) / 2 - 24 * K);
+    if (p.pao === 'metades' || p.pao === 'metadeE') pao(hl[0], hl[1], -1);   // [066 revisão] a mão na ponta de fora da metade
+    if (p.pao === 'metades' || p.pao === 'metade') pao(hr[0], hr[1], 1);
     ell(g, hl[0], hl[1], 19, 19, skin, 9); ell(g, hr[0], hr[1], 19, 19, skin, 9);
+  };
+  if (p.pao && !p.paoFrente) desenhaPao();
+  const desenhaCalice = () => { // [066 ← 032] cálice dourado com VINHO ESCURO (roxo-ameixa, sem sangue): 'd' (a mão direita segura a haste), 'e' (esquerda) ou 'maos' (as duas mãos dos lados do bojo)
+    const maos = p.calice === 'maos', m = p.calice === 'e' ? hl : hr;
+    const x = maos ? (hl[0] + hr[0]) / 2 : m[0], y = maos ? (hl[1] + hr[1]) / 2 + 30 : m[1];   // y = onde a mão segura a haste
+    const K = p.caliceK || 1;
+    g.save(); g.translate(x, y); g.scale(K, K);
+    ell(g, 0, 30, 34, 11, '#c8902e', 8);                                   // o pé
+    g.fillStyle = '#c8902e'; g.fillRect(-9, -42, 18, 72); g.lineWidth = 8; g.strokeStyle = INK; g.strokeRect(-9, -42, 18, 72);   // a haste
+    g.beginPath(); g.moveTo(-50, -104); g.quadraticCurveTo(-52, -34, 0, -34); g.quadraticCurveTo(52, -34, 50, -104); g.closePath();   // o bojo
+    g.fillStyle = shadeGrad(g, -50, -104, 50, -34, '#e8b040', '#a8701e'); g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.lineJoin = 'round'; g.stroke();
+    ell(g, 0, -104, 50, 12, '#4a1a3a', 8);                                 // a boca com o vinho escuro
+    g.fillStyle = 'rgba(255,255,255,.45)'; g.beginPath(); g.ellipse(-28, -74, 6, 16, 0.2, 0, 7); g.fill();
+    stroke(g, [[-44, -86], [44, -86]], 5, '#8a5a14');
+    g.restore();
+    if (maos) { ell(g, hl[0], hl[1], 19, 19, skin, 9); ell(g, hr[0], hr[1], 19, 19, skin, 9); }
+    else ell(g, m[0], m[1], 19, 19, skin, 9);
+  };
+  if (p.calice && !p.caliceFrente) desenhaCalice();
+  if (p.cestaE) { // [047] cesta de pães pendurada no antebraço esquerdo (alça por cima da mão); a mão direita fica livre (p.paoMao)
+    const x = hl[0] + 4, y = hl[1] + 58, n = p.cestaE === true ? 3 : p.cestaE;
+    const paes = [[-44, -30], [8, -36], [50, -26], [-16, -50]].slice(0, Math.max(0, n));
+    for (const [dx, dy] of paes) { ell(g, x + dx, y + dy, 38, 25, '#d89a4a', 8); g.fillStyle = 'rgba(255,240,200,.5)'; g.beginPath(); g.ellipse(x + dx - 10, y + dy - 8, 13, 6, -0.2, 0, 7); g.fill(); }
+    g.beginPath(); g.moveTo(x - 96, y - 22); g.lineTo(x + 96, y - 22); g.lineTo(x + 72, y + 62); g.lineTo(x - 72, y + 62); g.closePath();
+    g.fillStyle = '#b07838'; g.fill(); g.save(); g.clip(); for (let i = 0; i < 4; i++) stroke(g, [[x - 110, y - 6 + i * 20], [x + 110, y - 6 + i * 20]], 5, '#7a4a20'); g.restore();
+    g.beginPath(); g.moveTo(x - 96, y - 22); g.lineTo(x + 96, y - 22); g.lineTo(x + 72, y + 62); g.lineTo(x - 72, y + 62); g.closePath();   // [047 revisão] refaz o trapézio: sem isso o contorno ia na última listra (barra preta solta)
+    g.lineWidth = 9; g.strokeStyle = INK; g.stroke();
+    g.beginPath(); g.moveTo(x - 80, y - 22); g.quadraticCurveTo(x, y - 120, x + 80, y - 22); g.lineWidth = 16; g.strokeStyle = INK; g.stroke(); g.lineWidth = 8; g.strokeStyle = '#b07838'; g.stroke();
+    ell(g, hl[0], hl[1], 19, 19, skin, 9);
+  }
+  if (p.paoMao && p.paoMao !== p.bracoFrente) { // [066] o pão da mão da frente vai depois do rosto · [047] um pão redondo pequeno na mão ('d' ou 'e'), por baixo dos dedos
+    const h = p.paoMao === 'e' ? hl : hr; ell(g, h[0], h[1] - 22, 46, 30, '#d89a4a', 8); g.fillStyle = 'rgba(255,240,200,.5)'; g.beginPath(); g.ellipse(h[0] - 12, h[1] - 32, 15, 6, -0.2, 0, 7); g.fill();
+    ell(g, h[0], h[1], 19, 19, skin, 9);
   }
   if (p.coroaChao) { // [018] a coroa tirada, no chão ao lado dos pés
-    const x = 470, y = p.sentado ? 780 : 930;
+    const x = 470, y = sd >= 0.5 ? 780 : 930;
     path(g, [[x - 60, y + 30], [x - 60, y - 30], [x - 32, y - 4], [x - 12, y - 44], [x + 8, y - 6], [x + 30, y - 44], [x + 50, y - 4], [x + 64, y - 30], [x + 64, y + 30]]);
     g.fillStyle = '#f2c230'; g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.stroke(); ell(g, x + 2, y + 12, 10, 9, '#c0402a', 5);
   }
@@ -739,9 +1120,15 @@ export function drawRobed(g, p, D) {
   // cabeça (p.aceno = desloca a cabeça para baixo, para assentir)
   if (p.aceno) g.translate(0, p.aceno);
   if (p.nega) g.translate(p.nega, 0);   // [019] balançar a cabeça (não)
-  ell(g, 152, 300, 22, 32, skin, 10); ell(g, 448, 300, 22, 32, skin, 10);
+  if (p.queixo) { const q = Math.min(1, p.queixo); g.translate(0, 58 * q); g.translate(300, 430); g.scale(1, 1 - 0.06 * q); g.translate(-300, -430); }   // [070 revisão] abaixar a cabeça: o queixo desce até o peito
+  if (p.cabeca) { g.translate(300, 430); g.rotate(rad(p.cabeca)); g.translate(-300, -430); }   // [064] a cabeça inclina para o objeto do gesto (bebê, rosto com rosto no abraço); pivô no pescoço
+  if (p.rostoLuz && p.rostoHalo) { // [047] (halo no cartão só com p.rostoHalo: o degradê semitransparente grava profundidade e apaga o vizinho — use glow() separado) rosto que brilha suave (Estêvão, cheio de graça): halo quente e macio atrás da cabeça; o rosto fica claro por igual (sem véu por cima)
+    const k = Math.min(1, p.rostoLuz), gr = g.createRadialGradient(300, 275, 120, 300, 275, 290); gr.addColorStop(0, `rgba(255,226,150,${.75 * k})`); gr.addColorStop(1, 'rgba(255,226,150,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(300, 275, 290, 0, 7); g.fill(); }
+  if (!p.semOrelhas) { ell(g, 152, 300, 22, 32, skin, 10); ell(g, 448, 300, 22, 32, skin, 10); }   // [073] p.semOrelhas (serafim de luz)
   const head = superEll(300, 275, 150, 140, 1.85, 2.3);
-  fillInk(g, head, shadeGrad(g, 220, 180, 420, 400, skin, mix(skin, '#c98a7a', .45)), 0);
+  const _rl = Math.min(1, p.rostoLuz || 0);
+  fillInk(g, head, shadeGrad(g, 220, 180, 420, 400, mix(skin, '#ffe8c0', .25 * _rl), mix(skin, '#c98a7a', .45 * (1 - 0.8 * _rl))), 0);
   g.save(); path(g, head); g.clip();
   if (D.estilo !== 'careca' && !D.capuz && !D.nemes) {
     g.fillStyle = hair; g.beginPath(); g.moveTo(130, 120); g.lineTo(470, 120); g.lineTo(470, 232);
@@ -752,6 +1139,10 @@ export function drawRobed(g, p, D) {
     g.quadraticCurveTo(425, 375, 362, 362); g.quadraticCurveTo(300, 345, 238, 362); g.quadraticCurveTo(175, 375, 150, 290); g.closePath(); g.fill();
   }
   g.restore();
+  if (p.rostoChao) { // [036→041→050] curvada com o rosto para baixo: vemos o alto da cabeça (cabelo cobrindo quase tudo), sem rosto
+    g.save(); path(g, head); g.clip(); const cc = D.estilo === 'careca' || !D.cabelo ? mix(skin, '#8a5a40', .15) : hair;
+    g.fillStyle = cc; g.beginPath(); g.ellipse(300, 200, 190, 175, 0, 0, Math.PI * 2); g.fill();
+    stroke(g, [[300, 70], [296, 230]], 5, dk(cc, .25)); g.restore(); }
   fillInk(g, head, null, 12);
   if (D.capuz) { // aba do capuz por cima da testa
     g.beginPath(); g.moveTo(146, 300); g.quadraticCurveTo(150, 112, 300, 104); g.quadraticCurveTo(450, 112, 454, 300);
@@ -765,11 +1156,24 @@ export function drawRobed(g, p, D) {
     g.lineWidth = 10; g.strokeStyle = INK; g.stroke(); g.restore();
     ell(g, 300, 150, 16, 26, '#f2c230', 7);
   }
-  if (!p.semRosto) face(g, 300, 275, p.e || 'neutral', p.blink, p.look, p.cima || 0);
-  if (D.cilios) { // cílios e bochechas rosadas (mulheres)
-    for (const s of [-1, 1]) { stroke(g, [[300 + s * 52, 270], [300 + s * 66, 256]], 6); stroke(g, [[300 + s * 58, 280], [300 + s * 74, 272]], 6); }
+  if (D.rugas && !p.semRosto) { // [044] rugas de velho: três linhas na testa e pés de galinha nos cantos dos olhos
+    for (const [y, w] of [[188, 46], [204, 58], [220, 46]]) arc(g, 300, y + 40, w, 14, 205, 335, 4, dk(skin, .3));
+    for (const sd of [-1, 1]) for (const k of [-1, 0, 1]) stroke(g, [[300 + sd * 66, 286 + k * 8], [300 + sd * 80, 284 + k * 14]], 3, dk(skin, .3)); }
+  if (!p.semRosto && !p.rostoChao) face(g, 300, 275 - 26 * (p.ergue || 0), p.e || 'neutral', p.blink, p.e === 'ternura' ? Math.max(-1, Math.min(1, (p.cabeca || 0) / 10)) : p.look, p.cima || 0);   // [revisão v65] na ternura o olhar acompanha a inclinação da cabeça (para o bebê)
+  if (D.cilios && !p.rostoChao && p.e !== 'reverente') { // cílios e bochechas rosadas (mulheres)   [064] na 'ternura' só as bochechas
+    if (p.e !== 'ternura') for (const s of [-1, 1]) { stroke(g, [[300 + s * 52, 270], [300 + s * 66, 256]], 6); stroke(g, [[300 + s * 58, 280], [300 + s * 74, 272]], 6); }
     g.fillStyle = 'rgba(230,110,120,.35)'; g.beginPath(); g.ellipse(222, 334, 26, 14, 0, 0, 7); g.ellipse(378, 334, 26, 14, 0, 0, 7); g.fill();
   }
+  if (p.bochecha > 0 && !p.semRosto) { // [066] bochechas cheias (come depressa): duas bolinhas de pele nos lados do rosto
+    const k = Math.min(1, p.bochecha);
+    for (const sd of [-1, 1]) ell(g, 300 + sd * 96, 330, 28 * k + 4, 24 * k + 3, mix(skin, '#f0a0a0', .3), 6);
+  }
+  for (const sd of ['e', 'd']) if (p.bracoFrente === sd) { // [066] o braço da frente por cima do rosto (levar o pão ou o cálice à boca), com o que a mão segura
+    const h = sd === 'e' ? arm(g, 214, 455, -1, p.armL ?? 0.2, p.bendL ?? 0.12, robe, skin) : arm(g, 386, 455, 1, p.armR ?? 0.2, p.bendR ?? 0.12, robe, skin);
+    if (p.paoMao === sd) { ell(g, h[0], h[1] - 22, 46, 30, '#d89a4a', 8); g.fillStyle = 'rgba(255,240,200,.5)'; g.beginPath(); g.ellipse(h[0] - 12, h[1] - 32, 15, 6, -0.2, 0, 7); g.fill(); ell(g, h[0], h[1], 19, 19, skin, 9); }
+  }
+  if (p.calice && p.caliceFrente) desenhaCalice();   // [066] beber: o cálice por cima do rosto
+  if (p.pao && p.paoFrente) desenhaPao();   // [066] o pão na frente da barba comprida
   if (D.capacete) { // capacete de bronze arredondado
     g.beginPath(); g.moveTo(140, 236); g.quadraticCurveTo(150, 96, 300, 92); g.quadraticCurveTo(450, 96, 460, 236); g.closePath();
     g.fillStyle = shadeGrad(g, 180, 100, 420, 240, D.capacete, dk(D.capacete, .35)); g.fill(); g.lineWidth = 11; g.strokeStyle = INK; g.stroke();
@@ -820,7 +1224,7 @@ export function drawRobed(g, p, D) {
   if (p.brilhoPeito) { // [027 via 031] luz quente e suave no peito ("algo acendido dentro"), por cima da túnica e das mãos
     const k = Math.min(1, p.brilhoPeito), gr = g.createRadialGradient(300, 555, 8, 300, 555, 200);
     gr.addColorStop(0, `rgba(255,248,200,${k})`); gr.addColorStop(0.3, `rgba(255,214,120,${.8 * k})`); gr.addColorStop(1, 'rgba(255,190,90,0)');
-    g.fillStyle = gr; g.fillRect(100, 355, 400, 400); }
+    g.save(); g.globalCompositeOperation = 'source-atop'; g.fillStyle = gr; g.fillRect(100, 355, 400, 400); g.restore(); }   // [049] só por cima do que já está desenhado (sem halo translúcido fora do corpo, que apagaria o cartão vizinho)
   if (p.suorTesta) { // [033] gotas de suor normais na testa (2 a 3 gotinhas azul-claras, sem cor de sangue); p.suorTesta 0..1 = opacidade
     g.save(); g.globalAlpha = Math.min(1, p.suorTesta);
     for (const [x, y, s] of [[232, 196, 1], [366, 190, 0.85], [300, 176, 0.7]]) { g.beginPath(); g.moveTo(x, y - 20 * s); g.quadraticCurveTo(x + 12 * s, y + 2 * s, x, y + 10 * s); g.quadraticCurveTo(x - 12 * s, y + 2 * s, x, y - 20 * s); g.fillStyle = '#bfe6ff'; g.fill(); g.lineWidth = 4; g.strokeStyle = INK; g.stroke(); g.fillStyle = 'rgba(255,255,255,.85)'; g.beginPath(); g.ellipse(x - 3 * s, y - 2 * s, 2.5 * s, 4 * s, 0, 0, 7); g.fill(); }
@@ -839,6 +1243,8 @@ export function drawRobed(g, p, D) {
     ell(g, 392, 392, 19, 19, skin, 9);
     if (p.sopra > 0) { g.globalAlpha = Math.min(1, p.sopra); for (let k = 0; k < 3; k++) { const r = 60 + k * 34; arc(g, 545, 214, r, r, -150, -10, 9 - k * 2, '#fff2a0'); arc(g, 545, 214, r, r, -150, -10, 3, INK); } g.globalAlpha = 1; }
   }
+  if (p.maoQueixo) { // [041→050] pensando/avaliando: a mão direita fechada sob o queixo, por cima do rosto (cotovelo abaixo do ombro)
+    limb(g, [[386, 455], [452, 600], [322, 472]], robe, 30); ell(g, 322, 468, 30, 26, skin, 9); stroke(g, [[302, 456], [342, 456]], 4, dk(skin, .25)); }   // [058 revisão] punho abaixo do queixo, fora da barba
   if (p.maoBoca) { // [035 revisão] espanto: a mão direita sobe e cobre a boca (cotovelo abaixo do ombro), por cima do rosto
     limb(g, [[386, 455], [446, 572], [326, 384]], robe, 30); ell(g, 326, 380, 30, 26, skin, 9); stroke(g, [[306, 368], [346, 368]], 4, dk(skin, .25)); }
   if (p.cheira) { // [016] cheira a manga: braço direito dobrado, manga encostada no nariz
@@ -866,6 +1272,20 @@ export function drawRobed(g, p, D) {
       g.beginPath(); g.moveTo(x + s * 8, dy - 22); g.quadraticCurveTo(x + s * 8 + 15, dy + 4, x + s * 8, dy + 12); g.quadraticCurveTo(x + s * 8 - 15, dy + 4, x + s * 8, dy - 22); g.fillStyle = '#8fd4f6'; g.fill(); g.lineWidth = 5; g.strokeStyle = INK; g.stroke();
       g.globalAlpha = Math.min(1, k * 2); }
     g.restore();
+  }
+  if (p.maoAlheia && p.maoAlheia.topo) { // [042] a mão alheia pousada NA CABEÇA (impor as mãos): desenhada depois da cabeça, por cima do cabelo
+    if (p.maoAlheia.soPalma) { // [047 revisão 2] só a palma (o braço está no cartão de quem impõe, atrás): grande, cor de pele, aberta sobre o alto da cabeça
+      const m = p.maoAlheia, k = Math.min(1, m.k ?? 1), mx = m.ate[0], my = m.ate[1] + 8; g.save(); g.translate(mx, my); g.scale(0.7 + 0.3 * k, 0.7 + 0.3 * k);
+      for (const d of [-26, -9, 9, 26]) ell(g, d, 18, 10, 15, m.pele, 7);
+      ell(g, 0, 0, 42, 24, m.pele, 9); g.restore();
+    } else {
+    const m = p.maoAlheia, mx = m.ate[0], my = m.ate[1] + 4;
+    // [047 revisão] o antebraço para antes da mão (a manga não chega à testa); a palma grande, cor de pele, aberta sobre o alto da cabeça, com os dedos
+    const pts = m.cot ? [m.de, m.cot] : [m.de], ult = pts[pts.length - 1], dx = mx - ult[0], dy = my - ult[1], dl = Math.hypot(dx, dy) || 1;
+    limb(g, [...pts, [mx - dx / dl * 30, my - dy / dl * 30]], m.manga, 30);
+    for (const k of [-24, -8, 8, 24]) ell(g, mx + k, my + 16, 9, 14, m.pele, 7);
+    ell(g, mx, my, 38, 22, m.pele, 9);
+    }
   }
   if (p.jarro) { // jarro de barro equilibrado na cabeça
     ell(g, 300, 72, 62, 52, '#c8683a', 10); g.fillStyle = '#c8683a'; g.fillRect(272, 4, 56, 30); g.lineWidth = 9; g.strokeStyle = INK; g.strokeRect(272, 4, 56, 30);
@@ -915,6 +1335,16 @@ export function drawRobed(g, p, D) {
     for (const [x, y, r, rot] of [[250, 640, 120, -0.4], [350, 660, 125, 0.35], [300, 760, 120, 0]]) {
       g.save(); g.translate(x, y); g.rotate(rot); g.beginPath(); g.moveTo(0, -r); g.quadraticCurveTo(r * .75, -r * .2, 0, r); g.quadraticCurveTo(-r * .75, -r * .2, 0, -r); g.closePath();
       g.fillStyle = '#4f9a3e'; g.fill(); g.lineWidth = 10; g.strokeStyle = INK; g.stroke(); stroke(g, [[0, -r * .85], [0, r * .85]], 5, '#2f6a28'); g.restore();
+    }
+    g.restore();
+  }
+  if (p.ronco > 0) { // [058] barriga roncando (fome): três risquinhos curvos de cada lado da barriga, que tremem e piscam; nada de texto
+    const k = Math.min(1, p.ronco), f = p.roncoFase || 0;
+    g.save(); g.globalAlpha = k;
+    for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) {
+      const on = 0.5 + 0.5 * Math.sin(f * 9 - i * 1.4); if (on < 0.25) continue;
+      const x = 300 + sd * (150 + i * 30 + 6 * Math.sin(f * 23 + i)), y = 650;
+      g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = 9; g.beginPath(); g.arc(x - sd * 40, y, 40 + i * 6, -0.55, 0.55); if (sd < 0) { g.beginPath(); g.arc(x + 40, y, 40 + i * 6, Math.PI - 0.55, Math.PI + 0.55); } g.stroke();
     }
     g.restore();
   }

@@ -1,0 +1,15 @@
+:root { --fundo: #1b1620; --cartao: #271f2d; --tinta: #f2e6c8; --sutil: #b9a9c4; --ouro: #e8b830; --erro: #ff8a7a; --ok: #9bd88a; font-family: -apple-system, system-ui, sans-serif; }
+body { margin: 0; background: var(--fundo); color: var(--tinta); }
+header { padding: 18px 24px 6px; } h1 { margin: 0; font-size: 22px; color: var(--ouro); } h2 { margin: 0 0 8px; font-size: 18px; }
+main { padding: 0 24px 40px; max-width: 1100px; }
+.cartao { background: var(--cartao); border-radius: 12px; padding: 16px 18px; margin: 14px 0; }
+.sutil { color: var(--sutil); font-size: 13px; } code { font-size: 12px; }
+label { display: block; margin: 8px 0; font-size: 14px; } input:not([type=file]), textarea { width: 100%; box-sizing: border-box; background: #120e16; color: var(--tinta); border: 1px solid #4a3d55; border-radius: 6px; padding: 6px 8px; font: inherit; }
+button { background: var(--ouro); color: #241726; border: 0; border-radius: 6px; padding: 7px 14px; font-weight: 600; cursor: pointer; margin: 4px 6px 4px 0; }
+button.leve { background: #4a3d55; color: var(--tinta); } button.perigo { background: #6a2a30; color: var(--tinta); } button:disabled { opacity: .5; cursor: default; }
+.etapa { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 10px; background: #4a3d55; margin-left: 8px; vertical-align: middle; }
+.erro { color: var(--erro); } .ok { color: var(--ok); }
+pre.log { background: #120e16; border-radius: 6px; padding: 8px; font-size: 12px; max-height: 180px; overflow: auto; white-space: pre-wrap; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 8px 0; } td, th { border-bottom: 1px solid #3a3042; padding: 4px 6px; text-align: left; vertical-align: top; }
+img.folha { max-width: 100%; border-radius: 6px; margin: 6px 0; } video { max-height: 560px; border-radius: 8px; }
+ul.problemas { margin: 4px 0 8px 18px; font-size: 13px; } details { margin: 6px 0; } summary { cursor: pointer; color: var(--sutil); font-size: 13px; }

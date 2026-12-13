@@ -1,0 +1,81 @@
+{
+  "produto": "meu-bot-video-biblia",
+  "modulos": [
+    {
+      "id": "video-biblia",
+      "rotulo": "Vídeo bíblico",
+      "descricao": "Histórias bíblicas em vídeo vertical (1080 × 1920) no estilo Cartoon 3D: personagens desenhados vivem num mundo 3D e cada ação acontece na palavra da narração. Você envia o áudio (e, se tiver, o tempo de cada palavra); o agente propõe os planos e você aprova; ele constrói a cena e confere quadro a quadro; um revisor independente aponta problemas; você aprova a folha de teste e o Estúdio renderiza e entrega o MP4.",
+      "versao": "0.1.0",
+      "pasta": "video-biblia",
+      "instalar": "instalar.sh",
+      "desinstalar": "desinstalar.sh",
+      "testar": "testar.sh",
+      "categoria": "Vídeo",
+      "exemplos": [
+        "Faça o vídeo de Isaías 66 com esta narração.",
+        "Monte um vídeo de Gálatas 5 a partir do áudio e do JSON de tempos que eu enviei.",
+        "Refaça os planos do vídeo de ontem com mais closes no profeta."
+      ],
+      "opcoes": [
+        {
+          "chave": "REVISOES_MAX",
+          "rotulo": "Rodadas do revisor",
+          "tipo": "numero",
+          "padrao": 3,
+          "ajuda": "De 0 a 6. Quantas vezes o revisor independente olha o vídeo e manda corrigir antes da folha de teste. 0 desliga a revisão."
+        },
+        {
+          "chave": "FORMATO",
+          "rotulo": "Formato",
+          "tipo": "texto",
+          "padrao": "vertical",
+          "ajuda": "Por enquanto só vertical (9:16, 1080 × 1920: Reels, Shorts, TikTok)."
+        }
+      ],
+      "pagina": {
+        "rotulo": "Estúdio bíblico",
+        "porta": 8883,
+        "caminho": "/"
+      },
+      "guia": {
+        "paraQue": "Transformar a narração de uma passagem bíblica num vídeo curto vertical, com personagens, cenário e luz, para Reels, Shorts ou TikTok.",
+        "cuidados": [
+          "Cada vídeo usa o Claude deste computador por 20 a 60 minutos (planos, construção e revisões).",
+          "Na primeira vez o módulo baixa o renderizador lemo-opuscar (clone fixado, dependências e um navegador sem janela, uns 300 MB).",
+          "Sem o JSON de tempos, o tempo de cada palavra sai do reconhecimento de fala do lemo-opuscar (precisa da voz local preparada); com o JSON, não.",
+          "Deus aparece só como luz; o vídeo não tem texto nem legenda queimada.",
+          "Nada é publicado: o MP4 fica na pasta de entregas do módulo para você ver e decidir."
+        ],
+        "texto": [
+          "Envie a narração. O agente propõe a lista de planos presa às palavras e você aprova. Ele constrói a cena e roda a auditoria até zero erros; o revisor olha as folhas de quadros e manda corrigir. Você aprova a folha de teste e o Estúdio renderiza, mede o brilho e o céu e entrega o vídeo."
+        ]
+      },
+      "passos": [
+        {
+          "id": "ligar",
+          "titulo": "Ligue o módulo",
+          "texto": "O instalador sobe o Estúdio e prepara o renderizador em segundo plano.",
+          "conclui": "ligado"
+        },
+        {
+          "id": "testar",
+          "titulo": "Teste a conexão",
+          "texto": "O teste confere o Node, o ffmpeg, o Claude Code, o renderizador e o Estúdio.",
+          "conclui": "testado"
+        },
+        {
+          "id": "abrir",
+          "titulo": "Abra o Estúdio bíblico",
+          "texto": "Envie a narração e acompanhe: planos, folha de teste e o vídeo.",
+          "conclui": "manual"
+        }
+      ],
+      "requisitos": [
+        "Node 20 ou mais novo e ffmpeg nesta máquina",
+        "Claude Code (comando claude) com a conta conectada",
+        "lemo-opuscar (o módulo baixa sozinho em LEMO_DIR, fixado no commit 439b98a); git e npm para isso",
+        "Para marcar os tempos sem o JSON: a voz local do lemo-opuscar (faster-whisper no .venv dele)"
+      ]
+    }
+  ]
+}
