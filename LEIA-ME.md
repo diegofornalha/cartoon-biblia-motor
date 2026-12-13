@@ -1,3 +1,6 @@
+> **Acervo.** Este guia descreve o formato antigo (um `main.js` por história em `historias/`). Para uma cena nova,
+> use a `lib/`: o contrato está em `CONTRATO.md`, o passo a passo em `MANUAL.md` e as ferramentas em `tools/`.
+
 # Motor dos vídeos bíblicos (estilo Cartoon 3D)
 
 > **LEIA PRIMEIRO `REGRAS-CURTAS.md`**: são as 22 regras que mais reprovaram vídeos. O resto deste arquivo traz o detalhe e o histórico.
