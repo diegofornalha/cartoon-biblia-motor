@@ -3,6 +3,7 @@
 //   node tools/med.mjs video.mp4 [--em 0.5,3,8]      (--em: imprime a cor do céu por faixa nesses tempos)
 // Pixel de céu = alcançado a partir da borda de cima andando só por pixels lisos (vizinho com diferença pequena de cor), sem o traço escuro de tinta.
 import { execFileSync } from 'child_process';
+import fs from 'fs';
 import { pathToFileURL } from 'url';
 
 export const W = 270, H = 480, FPS = 30;   // 1/4 da resolução: o traço de tinta entre o céu e o telhado ainda é uma borda nítida (em 1/10 ele borra e a máscara vaza)
@@ -29,11 +30,14 @@ export function mascaraCeu(rgb, w = W, h = H, { passo = 8, tinta = 45 } = {}) {
 export function faixasCeu(rgb, m, w = W, h = H) {
   const out = [];
   for (let b = 0; b < 20; b++) {
-    let r = 0, g = 0, bb = 0, n = 0, tot = 0;
-    for (let y = Math.floor(b * h / 20); y < Math.floor((b + 1) * h / 20); y++) for (let x = 0; x < w; x++) { tot++; const i = y * w + x; if (!m[i]) continue; r += rgb[3 * i]; g += rgb[3 * i + 1]; bb += rgb[3 * i + 2]; n++; }
+    let r = 0, g = 0, bb = 0, n = 0, tot = 0, cinzas = 0;
+    for (let y = Math.floor(b * h / 20); y < Math.floor((b + 1) * h / 20); y++) for (let x = 0; x < w; x++) { tot++; const i = y * w + x; if (!m[i]) continue;
+      const R = rgb[3 * i], G = rgb[3 * i + 1], B = rgb[3 * i + 2]; r += R; g += G; bb += B; n++;
+      if (Math.max(R, G, B) - Math.min(R, G, B) < 25 && lum(R, G, B) < 230) cinzas++; }
     if (n < 0.1 * tot) { out.push(null); continue; }
+    // cinza = a MAIORIA dos pixels de céu é cinza, cada um por si (na borda da máscara, céu azul + telhado marrom dá uma média cinza falsa)
     r /= n; g /= n; bb /= n; const l = lum(r, g, bb), mm = Math.max(r, g, bb) - Math.min(r, g, bb);
-    out.push({ faixa: b * 5, rgb: [r, g, bb].map(Math.round), lum: Math.round(l), spread: Math.round(mm), ceu: n / tot, cinza: mm < 25 && l < 230 });
+    out.push({ faixa: b * 5, rgb: [r, g, bb].map(Math.round), lum: Math.round(l), spread: Math.round(mm), ceu: n / tot, cinzas: cinzas / n, cinza: cinzas / n >= 0.5 });
   }
   return out;
 }
@@ -47,7 +51,9 @@ function quadros(video) {
   const fs = W * H * 3, out = []; for (let o = 0; o + fs <= raw.length; o += fs) out.push(raw.subarray(o, o + fs)); return out;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
+// rodando como programa (também pelo link tools/ da raiz: compara o caminho real)
+const principal = (() => { try { return import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href; } catch { return false; } })();
+if (principal) {
   const args = process.argv.slice(2), V = args.find(a => !a.startsWith('--')), iEm = args.indexOf('--em');
   if (!V) { console.error('uso: node tools/med.mjs video.mp4 [--em 0.5,3,8]'); process.exit(2); }
   const F = quadros(V), L = brilho(F);
