@@ -6,6 +6,12 @@ por palavra. Funciona de dois jeitos: como módulo do **meu-bot** (o Estúdio, e
 o Claude Code ou à mão.
 
 ## Estrutura
+A pasta do módulo é **`video-biblia/`**: ela se basta (o meu-bot copia só ela por SSH) e traz o Estúdio e o motor. Na raiz
+do repositório, `lib`, `tools`, `vendor`, `modelo`, `exemplos`, `CONTRATO.md`, `MANUAL.md` e `REGRAS-CURTAS.md` são
+links para dentro dela, para quem usa pelo terminal.
+- `video-biblia/server.mjs` + `estudio/` + `ui/` — o Estúdio (a página do módulo); `instalar.sh`, `desinstalar.sh`,
+  `testar.sh`, `config.sh` (ID e PORTA), `preparar-lemo.sh`, `voz.py` (tempos sem o JSON) e `CHANGELOG.md`.
+- `modulos.json` — a ficha do módulo para o meu-bot. `ferramentas/checar.sh` — a prova do repositório (`erros: 0`).
 - `lib/` — a biblioteca única: palco, céu e ambientes, cenário, elenco (cartões), braços e poses, rostos, câmera,
   adereços, efeitos de luz, a linha do tempo (`timeline.js`) e a auditoria com o contrato da página (`audit-page.js`).
 - `CONTRATO.md` — como se escreve uma cena (`cena.js`). `MANUAL.md` — o visual, a forma da história e o passo a passo.
@@ -49,7 +55,7 @@ estão no repositório: use a sua narração (`NNN_slug.mp3`) com o JSON de temp
 
 ### 4. Uma história nova a partir de um áudio + JSON, à mão
 ```sh
-cp -R modelo cenas/085-minha-historia
+cp -R video-biblia/modelo cenas/085-minha-historia
 cp minha-narracao_timestamps.json cenas/085-minha-historia/tempos.json   # { title, timestamps: [{ word, start, end }] }
 ```
 Depois, nessa pasta do repositório, abra o Claude Code e diga:
@@ -59,12 +65,22 @@ Depois, nessa pasta do repositório, abra o Claude Code e diga:
 O agente escreve o `cena.js`, roda `node tools/audit.mjs cenas/085-minha-historia` até zero erros, renderiza com
 `tools/render.sh` e mede com `tools/med.mjs`. Nenhuma ferramenta precisa do app: só Node, ffmpeg, python3 e o lemo-opuscar.
 
-## Rodar pelo meu-bot
-No meu-bot, em Módulos → "Importar pelo link", cole o link do repositório. O Estúdio (a próxima etapa deste trabalho)
-vai rodar sozinho também: `MEU_BOT_VIDEO_DADOS=/tmp/x PORTA=8883 node server.mjs`.
+## O Estúdio (pelo meu-bot ou sozinho)
+No meu-bot, em Módulos → "Importar pelo link", cole o link do repositório: o app lê o `modulos.json`, roda o
+`video-biblia/instalar.sh` e abre o Estúdio em 127.0.0.1:8883. Sozinho, pelo terminal:
+```sh
+MEU_BOT_VIDEO_DADOS=/tmp/x PORTA=8883 node video-biblia/server.mjs     # http://127.0.0.1:8883
+```
+As etapas: **entrada** (o áudio; o JSON de tempos é opcional: sem ele, o faster-whisper do lemo-opuscar marca as
+palavras) → **planos** (um agente propõe, você aprova ou pede outros) → **construção** (um agente escreve o `cena.js`
+a partir do `modelo/`, só pode escrever esse arquivo, e roda a auditoria até zero erros) → **revisão** (um revisor só
+de leitura olha folhas de 1 s e tiras a 15/30 fps com as REGRAS-CURTAS; até `REVISOES_MAX` rodadas; a lição de cada
+reprovação vai para as REGRAS-CURTAS da pasta de dados, não do repositório) → **folha de teste** (você aprova) →
+**render** (`tools/render.sh` + `med.mjs`) → **entrega** (`<dados>/entregas`). Parar, Continuar e Refazer valem em
+qualquer etapa. Os dados ficam em `MODULO_DADOS`, ou `$MEU_BOT_VIDEO_DADOS/biblia`, ou `~/.local/share/meu-bot-video/biblia`.
 
-**Fork:** o `id` e a `porta` do módulo ficam no `modulos.json` (que chega junto com o Estúdio). Num fork, troque os
-dois ali para instalar a sua versão ao lado da original. Nenhum caminho do código depende do dono do repositório ou
+**Fork:** o `id` e a `porta` do módulo ficam no `modulos.json` e no `video-biblia/config.sh` (o teste confere que
+batem). Num fork, troque os dois para instalar a sua versão ao lado da original. Nenhum caminho do código depende do dono do repositório ou
 da máquina: as pastas vêm de variáveis de ambiente (`LEMO_DIR`, `MEU_BOT_VIDEO_DADOS`, `RENDER_TRAVA`,
 `RENDER_WORKERS`) com padrões que funcionam sem elas.
 

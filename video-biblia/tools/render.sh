@@ -8,7 +8,7 @@ set -e
 M="$(cd "$(dirname "$0")/.." && pwd)"
 [ $# -eq 3 ] || { echo "uso: tools/render.sh <cena> <audio.mp3> <saida.mp4>" >&2; exit 2; }
 H="$1"; A="$2"; O="$3"
-for c in "$1" "$M/exemplos/$1" "$M/cenas/$1" "$M/historias/$1"; do [ -f "$c/index.html" ] && { H="$(cd "$c" && pwd)"; break; }; done
+for c in "$1" "$M/exemplos/$1" "$M/cenas/$1" "$M/historias/$1" "$M/../exemplos/$1" "$M/../cenas/$1" "$M/../historias/$1"; do [ -f "$c/index.html" ] && { H="$(cd "$c" && pwd)"; break; }; done
 [ -f "$H/index.html" ] || { echo "não achei index.html em \"$1\"" >&2; exit 2; }
 [ -f "$A" ] || { echo "não achei o áudio \"$A\"" >&2; exit 2; }
 L="${LEMO_DIR:-$HOME/.local/share/meu-bot-video/fontes/lemo-opuscar}"

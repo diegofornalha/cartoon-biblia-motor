@@ -4,6 +4,7 @@ import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
+// RAIZ = a pasta do módulo (lib/, tools/, vendor/, modelo/); no repositório ela é video-biblia/ e a raiz tem links para elas
 export const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 // o renderizador lemo-opuscar: LEMO_DIR, ou o clone padrão em ~/.local/share/meu-bot-video/fontes/lemo-opuscar
@@ -22,7 +23,8 @@ export function lemoDir() {
 // a pasta da cena: um caminho, ou o nome de uma pasta em exemplos/, cenas/ ou historias/
 export function pastaDaCena(arg) {
   if (!arg) { console.error('falta a pasta da cena (a que tem index.html)'); process.exit(2); }
-  for (const d of [arg, path.join(RAIZ, 'exemplos', arg), path.join(RAIZ, 'cenas', arg), path.join(RAIZ, 'historias', arg)])
+  const bases = [process.cwd(), RAIZ, path.dirname(RAIZ)];   // o terminal na raiz do repositório, a pasta do módulo ou a de cima dela
+  for (const d of [arg, ...bases.flatMap(b => ['exemplos', 'cenas', 'historias'].map(x => path.join(b, x, arg)))])
     if (fs.existsSync(path.join(d, 'index.html'))) return path.resolve(d);
   console.error(`não achei index.html em "${arg}" (nem em exemplos/, cenas/ ou historias/)`); process.exit(2);
 }

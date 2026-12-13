@@ -4,8 +4,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { mascaraCeu, faixasCeu, saltos } from '../tools/med.mjs';
-import { garanteLinks, RAIZ } from '../tools/comum.mjs';
+import { garanteLinks } from '../tools/comum.mjs';
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');   // a raiz do repositório
 
 // quadro sintético: céu (degradê) em cima até a linha yC, um traço de tinta de 2 px, e embaixo a "parede"
 function quadro(w, h, yC, ceu, parede) {
@@ -45,7 +47,7 @@ test('comum: garanteLinks cria lib/ e vendor/ relativos numa cena nova', () => {
 
 test('nada preso a uma máquina ou a um dono: nenhum caminho de usuário nem nome de dono no código', () => {
   const ruins = [];
-  const anda = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (['node_modules', '.git', 'historias', 'vendor', '.github'].includes(e.name) || e.name.startsWith('.tmp')) continue;
+  const anda = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (['node_modules', '.git', 'historias', 'vendor', '.github'].includes(e.name) || e.isSymbolicLink() || e.name.startsWith('.tmp')) continue;
     const p = path.join(d, e.name); if (e.isDirectory()) anda(p); else if (/\.(m?js|sh|json)$/.test(e.name)) { const t = fs.readFileSync(p, 'utf8');
       for (const pad of ['/Us' + 'ers/', 'meu-' + 'box', 'diego' + 'fornalha']) if (t.includes(pad)) ruins.push(`${path.relative(RAIZ, p)}: ${pad}`); } } };
   anda(RAIZ);

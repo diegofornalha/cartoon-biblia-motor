@@ -5,7 +5,8 @@ Contributions are welcome **in Portuguese or English** — issues, PRs and comme
 
 ## Rodar localmente / Running locally
 ```sh
-npm test                                   # unidade: lib/ e tools/, sem navegador (Node 20+)
+sh ferramentas/checar.sh                   # a prova inteira: sintaxe, versão, manifesto, Estúdio, instalação (termina em erros: 0)
+npm test                                   # unidade: lib/, tools/, manifesto e Estúdio (sem navegador e sem o Claude)
 export LEMO_DIR=/caminho/do/lemo-opuscar   # veja o README para instalar (commit 439b98a)
 npm run test:integracao                    # abre as páginas de verdade: auditoria e casos que PRECISAM falhar
 node tools/audit.mjs exemplos/081-galatas5
@@ -15,7 +16,7 @@ node tools/med.mjs saida.mp4
 Nada aqui precisa do app meu-bot nem de rede (fora o clone do lemo-opuscar e o navegador dele).
 
 ## Uma história nova / A new story
-1. `cp -R modelo cenas/NNN-nome` e o JSON de tempos da narração como `tempos.json` na pasta.
+1. `cp -R video-biblia/modelo cenas/NNN-nome` e o JSON de tempos da narração como `tempos.json` na pasta.
 2. Escreva o `cena.js` seguindo `CONTRATO.md`, `MANUAL.md` e `REGRAS-CURTAS.md`.
 3. `node tools/audit.mjs cenas/NNN-nome` até `OK`; render e `med.mjs` sem `✗`.
 4. Para virar exemplo, mova para `exemplos/` com o JSON de tempos. **Nunca** commite áudio ou vídeo (`*.mp3`, `*.mp4`):
@@ -37,6 +38,7 @@ Uma regra da auditoria só entra com um caso que **precisa falhar**:
 Teste também o limite exato (ex.: 2 quadros, 0,8 s) — o limite segue a regra escrita.
 
 ## Commits e PRs / Commits and PRs
+- Mudou o módulo: suba a `versao` no `modulos.json` e escreva a seção nova no topo do `video-biblia/CHANGELOG.md` (o `checar.sh` confere que batem).
 - Um assunto por commit, mensagem no imperativo ou descritiva, curta na 1ª linha (`lib: …`, `tools: …`,
   `exemplos/081: …`, `docs: …`), com o porquê no corpo quando não for óbvio.
 - PR pequeno, com: o que muda, como testou (`npm test`, auditoria, SSIM quando mexe no desenho) e, se for visual,

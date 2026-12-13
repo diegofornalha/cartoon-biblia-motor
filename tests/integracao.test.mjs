@@ -5,8 +5,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { RAIZ } from '../tools/comum.mjs';
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');   // a raiz do repositório
 
 const LEMO = process.env.LEMO_DIR || path.join(os.homedir(), '.local/share/meu-bot-video/fontes/lemo-opuscar');
 const temLemo = fs.existsSync(path.join(LEMO, 'core/render/page.mjs'));
