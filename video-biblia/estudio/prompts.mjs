@@ -158,5 +158,13 @@ Responda SÓ com um bloco \`\`\`json:
 Aprovado só se não houver nenhum problema que um espectador notaria.`;
 }
 
+/** Os argumentos do `claude -p` de um agente. `--permission-mode dontAsk`: o que não está em --allowedTools é negado sem
+ *  perguntar, mesmo numa máquina cujas configurações abrem o Claude Code em bypassPermissions (lá o --allowedTools sozinho
+ *  não restringe nada: o construtor rodaria qualquer comando). */
+export function argsDoAgente({ ferramentas, proibidas = '', leitura = [], sessao = null, retomar = false }) {
+  return ['-p', '--output-format', 'stream-json', '--verbose', '--permission-mode', 'dontAsk', '--allowedTools', ferramentas,
+    ...(proibidas ? ['--disallowedTools', proibidas] : []), ...leitura.flatMap(d => ['--add-dir', d]), ...(sessao ? (retomar ? ['--resume', sessao] : ['--session-id', sessao]) : [])];
+}
+
 export const extrairJSON = t => { const m = String(t).match(/```(?:json)?\s*([\s\S]*?)```/); return JSON.parse(m ? m[1] : t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); };
 export const normaliza = norm;

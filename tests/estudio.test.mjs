@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { criarEstudio } from '../video-biblia/estudio/estudio.mjs';
-import { validaPlanos, validaRevisao, errosDaAuditoria, anotarLicao, FERRAMENTAS, PROIBIDAS } from '../video-biblia/estudio/prompts.mjs';
+import { validaPlanos, validaRevisao, errosDaAuditoria, anotarLicao, argsDoAgente, FERRAMENTAS, PROIBIDAS } from '../video-biblia/estudio/prompts.mjs';
 import { linhaDoTempo } from '../video-biblia/lib/timeline.js';
 
 const TEMPOS = { title: 't', timestamps: 'o senhor consola jerusalém como a mãe consola o filho e o povo se alegra muito'.split(' ').map((w, i) => ({ word: w, start: i * 0.8, end: i * 0.8 + 0.6 })) };
@@ -48,6 +48,14 @@ test('prompts: permissões — quem planeja e quem revisa não escreve nem roda 
   for (const k of ['planos', 'revisao']) { assert.doesNotMatch(FERRAMENTAS[k], /Write|Edit|Bash/); for (const t of ['Bash', 'Write', 'Edit']) assert.ok(PROIBIDAS[k].split(',').includes(t)); }
   assert.ok(FERRAMENTAS.construir.split(',').filter(t => /^(Write|Edit)/.test(t)).every(t => /\(\.?\/?cena\.js\)$/.test(t)));
   assert.match(PROIBIDAS.construir, /Write\(lib\/\*\*\)/);
+});
+
+test('argsDoAgente: dontAsk sempre (o --allowedTools vale mesmo com bypassPermissions nas configurações da máquina)', () => {
+  const a = argsDoAgente({ ferramentas: FERRAMENTAS.construir, proibidas: PROIBIDAS.construir, sessao: 's1', retomar: true });
+  assert.equal(a[a.indexOf('--permission-mode') + 1], 'dontAsk');
+  assert.ok(!a.includes('--dangerously-skip-permissions'));
+  assert.deepEqual(a.slice(a.indexOf('--resume'), a.indexOf('--resume') + 2), ['--resume', 's1']);
+  assert.equal(a[a.indexOf('--allowedTools') + 1], FERRAMENTAS.construir);
 });
 
 test('validaPlanos: palavras do JSON, ordem, duração mínima', () => {

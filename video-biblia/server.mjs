@@ -7,6 +7,7 @@ import http from 'node:http'; import fs from 'node:fs'; import os from 'node:os'
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { criarEstudio, Cortado } from './estudio/estudio.mjs';
+import { argsDoAgente } from './estudio/prompts.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url)), UI = path.join(AQUI, 'ui');
 const PORTA = Number(process.env.PORTA || 8883);
@@ -59,7 +60,7 @@ function ferramenta(nome, args, { cwd = AQUI, sinal, aoLer } = {}) {
 function agente(prompt, { cwd, ferramentas, proibidas = '', leitura = [], sessao = null, retomar = false, minutos = 20, sinal, aoAndar }) {
   return new Promise((ok, falha) => {
     if (sinal?.aborted) return falha(new Cortado());
-    const args = ['-p', '--output-format', 'stream-json', '--verbose', '--allowedTools', ferramentas, ...(proibidas ? ['--disallowedTools', proibidas] : []), ...leitura.flatMap(d => ['--add-dir', d]), ...(sessao ? (retomar ? ['--resume', sessao] : ['--session-id', sessao]) : [])];
+    const args = argsDoAgente({ ferramentas, proibidas, leitura, sessao, retomar });
     const p = spawn('claude', args, { cwd, env: { ...process.env, PATH }, detached: true }); vivos.add(p);
     const mata = () => mataGrupo(p);
     let resto = '', final = null, err = '', estourou = false, ultima = 0;
