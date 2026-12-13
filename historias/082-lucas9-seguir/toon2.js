@@ -895,6 +895,14 @@ export function drawRobed(g, p, D) {
     if (p.palmas === true || p.palmas === 'e') palma(hl[0], hl[1], -1);
     if (p.palmas === true || p.palmas === 'd') palma(hr[0], hr[1], 1);
   }
+  if (p.maoDeitada) { // [082 revisão] a mão DEITADA sobre o peito, de dorso para quem vê: os dedos juntos apontam para o meio do peito (nunca a palma de frente, que lê como "oi"/"juro")
+    const deitada = (x0, y, sd) => { const d = -sd, x = x0 + d * 12;   // os dedos para DENTRO (para o meio do corpo); [082 revisão 3] a mão um pouco para dentro, longe do cabelo
+      g.beginPath(); g.moveTo(x - d * 14, y - 18); g.lineTo(x + d * 30, y - 20); g.quadraticCurveTo(x + d * 50, y - 12, x + d * 48, y + 2); g.quadraticCurveTo(x + d * 46, y + 14, x + d * 28, y + 16); g.lineTo(x - d * 14, y + 18); g.quadraticCurveTo(x - d * 26, y, x - d * 14, y - 18); g.closePath();
+      g.fillStyle = skin; g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.lineJoin = 'round'; g.stroke();
+      for (const k of [-7, 3]) stroke(g, [[x + d * 20, y + k], [x + d * 42, y + k + 1]], 3, dk(skin, .28));   // as juntas dos dedos (dorso)
+      ell(g, x - d * 6, y - 22, 9, 7, skin, 5); };                                     // o polegar por cima
+    if (p.maoDeitada === 'e') deitada(hl[0], hl[1], -1); if (p.maoDeitada === 'd') deitada(hr[0], hr[1], 1);
+  }
   if (p.concha) { // [062 · regra 32] RECEBER: mãos em concha com as palmas PARA CIMA. A mão vista de frente vira uma tigela rasa (fundo redondo para baixo),
     // com a borda de cima clara (a palma aberta) e as pontas dos dedos na borda de fora. Nunca a palma virada para a câmera (que lê como "não").
     const concha = (x, y, sd) => {

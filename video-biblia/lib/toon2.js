@@ -1,5 +1,5 @@
 // lib/toon2.js — o desenho dos personagens (cartões 2D). Uma só versão com todas as opções p.* das cópias 078–084:
-//   base 081/084 + p.sentadoDesce (080) + rostos gritaChoque/falaSerio/maravilha/assombro (083) + p.faL/p.faR, falaSerenoN, p.tabua/p.tabuaCinto, p.avental, p.veste, p.cajadoTopo (078/079/082).
+//   base 081/084 + p.sentadoDesce (080) + rostos gritaChoque/falaSerio/maravilha/assombro (083) + p.faL/p.faR, falaSerenoN, p.tabua/p.tabuaCinto, p.avental, p.veste, p.cajadoTopo (078/079/082), p.maoDeitada (082 revisão).
 // 066-corintios11: cópia de 062-joao16/toon2.js (versão de 12/12 02:03) + [066] p.calice/p.caliceK/p.caliceFrente (de 032-ultima-ceia, vinho ESCURO), p.paoK (pão maior),
 //   p.bracoFrente 'd'|'e' (o braço e o pão da mão desenhados POR CIMA do rosto: comer, beber), p.bochecha 0..1 (bochechas cheias), p.concha aceita 'e'|'d' (uma mão só), p.paoFrente (o pão por cima da barba), p.paoNaMao (a metade centrada na mão).
 // 062-joao16 (refeito): cópia INTEIRA de 064-rute/toon2.js (superconjunto do antigo: 058-visao-jope + falaAlegre/falaD de 060). [062 revisão] + p.concha (mãos em concha, palmas para cima: receber). Novidades herdadas: 'ternura' (olhar para baixo, regra 39), p.cabeca, p.obede (bebê ≤ 0,6 no colo), p.pontaManto, foice/feixe/espigas.
@@ -960,6 +960,14 @@ export function drawRobed(g, p, D) {
     };
     if (p.palmas === true || p.palmas === 'e') palma(hl[0], hl[1], -1);
     if (p.palmas === true || p.palmas === 'd') palma(hr[0], hr[1], 1);
+  }
+  if (p.maoDeitada) { // [082 revisão] a mão DEITADA sobre o peito, de dorso para quem vê: os dedos juntos apontam para o meio do peito (nunca a palma de frente, que lê como "oi"/"juro")
+    const deitada = (x0, y, sd) => { const d = -sd, x = x0 + d * 12;   // os dedos para DENTRO (para o meio do corpo); [082 revisão 3] a mão um pouco para dentro, longe do cabelo
+      g.beginPath(); g.moveTo(x - d * 14, y - 18); g.lineTo(x + d * 30, y - 20); g.quadraticCurveTo(x + d * 50, y - 12, x + d * 48, y + 2); g.quadraticCurveTo(x + d * 46, y + 14, x + d * 28, y + 16); g.lineTo(x - d * 14, y + 18); g.quadraticCurveTo(x - d * 26, y, x - d * 14, y - 18); g.closePath();
+      g.fillStyle = skin; g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.lineJoin = 'round'; g.stroke();
+      for (const k of [-7, 3]) stroke(g, [[x + d * 20, y + k], [x + d * 42, y + k + 1]], 3, dk(skin, .28));   // as juntas dos dedos (dorso)
+      ell(g, x - d * 6, y - 22, 9, 7, skin, 5); };                                     // o polegar por cima
+    if (p.maoDeitada === 'e') deitada(hl[0], hl[1], -1); if (p.maoDeitada === 'd') deitada(hr[0], hr[1], 1);
   }
   // [081] p.carta portado de 076-galatas3/toon2.js
   if (p.carta === 'rolo') { // [076 revisão 2] a carta ENROLADA, na horizontal, segura pelas duas pontas (oferecida): cilindro claro com as tampas e um cordão
