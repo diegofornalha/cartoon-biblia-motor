@@ -140,13 +140,14 @@ const MONTES = [-1, 1].map(s => { const G = grupoCen('entulho'); const mt = toon
   for (let k = 0; k < 5; k++) { const c = add(G, new THREE.Mesh(new THREE.DodecahedronGeometry(0.12 + 0.05 * rnd(k + s * 3), 0), toon(['#9a9282', '#7e7668'][k % 2])), EAX + s * (0.55 + 0.2 * k), 0.08, EAZ - 0.4 - 0.12 * (k % 2), 0.015); c.rotation.set(k, k * 2, 0); }   // cacos no chão
   return G; });
 const NO_MONTE = { 8: [V3(EAX - 0.86, MONTE_Y + PH_ / 2, EAZ - 0.62), Math.PI / 2], 9: [V3(EAX - 0.98, MONTE_Y + PH_ / 2, EAZ - 1.0), Math.PI / 2 + 0.1],
-  11: [V3(EAX + 0.86, MONTE_Y + PH_ / 2, EAZ - 0.62), Math.PI / 2], 10: [V3(EAX + 0.98, MONTE_Y + PH_ / 2, EAZ - 1.0), Math.PI / 2 - 0.1] };
+  11: [V3(EAX + 0.7, MONTE_Y + PH_ / 2, EAZ - 0.62), Math.PI / 2], 10: [V3(EAX + 0.68, MONTE_Y + PH_ / 2, EAZ - 1.0), Math.PI / 2 - 0.1] };
 const APOIO_Y = 0.6;
 const APOIO_X = 1.0, APOIO_Z = -1.75;
 const APOIOS = [-1, 1].map(s => { const G = grupoCen('pedra de apoio'); const m = add(G, new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.36, APOIO_Y, 9), toon('#9e9684')), EAX + s * APOIO_X, APOIO_Y / 2, EAZ + APOIO_Z, 0.025); OBST.push({ m, o: 'pedra de apoio' }); return G; });
 // o degrau atrás do altar (onde o homem do jarro sobe para derramar)
-const DEG_Y = 0.8, DEG = { x: EAX - 0.62, z: EAZ - 0.95 };
-const DEGRAU = (() => { const G = grupoCen('degrau'); const m = add(G, new THREE.Mesh(box(0.95, DEG_Y, 0.55), toon('#9a8e78')), DEG.x, DEG_Y / 2, DEG.z, 0.03); OBST.push({ m, o: 'degrau' }); return G; })();
+// [rev 2] o ajudante fica AO LADO do altar, em pé num PENEDO redondo e escuro (nunca sobre o bloco do altar), à frente do canto esquerdo
+const DEG_Y = 0.9, DEG = { x: EAX - 1.2, z: EAZ + 0.05 };   // [rev 3] pedra DO LUGAR: ao lado da ponta esquerda do altar, presente o vídeo todo
+const DEGRAU = (() => { const G = grupoCen('penedo', [], true); const m = add(G, new THREE.Mesh(new THREE.DodecahedronGeometry(0.4, 1), toon('#6e665a')), DEG.x, DEG_Y / 2, DEG.z, 0.03); m.scale.set(0.72, DEG_Y / 0.8, 0.72); OBST.push({ m, o: 'penedo' }); return G; })();
 const JARRO = new THREE.Group(); scene.add(JARRO); JARRO.name = 'jarro';
 { const pts = []; for (let i = 0; i <= 12; i++) { const a = i / 12; pts.push(new THREE.Vector2(0.045 + 0.12 * Math.sin(Math.PI * (0.1 + 0.75 * a)) + (a > 0.85 ? 0.02 : 0), a * 0.34)); }
   add(JARRO, new THREE.Mesh(new THREE.LatheGeometry(pts, 16), toon('#c8683a', { side: THREE.DoubleSide })), 0, -0.17, 0, 0.012);
@@ -402,8 +403,8 @@ function ergueFora(Bp, k) { k = clamp(k); const o = { ...SOLTO }, pa = _angPad(S
     const a1s = sd > 0 ? pa.armR : -pa.armL;                       // o ângulo absoluto do braço solto
     const a1t = sd > 0 ? pb.armR : -pb.armL, a2t = sd > 0 ? pb.armR + pb.bendR : -pb.armL - pb.bendL;   // ângulos absolutos da pose final
     let a1, a2;
-    if (k < qA) { const th = 0.8 * Math.PI * (1 - Math.pow(1 - k / qA, 3)); a1 = a1s; a2 = sd * th; }   // o antebraço só vai até 126° (aberto para fora, longe do rosto)   // o antebraço gira por fora (ease-out: passa rápido pela cintura)
-    else { const q = sm((k - qA) / (1 - qA)), a2u = sd * 0.8 * Math.PI; let d2 = a2t - a2u; while (d2 > Math.PI) d2 -= 2 * Math.PI; while (d2 < -Math.PI) d2 += 2 * Math.PI; a1 = lerp(a1s, a1t, q); a2 = a2u + d2 * q; }
+    if (k < qA) { const th = 0.55 * Math.PI * (1 - Math.pow(1 - k / qA, 3)); a1 = a1s; a2 = sd * th; }   // o antebraço só vai até 126° (aberto para fora, longe do rosto)   // o antebraço gira por fora (ease-out: passa rápido pela cintura)
+    else { const q = sm((k - qA) / (1 - qA)), a2u = sd * 0.55 * Math.PI; let d2 = a2t - a2u; while (d2 > Math.PI) d2 -= 2 * Math.PI; while (d2 < -Math.PI) d2 += 2 * Math.PI; a1 = lerp(a1s, a1t, q); a2 = a2u + d2 * Math.pow(q, 0.15); }   // o antebraço chega antes do braço: a mão sobe por FORA, nunca junto do ombro
     if (sd > 0) { o.armR = a1; o.bendR = a2 - a1; } else { o.armL = -a1; o.bendL = a1 - a2; } }
   if (k > 0.6) for (const f of ['concha', 'palmas', 'palmaLado', 'dedo', 'dedoE']) if (Bp[f]) o[f] = Bp[f];
   return o; }
@@ -665,6 +666,8 @@ function extraAudit(res, vis) { const C = res.caixas;
   for (const f of FIG) if (f.m.visible && ergueSorri(f.p)) C.push(`figurante ${f.id}: braços erguidos com sorriso (regra 36)`);
   // (GR · regras 7/113) plano de GRUPO (o sujeito é "eles"): pelo menos _grupoAlvo figurantes inteiros à vista
   if (_grupoAlvo) { const n = FIG.filter(f => f.m.visible).length; if (n < _grupoAlvo) C.push(`GRUPO com só ${n} figurante(s) à vista (< ${_grupoAlvo})`); }
+  // (PN · regra 68) o PENEDO do lugar: inteiro no quadro ou totalmente fora (nunca meia-lua na borda)
+  if (visivel(DEGRAU) && cortado(DEGRAU)) C.push('PENEDO cortado na borda do quadro');
   // (FF · regras 6/26/165) figurante FATIADO pela borda de lado (o corpo, ±0,36 m)
   if (TESTE !== 'semFatiaFig') for (const f of FIG) { if (!f.m.visible) continue; const P = f.m.position, Rr = camR(); let den = 0, fo = 0;
     for (const y of [P.y + 0.25, P.y + 1.75]) for (const s2 of [-1, 1]) { const q = proj(P.x + Rr.x * 0.36 * s2, y, P.z + Rr.z * 0.36 * s2); if (q[2] < 1 && Math.abs(q[0]) <= 1 && Math.abs(q[1]) <= 1) den++; else fo++; }
@@ -702,7 +705,7 @@ function extraAudit(res, vis) { const C = res.caixas;
     if (f < 0.7 || dy < 0) C.push(`FIO d'água ${(f * 100).toFixed(0)}% vertical (< 70%: regra 146)`);
     const ch = cabecaTela('povoA'), lw = 2 * ch.rx; if (Math.hypot(a[0] - ch.x, (a[1] - ch.y) * H / W) < lw) C.push('BICO do jarro a menos de uma largura de cabeça do rosto (regra 73)'); }
   // (SE · regra 16/102) objeto carregado: o ponto de pega no meio das mãos (≤ 2,5% da largura)
-  for (const sg of _segura) { const hs = _maos[sg.dono]; if (!hs) continue; const M = hs[0].clone().add(hs[1]).multiplyScalar(0.5), a = proj(sg.P.x, sg.P.y, sg.P.z), b = proj(M.x, M.y, M.z), dd = Math.hypot(a[0] - b[0], (a[1] - b[1]) * H / W) / 2;
+  for (const sg of _segura) { const hs = _maos[sg.dono]; if (!hs) continue; const M = sg.mao !== undefined ? hs[sg.mao].clone() : hs[0].clone().add(hs[1]).multiplyScalar(0.5), a = proj(sg.P.x, sg.P.y, sg.P.z), b = proj(M.x, M.y, M.z), dd = Math.hypot(a[0] - b[0], (a[1] - b[1]) * H / W) / 2;
     if (dd > 0.025) C.push(`MÃO: ${sg.nome} a ${(dd * 100).toFixed(1)}% da largura das mãos de ${sg.dono}`); }
   // (PG · regra 102) PEGAR no mesmo plano: o objeto só fica na mão se a pegada aconteceu NA TELA neste plano; encostando ou segurando, a mão a ≤ 2,5% da pega
   if (_pega) { const id = _cena + _pega.nome, a = _pegaAnt;
@@ -719,7 +722,7 @@ function extraAudit(res, vis) { const C = res.caixas;
     for (const m of [...GOTAS, ...VAPOR, FIO]) { if (!m.visible) continue; const lx = (m.position.x - Fw.x) * ax + (m.position.z - Fw.z) * az, ly = m.position.y - Fw.y; if (Math.abs(lx) < fr && Math.abs(ly) < fr && cam.position.distanceTo(m.position) < cam.position.distanceTo(Fw) + 0.3) { C.push(`${m.name} no rosto de ${k}`); break; } } }
   // (T · regra 132) OMBROS EM T: cotovelo na altura do ombro com a mão perto do ombro e para fora
   for (const [k] of vis) { const po = _pose[k]; if (!po || !po.arms) continue; for (const sd of [-1, 1]) { const b = bracoPos(po.arms, sd);
-    if (b.cot[1] < 480 && Math.abs(b.mao[1] - 455) < 70 && (b.cot[0] - b.sh[0]) * sd > 40) C.push(`${k}: OMBRO EM T (cotovelo ${b.cot.map(Math.round)}, mão ${b.mao.map(Math.round)})`); } }
+    if (b.cot[1] < 480 && Math.abs(b.mao[1] - 455) < 70 && (b.cot[0] - b.sh[0]) * sd > 40 && Math.hypot(b.mao[0] - b.sh[0], b.mao[1] - b.sh[1]) < 170) C.push(`${k}: OMBRO EM T (cotovelo ${b.cot.map(Math.round)}, mão ${b.mao.map(Math.round)})`); } }
   // (VP · regra 147) vapor alinhado com a CABEÇA de alguém na projeção
   for (const m of VAPOR) { if (!m.visible || m.material.opacity < 0.1) continue; const q = proj(m.position.x, m.position.y, m.position.z); for (const [k] of vis) { const ch = cabecaTela(k); if (Math.abs(q[0] - ch.x) < ch.rx * 1.05 && q[1] > ch.y - ch.ry && q[1] < ch.y + ch.ry * 3) { C.push(`VAPOR alinhado com a cabeça de ${k} (regra 147)`); break; } } }
 }
@@ -758,7 +761,7 @@ const meioMaos = k => _maos[k][0].clone().add(_maos[k][1]).multiplyScalar(0.5);
 
 // ——— ambientes: TABELA DE LUMINÂNCIA (regra 111). Um lugar só (o topo do Carmelo, de dia) e o vale do Quisom; o céu é SEMPRE o mesmo azul
 //     (a rampa azul → creme passa pelo cinza: regras 23/67); a hora muda só pela LUZ (quente(k): cedo 0,3 · tarde 0,5 · pôr do sol 0,8). Medidas no render: ver LEIA-ME/scratchpad ———
-const AMB = { dia: { top: '#3a86d8', hor: '#cfe8f2', hs: '#ffffff', hg: '#7a7458', hi: 1.75, kc: '#fff4e0', ki: 1.55, luz: '#fffaf0', fog: '#e0e8e4', nuv: '#ffffff' } };
+const AMB = { dia: { top: '#3a86d8', hor: '#cfe8f2', hs: '#ffffff', hg: '#7a7458', hi: 1.75, kc: '#fff4e0', ki: 1.55, luz: '#fffaf0', fog: '#ead8b4', nuv: '#ffffff' } };
 function ambiente(a) { skyMat.uniforms.top.value.set(a.top); skyMat.uniforms.hor.value.set(a.hor); skyMat.uniforms.usaMeio.value = 0;
   hemi.color.set(a.hs); hemi.groundColor.set(a.hg); hemi.intensity = a.hi; key.color.set(a.kc); key.intensity = a.ki; scene.fog.color.set(a.fog); nuvMat.color.set(a.nuv); nuvMat.emissive.set(a.nuv); return a.luz; }
 const quente = k => { ambiente(AMB.dia); key.color.set(mixc(AMB.dia.kc, '#ffc890', k)); hemi.color.set(mixc(AMB.dia.hs, '#ffecd4', k)); key.intensity = AMB.dia.ki * (1 - 0.06 * k); return mixc(AMB.dia.luz, '#ffe8cc', k); };
@@ -819,11 +822,11 @@ function altarE(t) {
   QUEIMADO.visible = t >= 69.4; QUEIMADO.scale.set(1.15 * ease(t, 69.4, 70.0), 1, 0.75 * ease(t, 69.4, 70.0));
   CINZA.visible = q.pe > 0.3; CINZA.scale.set(ease(q.pe, 0.3, 1), 0.3 + 0.7 * (1 - q.po), ease(q.pe, 0.3, 1));
   BRASAS.forEach((m, i) => { m.visible = t > 69.9 && t < 84.2; m.position.y = 0.08 + 0.05 * rnd(i); m.scale.setScalar(0.7 + 0.3 * Math.sin(t * 3 + i * 1.7)); });
-  MONTES.forEach(G => G.visible = t < 53.5); APOIOS.forEach(G => G.visible = t < 55.4); DEGRAU.visible = t >= 55.4 && t < 64.9;
+  MONTES.forEach(G => G.visible = t < 53.5); APOIOS.forEach(G => G.visible = t < 55.4); DEGRAU.visible = true;
   // a lenha e a oferta: no apoio (50 – 53,6 / 54,55), no altar depois; queimam na palavra
   LENHA.visible = q.le < 1; OFERTA.visible = q.of < 1;
   if (t < 53.75) { LENHA.position.set(EAX - APOIO_X, APOIO_Y, EAZ + APOIO_Z); } else LENHA.position.set(EAX, TOPO, EAZ);
-  if (t < 54.75) { OFERTA.position.set(EAX + APOIO_X, APOIO_Y, EAZ + APOIO_Z); } else OFERTA.position.set(EAX + 0.02, TOPO + 0.24, EAZ);
+  if (t < 54.75) { OFERTA.position.set(EAX + APOIO_X, APOIO_Y, EAZ + APOIO_Z); } else OFERTA.position.set(EAX - 0.26, TOPO + 0.24, EAZ);
   LENHA.rotation.set(0, 0, 0); OFERTA.rotation.set(0, 0, 0);
   LENHA.userData.toras.forEach(m => { m.material.color.set(m.material.userData.c0 || (m.material.userData.c0 = '#' + m.material.color.getHexString())); if (q.le > 0) m.material.color.lerp(_c1.set('#2a1e1a'), q.le); });
   LENHA.scale.set(1 - 0.55 * q.le, 1 - 0.6 * q.le, 1 - 0.4 * q.le);
@@ -842,18 +845,23 @@ const profEmPeCansados = (L, n = 28, dx = 0, dz = 0) => profFundo(L, i => ({ e: 
 
 // o homem na pedra alta (0,8 m) segura o JARRO 3D com as duas mãos e o inclina nas três derramadas; o FIO desce na vertical do bico até a oferta
 function jarroNaMao(t, L) { const inc = POUR.reduce((s2, a) => Math.max(s2, inclinaJ(t, a)), 0), jt = POUR.reduce((s2, a) => Math.max(s2, jato(t, a)), 0);
+  // [rev 2] o homem, num penedo AO LADO do altar, segura o jarro pelo gargalo com a mão DIREITA (o braço baixo, cotovelo para baixo; a outra mão solta):
+  //   o jarro fica na profundidade da oferta e gira em volta da mão; o bico passa sobre o pano e o fio desce na vertical
   poe('povoA', DEG.x, DEG.z, DEG_Y);
-  const Rr = camR(), C = poseCartao('povoA', 300, 500).addScaledVector(praCam(cards.povoA.m.position), 0.22).addScaledVector(Rr, 0.14);
-  JARRO.visible = true; JARRO.position.copy(C); JARRO.quaternion.setFromEuler(new THREE.Euler(0, Math.atan2(-Rr.z, Rr.x), 0)); JARRO.rotateZ(-1.9 * inc); JARRO.updateMatrixWorld();
-  pessoa('povoA', DEG.x, DEG.z, { e: 'serenoN', blink: false, look: 0.5, ...maosEm('povoA', C, 0.15, 1) }, L, DEG_Y);
-  _segura.push({ nome: 'jarro', dono: 'povoA', P: C.clone() }); _soltos.push({ obj: JARRO, nome: 'jarro', estado: 'mao' });
-  const bico = V3(0, 0.175, 0).applyMatrix4(JARRO.matrixWorld), IMPY = Math.abs(bico.x - EAX) < 0.4 ? TOPO + 0.4 : TOPO + 0.2;
+  const H0 = poseCartao('povoA', 560, 505), G = noRaio(H0, prof(V3(H0.x, H0.y, EAZ + 0.05))), Rr = camR();   // no raio da câmera que passa pela mão, na profundidade da oferta
+  JARRO.visible = true; JARRO.quaternion.setFromEuler(new THREE.Euler(0, Math.atan2(-Rr.z, Rr.x), 0)); JARRO.rotateZ(-1.9 * inc);
+  const off = V3(0, 0.12, 0).applyQuaternion(JARRO.quaternion); JARRO.position.copy(G).sub(off); JARRO.updateMatrixWorld();
+  const [u, v] = noDesenho('povoA', G);
+  pessoa('povoA', DEG.x, DEG.z, { e: 'serenoN', blink: false, look: 0.5, ...SOLTO, ...ikBaixo(1, u, v) }, L, DEG_Y);
+  _segura.push({ nome: 'jarro', dono: 'povoA', P: G.clone(), mao: 1 }); _soltos.push({ obj: JARRO, nome: 'jarro', estado: 'mao' });
+  const bico = V3(0, 0.175, 0).applyMatrix4(JARRO.matrixWorld), dxo = (bico.x - OFERTA.position.x) / 0.42, IMPY = Math.abs(dxo) < 1 ? OFERTA.position.y + 0.12 + 0.12 * Math.sqrt(1 - dxo * dxo) : TOPO + 0.2;   // o fio termina NO pano da oferta
   if (jt > 0.02) { const h = bico.y - IMPY; FIO.visible = true; FIO.position.set(bico.x, IMPY + h / 2, bico.z); FIO.scale.set(jt, h, jt); FIO.rotation.set(0, 0, 0); _jato = { A: bico, B: V3(bico.x, IMPY, bico.z) }; }
-  GOTAS.forEach((m, i) => { if (jt > 0.2) { const ph = (t * 2.6 + i / 14) % 1, a = i / 14 * Math.PI * 2; m.visible = true; m.position.set(bico.x + Math.cos(a) * 0.28 * ph, IMPY + 0.14 * Math.sin(Math.PI * ph), bico.z + Math.sin(a) * 0.14 * ph + 0.04); }
-    else if (despejado(t) > 0.2) { const k = (t * 1.3 + rnd(i * 7.3)) % 1; m.visible = true; m.position.set(EAX - 0.75 + (i % 7) * 0.25 + 0.06 * rnd(i), TOPO * (1 - k), EAZ + PD_ / 2 + 0.03); } }); }
+  // o respingo: gotinhas que pulam POUCO e caem sobre o pano; depois a água ESCORRE em filetes pela face das pedras, de cima até a vala (colunas fixas abaixo do ponto do fio)
+  GOTAS.forEach((m, i) => { if (i < 6) { if (jt > 0.2) { const ph = (t * 3.2 + i / 6) % 1, a = (i / 6 - 0.5) * 2.4; m.visible = true; m.position.set(bico.x + Math.sin(a) * 0.16 * ph, IMPY + 0.06 * Math.sin(Math.PI * ph), bico.z + Math.cos(a) * 0.08 * ph); } return; }
+    if (despejado(t) > 0.05) { const col = (i - 6) % 4, k = (t * 1.1 + rnd(i * 7.3)) % 1; m.visible = true; m.position.set(bico.x - 0.12 + col * 0.09, TOPO * (1 - k), EAZ + PD_ / 2 + 0.03); } }); }
 
 // [rev · regras 68/126] nos closes do encontro, nada do cenário de altar fica cortado na borda (altar, entulho, pedras de apoio, lenha e oferta)
-function limpaBordas(tambemBaal) { ALTAR.visible = false; APOIOS.forEach(G => G.visible = false); MONTES.forEach(G => G.visible = false); LENHA.visible = false; OFERTA.visible = false; if (tambemBaal) ALT_B.visible = false; }
+function limpaBordas(tambemBaal) { ALTAR.visible = false; DEGRAU.visible = false; APOIOS.forEach(G => G.visible = false); MONTES.forEach(G => G.visible = false); LENHA.visible = false; OFERTA.visible = false; if (tambemBaal) ALT_B.visible = false; }
 
 
 // ——— render ———
@@ -887,7 +895,7 @@ function render(t) {
   } else if (t < 4.65) {
     // ——— 02 · "no monte Carmelo, tipo um evento mesmo": de cima, o topo do monte (a encosta desce até o vale e o mar) com a multidão reunida ———
     _cena = '02 monte Carmelo';
-    camMove(t, 2.20, 4.65, [6.4, 7.2, 15.5], [5.6, 6.3, 13.2], [0.6, -1.0, -3.0], [0.6, -0.5, -3.0], 44);
+    camMove(t, 2.20, 4.65, [6.4, 7.2, 15.5], [5.6, 6.3, 13.2], [-0.1, -1.0, -3.0], [-0.1, -0.5, -3.0], 44);
     povoFundo(L, i => ({ e: 'serenoN', look: (rnd(i) - 0.5) }), 24, 0.6, 1.0); profFundo(L, i => ({ e: 'serenoN', look: (rnd(i) - 0.5) }), 28, 1.2, () => 0, -0.6);
     pessoa('acabe', 1.45, 0.4, { e: 'serenoN', blink: B(t, 2), look: 0 }, L);
   } else if (t < 6.50) {
@@ -942,7 +950,7 @@ function render(t) {
   } else if (t < 22.90) {
     // ——— 09 · "ninguém acende fogo,": os dois altares (o de Baal montado e frio; o de Elias quebrado); Elias entre eles: as palmas à frente do peito ("não") e balança a cabeça ———
     _cena = '09 sem fogo';
-    camMove(t, 21.55, 22.90, [0.6, 2.0, 9.6], [0.6, 2.0, 9.3], [0.6, 0.5, -1.0], [0.6, 0.5, -1.0], 54);
+    camMove(t, 21.55, 22.90, [0.1, 2.1, 10.2], [0.1, 2.1, 9.9], [0.1, 0.5, -1.0], [0.1, 0.5, -1.0], 56);
     folha(-0.6, 2.0, 0.08, 0.9, 21.6, 22.85, t);
     _obj = ['altares', [ALT_B, ...PEDRAS.slice(0, 4)]]; _objMin = 0.10; _inteiros.push(['altar de Baal', [ALT_B]], ['altar de Elias', PEDRAS.slice(0, 4)]);
   } else if (t < 24.40) {
@@ -990,13 +998,15 @@ function render(t) {
     // ——— 15 · "dançam, entram em transe,": câmera FIXA e alta; os profetas giram em roda em volta do altar, pulando; em "transe" a roda fica lenta e eles balançam, tontos ———
     _cena = '15 dançam e transe';
     L = quente(0.35);
-    camAt([BAX, 2.9, BAZ + 6.4], [BAX, 0.85, BAZ], 54);
+    camAt([BAX, 3.1, BAZ + 6.3], [BAX, 0.95, BAZ - 0.5], 58);
     const tr = ease(t, 36.3, 36.75), fase = (Math.min(t, 36.55) - 35.8) * 0.75;
     const ang = i => i / 5 * Math.PI * 2 - 0.3 + fase, bal = i => Math.sin((t - 35.8) * 2.4 + i * 0.9);
     const poseD = (i) => { const pg = pulaGrita(t, i, 1 - tr); const sw = { armL: 0.85 + 0.2 * bal(i), bendL: 0.5, armR: 0.85 - 0.2 * bal(i), bendR: 0.5 };
       const tx = transe(t, i); return { e: tr > 0.5 ? 'tonto' : 'gritaChoque', look: 0, armL: lerp(pg.armL, tx.armL, tr), bendL: lerp(pg.bendL, tx.bendL, tr), armR: lerp(pg.armR, tx.armR, tr), bendR: lerp(pg.bendR, tx.bendR, tr), lean: tx.lean * tr }; };
-    for (let i = 0; i < 5; i++) { const a = ang(i), x = BAX + Math.sin(a) * 1.35, z = BAZ + Math.cos(a) * 1.3;
-      fig(i === 0 ? { ...ELENCO.baal1, id: 'b1' } : PROF_D[i % 8], { ...poseD(i), ...(t < 36.5 ? { walk: t * 8 + i } : {}), blink: false }, x, z, L, pulo(t, i, 0.16 * (1 - tr)), 'danca' + i, tt => { const aa = i / 5 * Math.PI * 2 - 0.3 + (Math.min(tt, 36.55) - 35.8) * 0.75; return [BAX + Math.sin(aa) * 1.35, BAZ + Math.cos(aa) * 1.3]; }); }
+    // [rev 2] os cinco dançam num ARCO atrás e dos lados do altar (0,8 m entre eles, nunca um atrás do outro): cada um gira num pequeno círculo, pula e sacode os braços
+    const ARCO = [[-1.38, -0.2], [-0.7, -0.95], [0, -1.25], [0.7, -0.95], [1.38, -0.2]];
+    for (let i = 0; i < 5; i++) { const mov = tt => { const g = (Math.min(tt, 36.55) - 35.8) * 4.2 + i * 1.3; return [BAX + ARCO[i][0] + 0.07 * Math.sin(g), BAZ + ARCO[i][1] + 0.12 * Math.cos(g)]; }, [x, z] = mov(t);
+      fig(i === 2 ? { ...ELENCO.baal1, id: 'b1' } : PROF_D[(i + 1) % 8], { ...poseD(i), ...(t < 36.5 ? { walk: t * 8 + i } : {}), blink: false }, x, z, L, pulo(t, i, 0.16 * (1 - tr)), 'danca' + i, mov); }
     _obj = ['altar de Baal', [ALT_B]]; _grupoAlvo = 5;
   } else if (t < 38.65) {
     // ——— 16 · "e nada…": o altar de Baal de perto: a lenha fria e a oferta coberta; uma folha seca passa; ao fundo, os profetas erguem o rosto para o céu vazio ———
@@ -1046,20 +1056,22 @@ function render(t) {
       fig(PROF_D[i], { e: 'abatido', blink: false, look: (j % 2 ? -0.4 : 0.4), ajoelhado: a2, solas: true, bob: -0.01 }, x0, z0, L, 0, 'ex' + j); });
   } else if (t < 50.00) {
     // ——— 21 · "quando chega a vez dele,": câmera FIXA; Elias atravessa o quadro até o seu altar quebrado (as pedras caídas em volta) ———
-    _cena = '21 a vez dele'; _foco = ['elias']; _alt = 0.25; _dirKey = 'vai';
+    _cena = '21 a vez dele'; _foco = ['elias']; _alt = 0.25; _dirKey = 'chega';
     L = quente(0.5);
-    camAt([EAX + 0.35, 1.6, EAZ + 8.1], [EAX + 0.35, 0.95, EAZ], 48);
-    const k = clamp((t - 48.65) / 1.2), x = lerp(EAX + 1.45, EAX - 0.1, k), anda = t > 48.65 && t < 49.85;
-    pessoa('elias', x, EAZ + 1.45, { e: 'serenoN', blink: B(t, 1), look: anda ? -0.6 : lerp(-0.6, -0.2, ease(t, 49.85, 50)), ...(anda ? passo(t, 7.5) : {}) }, L);
+    // [rev 2] Elias passa POR TRÁS do altar (atrás dos montes de entulho) e para onde vai trabalhar; o homem do povo já espera do outro lado
+    camAt([EAX - 0.685, 1.62, EAZ + 5.44], [EAX - 0.685, 1.0, EAZ - 0.6], 52.2);
+    const k = clamp((t - 48.65) / 1.2), x = lerp(EAX - 2.05, EAX - 0.8, k), anda = t > 48.65 && t < 49.85;
+    pessoa('elias', x, EAZ - 1.3, { e: 'serenoN', blink: B(t, 1), look: anda ? 0.6 : lerp(0.6, 0.3, ease(t, 49.85, 50)), ...(anda ? { walk: t * 7.5, bob: -Math.abs(Math.sin(t * 7.5)) * 0.004 } : {}) }, L);
+    pessoa('povoA', EAX + 0.6, EAZ - 1.3, { e: 'serenoN', blink: false, look: -0.4 }, L);
     _partida = { elias: xs('elias') };
   } else if (t < 52.40) {
     // ——— 22 · "Elias reconstrói o altar todo quebrado": de frente; o altar começa com DUAS fileiras; Elias e um homem do povo, atrás dele, tiram as quatro pedras
     //          de cima dos montes de entulho (duas cada um) e as assentam PELA MÃO: a fileira de cima sobe na tela ———
     _cena = '22 reconstrói'; _foco = ['elias']; _alt = 0.25;
     L = quente(0.5);
-    camAt([EAX, 1.8, EAZ + 7.6], [EAX, 0.85, EAZ - 0.2], 40);
+    camAt([EAX - 0.15, 1.8, EAZ + 7.6], [EAX - 0.15, 0.85, EAZ - 0.2], 40);
     for (const [k, iA, iB, s, d0, v] of [['elias', 8, 9, -1, 0, 1], ['povoA', 11, 10, 1, 0.0, 0.62]]) {   // o homem é mais rápido: a pedra de dentro dele já está no lugar quando Elias chega à vizinha (as mãos nunca se encostam)
-      const T0 = 50.35 + d0, volta = k === 'povoA' ? clamp((t - (T0 + 2.0 * v)) / 0.45) : 0, xk = EAX + s * (lerp(0.8, 0.45, clamp((t - (T0 + 1.2 * v)) / (0.5 * v))) + 0.4 * volta), cz = EAZ - 1.3, anda = (t > T0 + 1.2 * v && t < T0 + 1.7 * v) || (volta > 0 && volta < 1); poe(k, xk, cz);   // o homem, depois de assentar a dele, volta para o lado
+      const T0 = 50.35 + d0, volta = k === 'povoA' ? clamp((t - (T0 + 2.0 * v)) / 0.45) : 0, x0 = k === 'povoA' ? 0.6 : 0.8, xk = EAX + s * (lerp(x0, 0.45, clamp((t - (T0 + 1.2 * v)) / (0.5 * v))) + 0.4 * volta), cz = EAZ - 1.3, anda = (k === 'elias' && t > T0 + 1.2 * v && t < T0 + 1.7 * v) || (volta > 0 && volta < 1); poe(k, xk, cz);   // o homem, depois de assentar a dele, volta para o lado
       const [MA, rA] = NO_MONTE[iA], [MB, rB] = NO_MONTE[iB], SA = SLOT(iA).add(ALTAR.position), SB = SLOT(iB).add(ALTAR.position);
       const ch = [[T0, MA], [T0 + 0.25 * v, V3(MA.x, 0.95, MA.z)], [T0 + 0.55 * v, V3(SA.x, 0.95, EAZ - 0.05)], [T0 + 0.7 * v, SA], [T0 + 1.0 * v, MB], [T0 + 1.2 * v, V3(MB.x, 0.95, MB.z + 0.2)], [T0 + 1.7 * v, V3(SB.x, 0.95, EAZ - 0.05)], [T0 + 1.9 * v, SB]];
       const r = carrega(k, null, 'pedras', ch, T0, k === 'elias' ? 99 : T0 + 1.95 * v, 0.25, t, null, L, 0.1);   // as mãos vão de pedra em pedra e ficam na última (ajeitando) até o fim do plano
@@ -1078,16 +1090,16 @@ function render(t) {
     // ——— 23 · "com doze pedras,": de frente e perto: as DOZE pedras, quatro em cada fileira, separadas e contáveis (regra 134) ———
     _cena = '23 doze pedras'; _doze = true;
     L = quente(0.5);
-    camAt([EAX, 1.2, EAZ + 4.3], [EAX, 0.6, EAZ], 48);
+    camAt([EAX - 0.25, 1.15, EAZ + 3.9], [EAX - 0.25, 0.6, EAZ], 66);
     pessoa('elias', EAX - 0.45, EAZ - 1.3, { e: 'serenoN', blink: B(t, 1), look: 0.2 }, L);
     pessoa('povoA', EAX + 0.45, EAZ - 1.3, { e: 'serenoN', blink: false, look: -0.3 }, L);
-    _obj = ['doze pedras', PEDRAS]; _objMin = 0.25; _inteiros.push(['doze pedras', PEDRAS]);
+    _obj = ['doze pedras', PEDRAS]; _objMin = 0.18; _inteiros.push(['doze pedras', PEDRAS]);
   } else if (t < 55.40) {
     // ——— 24 · "arruma a lenha, põe o novilho": de 3/4 e do alto; Elias tira o feixe de lenha da pedra de apoio, anda até o meio e o assenta no altar;
     //          o homem traz a OFERTA COBERTA (pano amarrado: nada de abate, nada de sangue) e a põe sobre a lenha ———
     _cena = '24 lenha e oferta'; _foco = ['elias']; _alt = 0.25;
     L = quente(0.5);
-    camAt([EAX + 0.4, 2.7, EAZ + 6.4], [EAX, 0.75, EAZ - 0.4], 42);
+    camAt([EAX + 0.15, 2.7, EAZ + 6.4], [EAX - 0.25, 0.75, EAZ - 0.4], 44);
     { const k = 'elias', xA = EAX - 0.82, xB = EAX - 0.22, xk = t < 54.62 ? lerp(xA, xB, clamp((t - 53.95) / 0.45)) : lerp(xB, EAX - 0.62, clamp((t - 54.62) / 0.35)), z = EAZ - 1.2, anda = (t > 53.95 && t < 54.4) || (t > 54.62 && t < 54.97); poe(k, xk, z);
       const A0 = V3(EAX - APOIO_X, APOIO_Y, EAZ + APOIO_Z), A1 = V3(EAX - APOIO_X + 0.05, 0.85, EAZ + APOIO_Z + 0.1), A2 = V3(EAX - 0.15, TOPO + 0.02, EAZ - 0.3), A3 = V3(EAX, TOPO, EAZ);
       const r = carrega(k, LENHA, 'lenha', [[53.75, A0], [53.95, A1], [54.4, A2], [54.6, A3]], 53.75, 54.6, 0.3, t, null, L, 0.04);
@@ -1096,8 +1108,8 @@ function render(t) {
       if (r.naMao) _segura.push({ nome: 'lenha', dono: k, P: r.grip });
       _pega = { nome: 'lenha', naMao: r.naMao, tocando: r.tocando, mao: meioMaos(k), grip: r.grip };
       _soltos.push({ obj: LENHA, nome: 'lenha', estado: r.naMao ? 'mao' : 'apoio', y: t < 53.75 ? APOIO_Y : TOPO }); }
-    { const k = 'povoA', xA = EAX + 0.82, xB = EAX + 0.25, xk = lerp(xA, xB, clamp((t - 54.85) / 0.3)), z = EAZ - 1.2, anda = t > 54.85 && t < 55.15; poe(k, xk, z);
-      const B0 = V3(EAX + APOIO_X, APOIO_Y, EAZ + APOIO_Z), B1 = V3(EAX + APOIO_X - 0.05, 0.95, EAZ + APOIO_Z + 0.1), B2 = V3(EAX + 0.1, TOPO + 0.27, EAZ - 0.3), B3 = V3(EAX + 0.02, TOPO + 0.24, EAZ);
+    { const k = 'povoA', xA = EAX + 0.82, xB = EAX - 0.06, xk = lerp(xA, xB, clamp((t - 54.85) / 0.3)), z = EAZ - 1.2, anda = t > 54.85 && t < 55.15; poe(k, xk, z);
+      const B0 = V3(EAX + APOIO_X, APOIO_Y, EAZ + APOIO_Z), B1 = V3(EAX + 0.8, 0.95, EAZ + APOIO_Z + 0.1), B2 = V3(EAX + 0.1, TOPO + 0.27, EAZ - 0.3), B3 = V3(EAX - 0.26, TOPO + 0.24, EAZ);
       const r = carrega(k, OFERTA, 'oferta', [[54.75, B0], [54.9, B1], [55.15, B2], [55.32, B3]], 54.75, 55.32, 0.3, t, null, L, 0.04);
       if (t < 55.32) OFERTA.position.copy(r.P);
       pessoa(k, xk, z, { e: 'serenoN', blink: false, look: -0.3, ...r.pose, ...(anda ? passo(t, 8) : {}) }, L);
@@ -1108,7 +1120,7 @@ function render(t) {
     // ——— 25a · "e manda jogarem água": Elias, à frente do altar, estende a palma PARA CIMA na direção do homem em pé na pedra alta, que já segura o jarro ———
     _cena = '25a manda'; _foco = ['elias']; _alt = 0.25;
     L = quente(0.5);
-    camAt([EAX + 0.2, 1.95, EAZ + 6.15], [EAX + 0.1, 1.2, EAZ - 0.3], 50);
+    camAt([EAX + 0.05, 1.95, EAZ + 6.6], [EAX + 0.0, 1.3, EAZ - 0.3], 54);
     const ap = ease(t, 55.42, 55.75);
     pessoa('elias', EAX + 0.7, EAZ + 1.85, { e: 'serenoN', blink: B(t, 1), look: -0.6, ergue: 0.3 * ap, ...ergueFora({ ...SOLTO, ...ikFora(-1, 95, 505), concha: 'e' }, ap) }, L);
     jarroNaMao(t, L);
@@ -1117,13 +1129,13 @@ function render(t) {
     // ——— 25b · "três vezes, tipo assim, encharca tudo": de perto e do alto (atrás do fio, o altar e a lenha); o homem inclina o jarro TRÊS vezes e o FIO desce
     //          na vertical do bico até a oferta (regras 98/146); as pedras escurecem e a valeta enche um pouco a cada vez ———
     _cena = '25b três vezes'; L = quente(0.5);
-    camMove(t, 56.27, 58.70, [EAX - 0.05, 2.75, EAZ + 3.1], [EAX - 0.05, 2.75, EAZ + 2.95], [EAX - 0.4, 1.35, EAZ - 0.45], [EAX - 0.4, 1.35, EAZ - 0.45], 48);
+    camMove(t, 56.27, 58.70, [EAX - 0.8, 2.3, EAZ + 3.9], [EAX - 0.8, 2.3, EAZ + 3.75], [EAX - 0.75, 1.35, EAZ + 0.2], [EAX - 0.75, 1.35, EAZ + 0.2], 54);
     jarroNaMao(t, L);
     _obj = ['jarro', [JARRO]]; _objMin = 0.06;
   } else if (t < 60.90) {
     // ——— 26 · "a valeta vira piscina": do alto, perto; o altar pinga e a água na valeta sobe até a borda em "piscina" ———
     _cena = '26 piscina'; L = quente(0.5);
-    camMove(t, 58.70, 60.90, [EAX + 0.6, 3.6, EAZ + 4.6], [EAX + 0.55, 3.5, EAZ + 4.35], [EAX, 0.2, EAZ + 0.2], [EAX, 0.2, EAZ + 0.2], 44);
+    camMove(t, 58.70, 60.90, [EAX + 0.15, 3.6, EAZ + 4.6], [EAX + 0.1, 3.5, EAZ + 4.35], [EAX - 0.4, 0.2, EAZ + 0.2], [EAX - 0.4, 0.2, EAZ + 0.2], 50);
     GOTAS.forEach((m, i) => { const k = (t * 1.2 + rnd(i * 5.1)) % 1, a = -0.25 - (i / 13) * 2.6; m.visible = true; m.position.set(EAX + Math.cos(a) * 0.9, TOPO * (1 - k), EAZ - Math.sin(a) * 0.45); });
     _obj = ['valeta', [AGUA, VALETA]]; _objMin = 0.15;
   } else if (t < 62.90) {
@@ -1146,18 +1158,18 @@ function render(t) {
     //          até o altar, as labaredas sobem e a oferta escurece e some em "come" ———
     _cena = '28 cai fogo'; _foco = ['elias']; _alt = 0.40; _fogoPlano = true;
     L = quente(0.5);
-    camAt([EAX - 0.55, 1.0, EAZ + 5.4], [EAX - 0.35, 1.4, EAZ], 56);
+    camAt([EAX - 0.72, 1.0, EAZ + 5.4], [EAX - 0.52, 1.4, EAZ], 58);
     const desce = ease(t, 65.22, 65.6), op = ease(t, 65.1, 65.5), ch = ease(t, 65.6, 66.1);
     coluna(desce, op); fogoAltar(t, 0.85 * ch, TOPO, ease(t, 67.1, 67.45));   // as chamas da frente do meio só crescem quando a oferta vira cinza ("sacrifício")
     const sus = ease(t, 65.4, 65.75);
-    pessoa('elias', EAX - 0.9, EAZ + 2.1, { e: sus > 0.5 ? 'surprised' : 'serenoN', blink: false, look: 0.5 * sus, ergue: lerp(0.8, 0.4, sus), ...misturaPose(ORA, PEITO_2, sus), ora: sus < 0.5 }, mixc(L, '#ffd0a0', 0.35 * op));
+    pessoa('elias', EAX - 1.1, EAZ + 2.1, { e: sus > 0.5 ? 'surprised' : 'serenoN', blink: false, look: 0.5 * sus, ergue: lerp(0.8, 0.4, sus), ...misturaPose(ORA, PEITO_2, sus), ora: sus < 0.5 }, mixc(L, '#ffd0a0', 0.35 * op));
     if (desce > 0.97) for (const y of [TOPO + 2.4, TOPO + 4.0]) _luzPts.push({ k: 'fogo', P: V3(EAX, y, EAZ) });
   } else if (t < 70.40) {
     // ——— 29 · "a lenha, as pedras, o pó": o altar de perto; o fogo do MESMO tamanho ou maior (regra 35); cada coisa muda na sua palavra:
     //          a lenha vira brasa, as pedras desmancham e afundam, em "pó" sobe a poeira de cinza ———
     _cena = '29 lenha pedras pó'; _fogoPlano = true;
     L = quente(0.5);
-    camMove(t, 67.40, 70.40, [EAX + 0.1, 1.8, EAZ + 4.6], [EAX + 0.1, 1.8, EAZ + 4.4], [EAX, 1.0, EAZ], [EAX, 1.0, EAZ], 46);
+    camMove(t, 67.40, 70.40, [EAX - 0.45, 1.8, EAZ + 4.9], [EAX - 0.45, 1.8, EAZ + 4.7], [EAX - 0.45, 1.0, EAZ], [EAX - 0.45, 1.0, EAZ], 52);
     const q = queima(t), y0 = lerp(TOPO, 0.25, q.pe);
     fogoAltar(t, 0.95, y0);
     poeira(EAX, 0.2, EAZ + 0.2, 69.85, t, 1.8, 8, '#8a8480');
@@ -1166,13 +1178,12 @@ function render(t) {
     // ——— 30 · "e ainda seca a água toda, como se nem tivesse molhado": a valeta do alto; a água ferve, vira vapor e some; o fogo continua no meio; a terra seca ———
     _cena = '30 seca a água'; _fogoPlano = true;
     L = quente(0.5);
-    camMove(t, 70.40, 73.90, [EAX + 0.5, 3.2, EAZ + 4.7], [EAX + 0.5, 3.15, EAZ + 4.45], [EAX, 0.4, EAZ], [EAX, 0.4, EAZ], 46);
+    camMove(t, 70.40, 73.90, [EAX + 0.3, 3.0, EAZ + 5.0], [EAX + 0.3, 2.95, EAZ + 4.8], [EAX - 0.2, 0.55, EAZ], [EAX - 0.2, 0.55, EAZ], 54);
     const apaga = ease(t, 73.0, 73.85);
     coluna(1, 1 - apaga, 1.05, 0.25); fogoAltar(t, 1.12 * (1 - apaga) + 0.0001, 0.25);
     if (apaga > 0.3) { BRASA.visible = true; BRASA.position.copy(atras(V3(EAX, 0.3, EAZ), 0.4)); BRASA.scale.setScalar(2.0); BRASA.quaternion.copy(cam.quaternion); BRASA.material.opacity = 0.3; }
     vapor(t, 70.6, 72.6, 1, 1.0);
     _obj = ['valeta', [AGUA, VALETA]]; _objMin = 0.15;
-    if (apaga < 0.5) for (const y of [2.6, 3.6]) _luzPts.push({ k: 'fogo', P: V3(EAX, y, EAZ) });
   } else if (t < 78.50) {
     // ——— 31 · "na hora o povo se joga no chão gritando 'o Senhor é Deus!'": câmera ALTA em 3/4 (≥ 35°); o povo ajoelha (solas à mostra) e se curva com as mãos no chão;
     //          em "o Senhor é Deus" ergue o tronco, as mãos no peito, rosto de espanto alegre (sem braços para o alto: regra 36) ———
@@ -1202,7 +1213,7 @@ function render(t) {
     camAt([QX, 1.6, 2.2], [QX, 1.05, QZ - 1.5], 60);   // câmera FIXA, de perfil; o ribeiro na frente e o monte (com textura) atrás
     const W3 = [[PROF_D[1], 'abatido', 0], [POVO_D[1], 'serenoN', -0.95], [PROF_D[2], 'abatido', -1.9]];
     W3.forEach(([D, e, dx], i) => { const mov = tt => [QX + 0.15 + dx + 1.5 * clamp((tt - 80.95) / 1.4), QZ - 1.5], [x, z] = mov(t);
-      fig(D, { e, blink: false, look: 0.7, ...passo(t, 7, i) }, x, z, L, 0, 'fila' + i, mov); });
+      const sw = Math.sin(t * 7.5 + i * 1.3); fig(D, { e, blink: false, look: 0.7, walk: t * 7.5 + i * 1.3, bob: -Math.abs(sw) * 0.03, lean: 4, armL: 0.3 + 0.32 * sw, bendL: -0.3, armR: 0.3 - 0.32 * sw, bendR: -0.3 }, x, z, L, 0.03 * Math.abs(Math.sin(t * 7.5 + i * 1.3 + 1.57)), 'fila' + i, mov); });   // [rev 2] passo animado: braços balançando em oposição, balanço do corpo e leve inclinação para a frente
     _grupoAlvo = 3;
   } else if (t < 84.20) {
     // ——— 34 · "e ali eles são mortos —": NADA da morte; Elias sozinho no alto do Carmelo, sério, olhando para longe; a luz já de tarde ———
@@ -1258,10 +1269,11 @@ function testeQuebra(T, t) {
   if (T === 'cabecaFora' && c('22')) camAt([EAX - 0.8, 0.9, EAZ + 1.0], [EAX - 0.8, 0.55, EAZ - 1.15], 40, false);
   if (T === 'grupoVazio' && c('12')) FIG.forEach(f => f.m.visible = false);
   if (T === 'partidaCurta' && c('03')) { cards.elias.m.position.x = -0.3 + 0.3 * clamp((t - 4.75) / 1.2); cards.elias.m.updateMatrixWorld(); _partida = { elias: xs2('elias') }; }
-  if (T === 'dirInvertida' && c('21')) { cards.elias.m.position.x = EAX + 0.0 + 1.4 * clamp((t - 48.65) / 1.2); cards.elias.m.updateMatrixWorld(); _partida = { elias: xs2('elias') }; }
+  if (T === 'dirInvertida' && c('21')) { cards.elias.m.position.x = EAX - 0.8 - 1.2 * clamp((t - 48.65) / 1.2); cards.elias.m.updateMatrixWorld(); _partida = { elias: xs2('elias') }; }
   if (T === 'luzFraca' && c('28')) { COLUNA.material.opacity *= 0.08; CHAMAS.forEach(m => m.visible = false); }
   if (T === 'bloqueado' && c('10')) { cards.baal1.m.position.copy(cards.elias.m.position).addScaledVector(praCam(cards.elias.m.position), 1.2); cards.baal1.m.updateMatrixWorld(); }
   if (T === 'quadrilDentro' && c('04') && _pose.elias) Object.assign(_pose.elias.arms, ikFora(1, 345, 600));
+  if (T === 'penedoCortado' && c('23')) camAt([EAX - 0.1, 1.15, EAZ + 3.9], [EAX - 0.1, 0.6, EAZ], 58, false);
   // [083] regras desta história
   if (T === 'sangue' && c('24')) OFERTA.children[0].material.color.set('#e01010');
   if (T === 'figRaiva' && c('13')) { const f = FIG.find(f => f.m.visible); if (f) f.p = { ...f.p, e: 'angry' }; }

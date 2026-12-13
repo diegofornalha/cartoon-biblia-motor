@@ -192,3 +192,5 @@ Estes são os erros que mais voltaram nas revisões, da 026 à 055. Cada linha j
 177. **Insert de mão não é zoom do cartão:** ampliado, o braço vira tubo e a mão some. Use insert 2D desenhado, com a mão de quem dá encostada no objeto em TODO quadro até o pouso.
 178. **"Sentado na cama" com o cartão de frente parece em pé.** Acordar = deitado → sentar com a coberta, ou de perfil com a coxa visível sobre o colchão.
 179. **A contagem (regra 134) vale NA palavra que diz o número.** Rachadura feita de traços retos soltos forma letras (use células fechadas). Adereço de identidade (nemes, coroa) só no protagonista.
+180. **Plano criado numa correção para "ver melhor" um verbo:** confira a 30 fps que o líquido ou o objeto TOCA o destino. Câmera mais baixa ou mais perto revela os pés de quem estava escondido: sombra de pé sobre a face de cima de um bloco = "em pé em cima dele".
+181. **Peça criada para resolver um plano (penedo, apoio) passa a fazer parte do lugar:** ou existe desde o primeiro plano daquele lugar, ou fica escondida fora do seu plano. "Fixo" declarado não basta: confira nos planos vizinhos se ela aparece cortada ou surge no corte.

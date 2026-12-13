@@ -207,7 +207,7 @@ const POCA_V = (() => { const c = canvas(256, 256), g = c.getContext('2d'), gr =
 
 // ═════════ [082] JERUSALÉM no horizonte: cidade murada clara, com torres e o TEMPLO dourado no meio (lê como "a cidade grande lá longe") ═════════
 const CIDADES = [];
-function jerusalem(x, z, s = 1.5, y = 0) { add(scene, mesh(esfera(16, 24, 12), toon('#a8b478')), x, y - 4.2, z + 3, 0.04).scale.set(1.7, 0.5, 1.1);   // o morro de Jerusalém
+function jerusalem(x, z, s = 1.5, y = 0) { add(scene, mesh(esfera(16, 24, 12), toon('#a8b478')), x, y - 8.1, z + 3, 0.04).scale.set(1.7, 0.5, 1.1);   // o morro de Jerusalém (o topo logo abaixo da cidade: [082 revisão] antes a cidade ficava enterrada no morro)
   const G = cidade(x, z, '#efe2c0', s); G.position.y = y; G.userData.nome = 'Jerusalém';
   add(G, mesh(box(2.2 * s, 2.6 * s, 1.6 * s), toon('#f4ecd4')), 0, 1.3 * s, 0, 0.04); add(G, mesh(box(2.4 * s, 0.35 * s, 1.8 * s), toon('#e8b830')), 0, 2.75 * s, 0, 0.03);
   CIDADES.push(G); return G; }
@@ -233,7 +233,7 @@ const SA = 200;
   const tr = chaoTx('#d6b882', 1); tr.repeat.set(30, 1); chao(SA - 20, 0.4, 60, 2.6, tr, 0.015);
   const adobe = toon('#e2c08a', { map: barro });
   for (const [x0, x1] of [[SA - 9, SA - 1.0], [SA + 1.0, SA + 9]]) add(scene, mesh(box(x1 - x0, 1.15, 0.5), adobe), (x0 + x1) / 2, 0.575, -2.8, 0.03);
-  for (const s of [-1, 1]) { add(scene, mesh(box(0.42, 1.28, 0.6), adobe), SA + s * 1.2, 0.64, -2.8, 0.03); ARESTAS.push([SA + s * 1.2, -2.5, 0, 1.28]); }   // os pilares do portão (arestas verticais: regra 109)   // [082 revisão] pilares baixos: com a câmera alta a quina nunca chega ao topo de uma cabeça
+  // [082 revisão] o portão é só o VÃO no muro (sem pilares: a quina do pilar passava atrás das cabeças com a câmera alta)
   fach(SA - 16, SA + 16, -9.6, 2.2, 2.4, '#e4ba7e', 10);   // uma fileira BAIXA de casas (sem juntas: regra 109): Jerusalém aparece por cima, no morro
   add(scene, mesh(box(5.2, 1.0, 1.4), adobe), SA - 0.3, 0.5, -4.35, 0.03);   // o terraço atrás do muro (a fila de trás fica em cima dele)
   arvore(SA - 6.5, -4.6, 0.95); arvore(SA + 7.0, -4.8, 1.0);
@@ -249,7 +249,7 @@ function cartaoInsert(wpx, hpx) { const c = canvas(wpx, hpx), t = tex(c), geo = 
 // a RAPOSA de perfil, virada para a ESQUERDA, no traço dos cartões (laranja, peito e ponta do rabo brancos, orelhas pontudas, focinho fino, patas escuras)
 function desenhaRaposa(g, fx, fy, fase) {
   const ink = INK, lw = 9, laranja = '#e2782a', claro = '#fff4e2', escuro = '#3a2418';
-  const pata = (x, ph) => { const a = Math.sin(fase + ph) * 0.45; g.save(); g.translate(x, fy - 120); g.rotate(a); g.beginPath(); g.roundRect(-15, 0, 30, 125, 14); g.fillStyle = escuro; g.fill(); g.lineWidth = lw; g.strokeStyle = ink; g.stroke(); g.restore(); };
+  const pata = (x, ph) => { const a = Math.sin(fase + ph) * 0.4; g.save(); g.translate(x, fy - 120); g.rotate(a); g.beginPath(); g.roundRect(-8, 0, 16, 125, 8); g.fillStyle = escuro; g.fill(); g.lineWidth = lw; g.strokeStyle = ink; g.stroke(); g.restore(); };
   pata(fx + 85, Math.PI); pata(fx - 70, 0);                       // as patas de trás (do outro lado)
   // o rabo peludo (para trás e bem para CIMA) com a ponta branca
   const rabo = () => { g.beginPath(); g.ellipse(88, 0, 108, 50, 0, 0, Math.PI * 2); };
@@ -274,7 +274,7 @@ function desenhaRaposa(g, fx, fy, fase) {
   g.beginPath(); g.ellipse(hx - 18, hy - 10, 11, 14, -0.3, 0, Math.PI * 2); g.fillStyle = '#1a1010'; g.fill();                     // o olho
   g.beginPath(); g.arc(hx - 21, hy - 15, 4, 0, 7); g.fillStyle = '#ffffff'; g.fill(); }
 // o insert da TOCA: o barranco de terra com capim por cima, o buraco escuro, a raposa (a parte que passou do meio do buraco não aparece) e a borda de terra por cima dela
-const TOCA_C = cartaoInsert(1600, 1200), TOCA_BURACO = [430, 1035, 130, 105];   // centro x, y, raios do buraco (px)
+const TOCA_C = cartaoInsert(1600, 1200), TOCA_BURACO = [470, 1000, 170, 190], RAPOSA_K = 0.85;   // [082 revisão] buraco do tamanho da raposa inteira (a máscara é o próprio buraco)   // centro x, y, raios do buraco (px)
 function desenhaToca(fx, fase) { const { g, w, h } = TOCA_C, [bx, by, brx, bry] = TOCA_BURACO; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h);
   const morro = () => { g.beginPath(); g.moveTo(-10, h + 10); g.lineTo(-10, 520); g.bezierCurveTo(120, 420, 420, 430, 620, 600); g.bezierCurveTo(760, 720, 820, 900, 900, h + 10); g.closePath(); };
   morro(); g.fillStyle = '#b8895a'; g.fill(); g.save(); morro(); g.clip();
@@ -287,14 +287,15 @@ function desenhaToca(fx, fase) { const { g, w, h } = TOCA_C, [bx, by, brx, bry] 
   g.beginPath(); g.ellipse(bx, by, brx, bry, 0, 0, Math.PI * 2); g.fillStyle = gr; g.fill(); g.lineWidth = 10; g.strokeStyle = INK; g.stroke();
   // o chão de terra em frente (a trilha da raposa)
   g.beginPath(); g.moveTo(bx - 40, h); g.quadraticCurveTo(bx + 200, h - 50, w + 10, h - 40); g.lineTo(w + 10, h + 10); g.lineTo(bx - 40, h + 10); g.closePath(); g.fillStyle = 'rgba(150,110,70,.55)'; g.fill();
-  // a raposa: só a parte à DIREITA do meio do buraco aparece (o resto já entrou)
-  g.save(); g.beginPath(); g.rect(bx, 0, w, h); g.clip(); desenhaRaposa(g, fx, h - 10, fase); g.restore();
+  // [082 revisão] a raposa some DENTRO do buraco: a máscara tem a forma do buraco (nunca um corte reto)
+  g.save(); g.beginPath(); g.rect(bx - brx - 4, 0, w, h); g.ellipse(bx, by, brx, bry, 0, 0, Math.PI * 2); g.clip('evenodd');
+  g.translate(fx, h - 10); g.scale(RAPOSA_K, RAPOSA_K); g.translate(-fx, -(h - 10)); desenhaRaposa(g, fx, h - 10, fase); g.restore();
   // a borda de terra por cima do buraco (a raposa passa POR BAIXO dela)
   g.beginPath(); g.ellipse(bx, by, brx + 6, bry + 6, 0, Math.PI * 1.02, Math.PI * 1.98); g.lineWidth = 26; g.strokeStyle = '#a87a4c'; g.stroke();
   g.beginPath(); g.ellipse(bx, by, brx + 19, bry + 19, 0, Math.PI * 1.02, Math.PI * 1.98); g.lineWidth = 8; g.strokeStyle = INK; g.stroke();
   TOCA_C.t.needsUpdate = true; }
 // os pontos da raposa no desenho (px) para a AUDIT: a ponta da orelha, o nariz, a ponta do rabo, a pata
-const raposaPts = fx => [[fx - 150 + 52, TOCA_C.h - 10 - 250 - 108], [fx - 150 - 140, TOCA_C.h - 10 - 250 + 12], [fx + 112 + 236 * Math.cos(-0.95), TOCA_C.h - 10 - 190 + 236 * Math.sin(-0.95)], [fx, TOCA_C.h - 10]];   // orelha, nariz, ponta do rabo, pata
+const raposaPts = fx => { const fy = TOCA_C.h - 10, K = RAPOSA_K, P = (x, y) => [fx + (x - fx) * K, fy + (y - fy) * K]; return [P(fx - 150 + 52, fy - 250 - 108), P(fx - 150 - 140, fy - 250 + 12), P(fx + 112 + 236 * Math.cos(-0.95), fy - 190 + 236 * Math.sin(-0.95)), P(fx, fy)]; };   // orelha, nariz, ponta do rabo, pata   // orelha, nariz, ponta do rabo, pata
 const doInsert = (C, px, py) => C.m.localToWorld(V3((px - C.w / 2) * pxM, (C.h - py) * pxM, 0));
 
 // o PASSARINHO (de perfil, virado para a ESQUERDA): corpo redondo ruivo, peito creme, bico laranja, asas que batem (bate 0..1) ou fechadas
@@ -334,7 +335,8 @@ const AR = 600;
 { const terra = textura('#a8784a', g => { for (let i = 0; i < 8; i++) { g.fillStyle = 'rgba(90,55,30,.55)'; g.fillRect(0, i * 64 + 22, 512, 16); g.fillStyle = 'rgba(220,180,130,.35)'; g.fillRect(0, i * 64 + 40, 512, 8); }
     for (let i = 0; i < 700; i++) { g.fillStyle = `rgba(${rnd(i) > .5 ? '230,200,150' : '90,60,35'},${.1 + rnd(i * 3) * .12})`; g.beginPath(); g.ellipse(rnd(i * 7) * 512, rnd(i * 13) * 512, 3 + rnd(i) * 8, 2 + rnd(i + 1) * 4, 0, 0, 7); g.fill(); } }, 1);
   terra.repeat.set(12, 6);
-  chao(AR, -10, 80, 70, capim('#a0ae5c', 20)); chao(AR + 2, -0.5, 24, 16, terra, 0.012);
+  chao(AR, -10, 80, 70, capim('#a0ae5c', 20)); terra.repeat.set(6, 6); chao(AR - 7.85, -0.5, 12.3, 16, terra, 0.012);   // a parte JÁ ARADA fica atrás (à esquerda) de onde ele começa
+  chao(AR + 6.15, -0.5, 15.7, 16, chaoTx('#b88a5a', 6), 0.012);   // [082 revisão] à frente da relha, a terra AINDA LISA (sem sulcos)
   for (const [x, z, s] of [[-12, -14, 1.0], [-5, -16, 0.95], [9, -15, 1.05], [16, -13, 0.9]]) arvore(AR + x, z, s);
   morros(AR, -44, 7, ['#9aaa6a', '#8a9a62']); }
 function elip(rx, ry, rz, ws = 18, hs = 12) { const g = new THREE.SphereGeometry(1, ws, hs); g.scale(rx, ry, rz); return g; }
@@ -359,8 +361,8 @@ function criaBoi(cor, cor2) {
   G.userData = { pernas, cab }; G.visible = false; return G; }
 // a JUNTA inteira num grupo só (origem = a ponta da relha no chão; +x = para a frente): os dois bois, a canga sobre o pescoço, o timão, a relha e a RABIÇA com a manopla
 //   (a manopla ao longo de x, no plano da imagem: o cabo vira haste, nunca um quadradinho no peito — regra 145, solução da 080)
-const ESC_BOI = 0.62, X_BOI = 1.22, X_CANGA = X_BOI + 0.72 * ESC_BOI, Y_CANGA = 1.16 * ESC_BOI + 0.2;
-const RAB_BOT = V3(0.18, 0.0, 0), RAB_TOP = V3(-0.5, 0.72, 0), BARRA_W = 0.19, BARRA_D = V3(0.972, 0, 0.233).normalize();   // a manopla na DIAGONAL (meio de lado nos dois planos: nunca de ponta para a câmera, regra 145)
+const ESC_BOI = 0.52, X_BOI = 1.0, X_CANGA = X_BOI + 0.72 * ESC_BOI, Y_CANGA = 1.16 * ESC_BOI + 0.2;
+const RAB_BOT = V3(0.18, 0.0, 0), RAB_TOP = V3(-0.5, 0.67, 0), BARRA_W = 0.3, BARRA_D = V3(1, 0, -1).normalize();   // a manopla na DIAGONAL (meio de lado nos dois planos: nunca de ponta para a câmera, regra 145)
 const JUNTA = new THREE.Group(); scene.add(JUNTA); JUNTA.name = 'arado';
 const BOIS = [criaBoi('#9a6a42', '#e8d8c0'), criaBoi('#c8b498', '#f2e8d8')];
 const ARADO = new THREE.Group(); JUNTA.add(ARADO); ARADO.name = 'arado';
@@ -1230,9 +1232,9 @@ function gesto(Bp, k) { k = clamp(k); const o = { ...SOLTO_O }, pb = _angPad(Bp)
     if (sd * (Bh[0] - 300) > 120) { const m = angMix(SOLTO_O, Bp, sm(k)); o[n[0]] = m[n[0]]; o[n[1]] = m[n[1]]; continue; }   // destino para FORA: o braço abre direto (cotovelo baixo)
     const E0 = ba.cot, a10 = Math.atan2(E0[0] - OMBRO[sd], E0[1] - 455), f0 = Math.atan2(ba.mao[0] - E0[0], ba.mao[1] - E0[1]);
     const a1 = 0, E = [OMBRO[sd], 455 + 120];   // [082 revisão] o cotovelo vem para DEBAIXO do ombro (colado ao corpo) enquanto o antebraço sobe: a mão passa pela barriga, nunca pelo quadril
-    const qx = sd < 0 ? Math.min(268, E[0] + 112) : Math.max(332, E[0] - 112), qy = E[1] - Math.sqrt(Math.max(0, 14400 - (qx - E[0]) ** 2)), f1 = Math.atan2(qx - E[0], qy - E[1]);
-    const P1 = { ...SOLTO_O, ...angDe(sd, a1, f1) }, q1 = 0.45;
-    if (k < q1) { const u = sobeCubo(k / q1); Object.assign(o, angDe(sd, lerp(a10, a1, Math.min(1, u * 1.6)), lerp(f0, f1, u))); }
+    const qx = sd < 0 ? Math.min(252, E[0] + 112) : Math.max(348, E[0] - 112), qy = E[1] - Math.sqrt(Math.max(0, 14400 - (qx - E[0]) ** 2)), f1 = Math.atan2(qx - E[0], qy - E[1]);
+    const P1 = { ...SOLTO_O, ...angDe(sd, a1, f1) }, q1 = 0.3;   // [082 revisão] o antebraço sobe rápido (a mão cruza a barriga em ≤ 1 quadro)
+    if (k < q1) { const u = sm(k / q1); Object.assign(o, angDe(sd, lerp(a10, a1, Math.min(1, u * 1.6)), lerp(f0, f1, u))); }
     else { const q = sm((k - q1) / (1 - q1)), H1 = bracoPos(P1, sd).mao, r1 = ramoDe(P1, sd);
       if (r1 === ramoDe(pb, sd)) Object.assign(o, ikRamo(sd, lerp(H1[0], Bh[0], q), lerp(H1[1], Bh[1], q), r1));   // mesmo ramo: a mão vai em LINHA RETA do seu lado
       else { const m = angMix(P1, Bp, q); o[n[0]] = m[n[0]]; o[n[1]] = m[n[1]]; } } }
@@ -1245,8 +1247,8 @@ const soBraco = (P, sd) => sd < 0 ? { armL: P.armL, bendL: P.bendL } : { armR: P
 // ——— [082] utilidades desta história ———
 // a JUNTA (arado + bois) no caminho: a relha anda em x a 0,62 m/s; quando o lavrador olha para trás (57,6 s) o rumo vira para a câmera (+z) e ela desacelera até parar em 59,25 s
 const J0 = { t: 55.95, x: AR - 1.6, z: 0 };
-const rumo = t => -1.85 * sm((t - 57.45) / 0.95);   // o rumo vira para LONGE da câmera (−z): a curva do sulco fica à vista, abaixo dos pés dele
-const velJ = t => t < 57.45 ? 0.62 : t < 58.95 ? lerp(0.62, 0.95, clamp((t - 57.45) / 0.3)) : 0.95 * clamp(1 - (t - 58.95) / 0.33);   // quando ele olha para trás, a junta puxa torto e depois PARA (59,3 s)
+const rumo = t => -(window._RUMO ?? 0.9) * sm((t - 57.55) / 0.85);   // a junta puxa torto para a DIREITA da tela (longe da cabeça dele)   // o rumo vira para LONGE da câmera (−z): a curva do sulco fica à vista, abaixo dos pés dele
+const velJ = t => { const v1 = window._VEL ?? 0.95; return t < 57.5 ? 0.56 : t < 58.9 ? lerp(0.56, v1, clamp((t - 57.5) / 0.3)) : v1 * clamp(1 - (t - 58.9) / 0.38); };   // ele olha para trás, a junta dispara torta e PARA em "seguir" (59,28 s)
 function juntaEm(t) { let x = J0.x, z = J0.z, h = 0; const pts = [V3(J0.x - 4.2, 0, J0.z), V3(J0.x, 0, J0.z)]; const dt = 1 / 120;
   for (let s = J0.t; s < t - 1e-9; s += dt) { const d = Math.min(dt, t - s); h = rumo(s + d / 2); const v = velJ(s + d / 2); x += Math.cos(h) * v * d; z += Math.sin(h) * v * d; if (Math.round((s - J0.t) / dt) % 6 === 0) pts.push(V3(x, 0, z)); }
   pts.push(V3(x, 0, z)); return { x, z, h: rumo(t), v: velJ(t), pts }; }
@@ -1256,18 +1258,18 @@ function poeJunta(t) { const J = juntaEm(t); JUNTA.visible = true; JUNTA.positio
   const dist = (t - J0.t) * 0.62; BOIS.forEach((b, i) => { b.userData.pernas.forEach((pg, n) => { pg.rotation.z = J.v > 0.05 ? 0.32 * Math.sin(dist * 4.2 + i * 0.5 + (n === 0 || n === 3 ? 0 : Math.PI)) : 0; }); b.userData.cab.rotation.z = -0.08 + 0.03 * Math.sin(dist * 8); });
   poeSulco(J.pts); return J; }
 // o lavrador fica 0,3 m ATRÁS da manopla na linha da câmera (de 080: o cartão na linha da manopla; a manopla fica centrada no corpo dele em qualquer ângulo)
+function ladoAtras(Pl) { const a = proj(J0.x - 3, 1, J0.z)[0], b = proj(Pl.x, 1.5, Pl.z)[0]; return Math.sign(a - b) || 1; }   // para que lado da TELA fica o que ele deixou para trás (o rosto vira para lá)
 function lugarLavrador() { ARADO.updateMatrixWorld(true); const M = ARADO.localToWorld(V3(RAB_TOP.x, 0, 0)), d = M.clone().sub(cam.position); d.y = 0; d.normalize(); return M.addScaledVector(d, -ZE); }
 // as duas mãos do lavrador nas pontas da manopla, cotovelos colados (de 080: as mãos sob os ombros, nunca no quadril)
-function maosArado(k, pegaPonta = false) { ARADO.updateMatrixWorld(true); const a = uvVis(k, ARADO.localToWorld(RAB_TOP.clone().addScaledVector(BARRA_D, -BARRA_W))), b = uvVis(k, ARADO.localToWorld(RAB_TOP.clone().addScaledVector(BARRA_D, BARRA_W))), [l, r] = a[0] < b[0] ? [a, b] : [b, a];
-  const pega = (E, F) => { for (let q = 0; q <= 0.4; q += 0.05) { const P = [lerp(E[0], F[0], q), lerp(E[1], F[1], q)]; if (P[1] <= 692) return P; } return [lerp(E[0], F[0], 0.4), lerp(E[1], F[1], 0.4)]; };   // a mão pega a manopla no ponto ALCANÇÁVEL mais perto da ponta
-  const L0 = pega(l, r), R0 = pega(r, l);
-  if (pegaPonta) return { ...ikRamo(-1, clamp(L0[0], 214, 262), clamp(L0[1], 660, 692), RAMO_ARADO['-1']), ...ikRamo(1, clamp(R0[0], 338, 386), clamp(R0[1], 660, 692), RAMO_ARADO['1']) };   // de cima (21b): a mão pega o ponto alcançável da manopla
-  return { ...ikRamo(-1, clamp(L0[0], 214, 226), 690, RAMO_ARADO['-1']), ...ikRamo(1, clamp(R0[0], 374, 386), 690, RAMO_ARADO['1']) }; }   // de lado (21a): os braços RETOS sob os ombros (cotovelos colados, ramo fixo): nem 'X' nem mão no quadril   // os braços quase retos sob os ombros (cotovelos colados): nunca a mão no quadril
+function maosArado(k) { ARADO.updateMatrixWorld(true); const a = uvVis(k, ARADO.localToWorld(RAB_TOP.clone().addScaledVector(BARRA_D, -BARRA_W))), b = uvVis(k, ARADO.localToWorld(RAB_TOP.clone().addScaledVector(BARRA_D, BARRA_W))), [l, r] = a[0] < b[0] ? [a, b] : [b, a];
+  // [082 revisão] UMA mão em cada PONTA da manopla larga (nunca as duas no meio, nunca cruzando): braços quase retos, abertos em V a partir dos ombros
+  const reto = (sd, E) => { const sx = OMBRO[sd], dx = E[0] - sx, dy = Math.max(E[1] - 455, 60), L = Math.hypot(dx, dy), r = Math.max(Math.min(L, 236), window._RMIN ?? 215); return ikBaixo(sd, sx + dx / L * r, 455 + dy / L * r); };   // a mão vai até a PONTA (braço quase reto: nunca menos que RMIN, para o cotovelo não sair para fora)   // o braço RETO apontando para a ponta (o cotovelo nunca sai para fora)
+  return { ...reto(-1, l), ...reto(1, r) }; }
 // a caminhada: posição linear entre (ta, xa) e (tb, xb); o passo só anda enquanto a pessoa se desloca (nunca anda no lugar: regra 10)
 const andaX = (t, ta, tb, xa, xb) => lerp(xa, xb, clamp((t - ta) / (tb - ta)));
 const andando = (t, ta, tb) => t > ta + 0.01 && t < tb - 0.01;
 // quem SEGUE vai atrás (à esquerda na tela, um pouco mais longe da câmera) e olha para Jesus (lição 029)
-const SEGUE = [['joao', -0.8, -1.3], ['tiago', -1.5, -2.6]];
+const SEGUE = [['joao', -0.8, -1.3], ['tiago', -1.38, -2.6]];
 function comitiva(t, xJ, zJ, anda, quem, pJ = {}, ph = 0) {
   P_('jesus', xJ, zJ, { e: 'serenoN', look: 0.3, ...(anda ? passo(t, 6.5, ph) : {}), ...pJ });
   for (const [k, dx, dz] of SEGUE) if (quem.includes(k)) P_(k, xJ + dx, zJ + dz, { e: 'calmo', look: 0.45, ...(anda ? passo(t, 6.5, ph + dx * 2) : {}) }); }
@@ -1285,7 +1287,7 @@ const pulsoN = (t, a, d, n = 2) => t > a && t < a + d ? Math.sin((t - a) / d * M
 // o grupo do começo (01/02): Jesus à direita; os discípulos à ESQUERDA dele (no close 02, de 3/4 pela esquerda, eles ficam inteiros fora do quadro)
 // a aldeia samaritana: dois no portão, dois de cada lado no terraço atrás do muro (os corpos atrás do muro, as cabeças acima dele)
 function aldeoes(t, maoS2 = {}, s2 = {}, s1 = {}) {
-  P_('sam1', SA + 0.5, -1.7, { e: 'firme', cruza: true, ...s1 }); P_('sam2', SA - 0.45, -1.75, { e: 'firme', look: -0.3, ...maoS2, ...s2 });
+  P_('sam1', SA + 0.62, -1.7, { e: 'firme', cruza: true, ...s1 }); P_('sam2', SA - 0.45, -1.75, { e: 'firme', look: -0.3, ...maoS2, ...s2 });
   P_('sam3', SA - 1.6, -4.3, { e: 'firme', look: 0.3 }, L, 1.0); P_('sam4', SA + 0.15, -4.3, { e: 'serenoN', look: -0.2 }, L, 1.0);
   P_('sam5', SA - 0.75, -4.3, { e: 'serenoN', look: 0.2 }, L, 1.0); P_('sam6', SA + 1.0, -4.3, { e: 'firme', look: -0.3, cruza: true }, L, 1.0); }
 function grupo01(t) { P_('joao', -0.2, 0.0, { e: 'calmo', look: 0.4 }); P_('tiago', -1.25, -0.4, { e: 'calmo', look: 0.45 }); P_('andre', 0.3, -1.9, { e: 'calmo', look: 0.3 }); P_('filipe', -0.8, -2.2, { e: 'calmo', look: 0.35 }); }
@@ -1344,7 +1346,7 @@ function render(t) {
     //      os samaritanos no portão e atrás do muro ———
     _cena = '04 aldeia'; _foco = ['andre', 'filipe']; _alt = 0.25; _dirKey = 'jornada'; _grupo = 6;
     L = ambiente(AMB.samaria);
-    const V = window._V04 || [0.0, 10.8, 36, -1.33, 0.3, 1.4, 0.0, 2.4, 1.3, 0.65, 1.1];   // centro, distância, fov, x inicial do André, z, Filipe à frente (dx, dz)
+    const V = window._V04 || [0.0, 12.0, 36, -1.32, 1.5, 1.3, 0.0, 2.8, 1.56, 0.84, 1.1];   // centro, distância, fov, x inicial do André, z, Filipe à frente (dx, dz)
     const al = [SA + V[0], V[10] ?? 1.1, -1.0];
     plano(9.35, 11.75, tt => camAt(pos(al, 0, V[1], V[7] ?? 2.8), al, V[2]));
     const xa = andaX(t, 9.45, 9.45 + (V[8] ?? 1.8), SA + V[3], SA + V[3] + (V[9] ?? 0.92)), an = andando(t, 9.45, 9.45 + (V[8] ?? 1.8));
@@ -1358,14 +1360,14 @@ function render(t) {
     _cena = '05 barraram'; _foco = ['sam1', 'sam2', 'andre']; _alt = 0.25; _semSorriso = ['sam1', 'sam2', 'sam3', 'sam4', 'sam5', 'sam6']; _grupo = 6;
     _devemEstar = ['andre', 'filipe', 'sam1', 'sam2', 'sam3', 'sam4', 'sam5', 'sam6'];
     L = ambiente(AMB.samaria); CIDADES[1].userData.fixo = true;
-    const V = window._V05 || [0.02, 9.0, 36, -0.68, 0.3, 1.4, 0.0, 1.7, 1.2], al = [SA + V[0], V[8] ?? 1.25, -1.4];
+    const V = window._V05 || [0.06, 9.0, 36, -0.52, 1.5, 1.3, 0.0, 1.7, 1.2], al = [SA + V[0], V[8] ?? 1.25, -1.4];
     plano(11.75, 15.95, tt => camMove(tt, 11.75, 15.95, pos(al, 0, V[1] + 0.25, V[7] ?? 2.8), pos(al, 0, V[1], V[7] ?? 2.8), al, al, V[2]));   // [082 revisão] câmera ALTA: a fila de trás (no terraço) aparece acima da da frente
-    const nao = lin(t, 11.95, 0.36), ap = lin(t, 14.05, 0.45);
-    const maoS2 = ap > 0 ? reta(NAO2, APONTA_J, ap) : gesto(NAO2, nao);
+    const nao = lin(t, 11.95, 0.36), a0 = lin(t, 13.95, 0.75), ap = a0 < 0.42 ? 0.5 * sm(a0 / 0.42) : a0 < 0.58 ? 0.5 : 0.5 + 0.5 * sm((a0 - 0.58) / 0.42);   // o braço PARA esticado um instante (o cotovelo reto) antes de dobrar do outro lado   // [082 revisão] do "não" à diagonal para Jerusalém pelo braço ESTICADO para fora (misturaPose: o cotovelo nunca troca de lado nem passa pelo quadril)
+    const maoS2 = a0 > 0 ? { ...misturaPose(NAO2, APONTA_J, Math.min(ap, 0.999)), ...(ap > 0.5 ? { dedo: true } : { palmas: 'd' }) } : gesto(NAO2, nao);
     aldeoes(t, maoS2, { e: t < 11.95 ? 'serenoN' : 'firme', look: lerp(-0.4, 0.55, ease(t, 13.55, 13.85)), nega: 11 * pulsoN(t, 12.15, 0.75) }, { look: lerp(-0.3, 0.4, ease(t, 14.2, 14.5)) });
     P_('andre', SA + V[3], V[4], { e: 'perplexo', look: 0.45 });
     P_('filipe', SA + V[3] + V[5], V[4] + V[6], { e: 'perplexo', look: 0.45 });
-    if (t > 14.5) _apontaDir = { k: 'sam2', side: 1, alvo: V3(SA + 9, 5.6, -92), nome: 'Jerusalém', desde: 14.5 };
+    if (t > 14.7) _apontaDir = { k: 'sam2', side: 1, alvo: V3(SA + 9, 5.6, -92), nome: 'Jerusalém', desde: 14.7 };
   } else if (t < 19.20) {
     // ——— 06 · "TIAGO e JOÃO ficaram POSSUÍDOS e SOLTARAM um": de volta à estrada; os dois, lado a lado, da surpresa para a RAIVA (o rosto vermelho), o corpo para a frente ———
     _cena = '06 possuidos'; _foco = ['tiago', 'joao']; _alt = 0.35; _semSorriso = ['tiago', 'joao'];
@@ -1434,12 +1436,12 @@ function render(t) {
     // ——— 13 · "até RAPOSA tem TOCA": o insert desenhado (regra 127): a raposa (laranja, rabo de ponta branca) anda até o barranco e ENTRA na toca em "toca" ———
     _cena = '13 raposa'; L = ambiente(AMB.campo);
     TOCA_C.m.visible = true; TOCA_C.m.position.set(TC, 0, 0);
-    const al = [TC - 0.15, 1.2, 0];
-    plano(35.00, 36.95, tt => camMove(tt, 35.00, 36.95, pos(al, 0, 4.75, 0.15), pos(al, 0, 4.6, 0.12), al, al, 36));
+    const al = [TC - 0.14, 1.45, 0];
+    plano(35.00, 36.95, tt => camMove(tt, 35.00, 36.95, pos(al, 0, 5.95, 0.15), pos(al, 0, 5.8, 0.12), al, al, 36));
     TOCA_C.m.rotation.set(0, yawDe(TOCA_C.m), 0); TOCA_C.m.updateMatrixWorld(true);
-    const fx = lerp(880, 628, clamp((t - 35.0) / 1.95)); desenhaToca(fx, fx * 0.045);
-    const [bx] = TOCA_BURACO, vis = raposaPts(fx).filter(([px], i) => i !== 1 || px > bx);
-    _animal = { nome: 'raposa', pts: vis.map(([px, py]) => doInsert(TOCA_C, px, py)), chegou: fx - 290 < bx - 55, palavra: 36.72 };
+    const fx = lerp(940, 585, clamp((t - 35.0) / 1.95)); desenhaToca(fx, fx * 0.045);
+    const [bx, by, brx, bry] = TOCA_BURACO, vis = raposaPts(fx).filter(([px, py]) => ((px - bx) / brx) ** 2 + ((py - by) / bry) ** 2 > 1 && px > bx - brx);
+    _animal = { nome: 'raposa', pts: vis.map(([px, py]) => doInsert(TOCA_C, px, py)), chegou: raposaPts(fx)[1][0] < bx + brx * 0.3, palavra: 36.72 };   // o focinho já passou da borda do buraco
   } else if (t < 38.55) {
     // ——— 14 · "e PASSARINHO tem NINHO": o insert desenhado: o passarinho desce batendo as asas e POUSA dentro do ninho de gravetos em "ninho" ———
     _cena = '14 ninho'; L = ambiente(AMB.campo);
@@ -1482,8 +1484,8 @@ function render(t) {
     //      para CIMA estendida para o homem ("você"), o rosto sereno ———
     _cena = '18 voce vai'; _foco = ['jesus']; _alt = 0.40; _close = true;
     L = ambiente(AMB.estrada);
-    const al = [25.7 - (window._DX18 ?? 0.2), 1.4, 0.3];
-    plano(47.05, 51.35, tt => camMove(tt, 47.05, 51.35, pos(al, -14, 3.15, 0.08), pos(al, -14, 2.95, 0.08), al, al, 34));
+    const al = [25.7 + (window._DX18 ?? -0.2), 1.4, 0.3];
+    plano(47.05, 51.35, tt => camMove(tt, 47.05, 51.35, pos(al, window._Y18 ?? -40, 3.15, 0.08), pos(al, window._Y18 ?? -40, 2.95, 0.08), al, al, 34));   // [082 revisão] pela direita: atrás dele só a fachada contínua (nenhuma quina de casa perto da cabeça)
     const nao = Math.min(lin(t, 47.25, 0.36), 1 - lin(t, 49.1, 0.36)), tu = lin(t, 49.5, 0.42);
     P_('jesus', 25.7, 0.3, { e: t < 48.4 ? 'serenoN' : fala(t, 48.45, 51.0, 'falaCalmo', 'calmo'), look: -0.45, ...soBraco(gesto(NAO2, nao), 1), ...soBraco(gesto(TU_EC, tu), -1), ...(tu > 0.5 ? { concha: 'e' } : nao > 0.5 ? { palmas: 'd' } : {}) });
     if (t > 49.5) _falam = ['jesus'];
@@ -1505,27 +1507,40 @@ function render(t) {
   } else if (t < 57.40) {
     // ——— 21a · "quem COMEÇA a ARAR": a FRASE, na moldura dourada (regra 59); câmera FIXA de lado: o lavrador com as duas mãos na manopla, o cabo do arado como haste,
     //      a junta de bois puxando para a DIREITA; o sulco sai reto atrás da relha ———
-    _cena = '21a arar'; _foco = ['lavrador']; _alt = 0.20; _cabo = true; _maoArado = true; _dirKey = 'jornada';
+    _cena = '21a arar'; _foco = ['lavrador']; _alt = 0.25; _cabo = true; _maoArado = true; _dirKey = 'jornada';
     L = ambiente(AMB.lembranca); vinheta(true);
-    const al = [AR - 0.57, 0.85, -0.15];
-    plano(55.95, 57.40, tt => camAt(pos(al, 0, 12.2, 1.2), al, 36));
+    const al = window._AL21a || [AR - 0.74, 0.85, -0.15];
+    plano(55.95, 57.40, tt => camAt(pos(al, 0, window._D21a ?? 8.6, 1.0), al, 42));
     vinheta(true);
     const J = poeJunta(t), Pl = lugarLavrador();
-    poe('lavrador', Pl.x, Pl.z); P_('lavrador', Pl.x, Pl.z, { e: 'calmo', look: 0.5, ...maosArado('lavrador'), ...(J.v > 0.55 ? passo(t, 6.0) : {}) });
+    poe('lavrador', Pl.x, Pl.z); P_('lavrador', Pl.x, Pl.z, { e: 'serenoN', look: 0.4, ...maosArado('lavrador'), ...(J.v > 0.5 ? passo(t, 6.0) : {}) });
     _anda = { lavrador: proj(Pl.x, 1, Pl.z)[0] };
     _obj = ['arado', [ARADO]]; _objMin = 0.10; _inteiros = [['arado', [ARADO]]];
-  } else if (t < 59.95) {
+  } else if (t < 58.70) {
     // ——— 21b · "e fica OLHANDO pra TRÁS, NÃO CONSEGUE SEGUIR": de cima, de lado (câmera fixa); ele VIRA o rosto para trás (olhos e cabeça) e o arado ENTORTA:
     //      o sulco faz a curva (≥ 15% da altura fora da reta, regra 29); os bois desaceleram e param em "seguir"; ele fica perplexo ———
-    _cena = '21b olha tras'; _foco = ['lavrador']; _alt = 0.17; _maoArado = true;   // (o cabo ≥ 10% é conferido no plano de lado, 21a)
+    _cena = '21b olha tras'; _foco = ['lavrador']; _alt = 0.30; _maoArado = true;
     L = ambiente(AMB.lembranca);
-    const al = window._AL21 || [AR + 0.1, 0.45, -0.45], cp = window._CP21 || [35, 6.6, 5.0, 47];
-    plano(57.40, 59.95, tt => camAt(pos(al, cp[0], cp[1], cp[2]), al, cp[3]));
+    const V = window._V21 || [-4.8, 2.2, -2.7, 0.8, 0.9, -0.25, 48, 0.65];   // [082 revisão] 3/4 por TRÁS e à esquerda, a ~4,5 m: o sulco fica entre a câmera e ele (a curva à vista, embaixo)
+    const Jz = juntaEm(57.4), camJ = tt => { const Jt = juntaEm(Math.min(tt, 59.3)), f = V[7] ?? 0.5, cx = lerp(Jz.x, Jt.x, f), cz = lerp(Jz.z, Jt.z, f);   // [082 revisão] a câmera acompanha só uma FRAÇÃO do caminho (f): o sulco torto fica para trás, à vista
+      camAt([cx - 0.5 + V[0], V[1], cz + V[2]], [cx + V[3], V[4], cz + V[5]], V[6]); };
+    plano(57.40, 58.70, camJ);
+    vinheta(true);
+    const J = poeJunta(t), Pl = lugarLavrador(), vira = ease(t, 57.45, 57.85);   // a cabeça VIRA para trás em 0,4 s
+    const sl = ladoAtras(Pl); poe('lavrador', Pl.x, Pl.z); P_('lavrador', Pl.x, Pl.z, { e: t < 57.5 ? 'serenoN' : 'perplexo', look: lerp(-0.3 * sl, 0.95 * sl, vira), cabeca: 12 * sl * vira, ...maosArado('lavrador'), ...(J.v > 0.5 ? passo(t, 6.0) : {}) });
+    if (t > 57.45) _olha = { k: 'lavrador', alvo: V3(J0.x - 3, 1, J0.z), nome: 'o que ficou para trás', desde: 57.85 }; _semSorriso = ['lavrador'];
+    _obj = ['arado', [ARADO]]; _objMin = 0.10; _inteiros = [['arado', [ARADO]]];
+  } else if (t < 59.95) {
+    // ——— 21c · "NÃO CONSEGUE SEGUIR": de lado e do alto (câmera FIXA): o sulco ficou TORTO atrás dele (≥ 15% da altura fora da reta, regra 29); a junta para em "seguir"; ele, perplexo, ainda olha para trás ———
+    _cena = '21c nao segue'; _foco = ['lavrador']; _alt = 0.25; _maoArado = true; _semSorriso = ['lavrador'];
+    L = ambiente(AMB.lembranca);
+    const V = window._V21c || [-4.8, 4.4, 0.8, -0.1, 0.4, -0.1, 48], Jf = juntaEm(59.3);   // por trás e do ALTO (mais aberto que o 21b: sem jump cut): o desvio do sulco fica de lado na tela
+    plano(58.70, 59.95, tt => camAt([Jf.x + V[0], V[1], Jf.z + V[2]], [Jf.x + V[3], V[4], Jf.z + V[5]], V[6]));
     vinheta(true);
     const J = poeJunta(t), Pl = lugarLavrador();
-    poe('lavrador', Pl.x, Pl.z); P_('lavrador', Pl.x, Pl.z, { e: t < 59.1 ? 'calmo' : 'perplexo', look: lerp(0.5, -0.85, ease(t, 57.45, 57.8)), cabeca: -8 * ease(t, 57.45, 57.8), ...maosArado('lavrador', true), ...(J.v > 0.55 ? passo(t, 6.0) : {}) });
-    if (t > 57.45) _olha = { k: 'lavrador', alvo: V3(J0.x - 3, 1, J0.z), nome: 'o que ficou para trás', desde: 57.85 };
-    _transf = { nome: 'sulco torto', objs: [SULCO], P0: retoEm(t), P: V3(J.x, 0, J.z), naPalavra: t >= 58.56 && t < 59.0, fim: t > 59.35, linha: true };
+    poe('lavrador', Pl.x, Pl.z); const sl = ladoAtras(Pl); P_('lavrador', Pl.x, Pl.z, { e: 'perplexo', look: 0.95 * sl, cabeca: 12 * sl, ...maosArado('lavrador'), ...(J.v > 0.5 ? passo(t, 6.0) : {}) });
+    _olha = { k: 'lavrador', alvo: V3(J0.x - 3, 1, J0.z), nome: 'o que ficou para trás', desde: 58.7 };
+    _transf = { nome: 'sulco torto', objs: [SULCO], P0: retoEm(t), P: V3(J.x, 0, J.z), naPalavra: t >= 58.75 && t < 59.0, fim: t > 59.35, linha: true };
     _obj = ['arado', [ARADO]]; _objMin = 0.10; _inteiros = [['arado', [ARADO]]];
   } else if (t < 62.15) {
     // ——— 22a · "como deve ser PESADO e ao mesmo tempo": de tardinha; câmera FIXA; Jesus anda para a DIREITA e João e Tiago vão ATRÁS ———
@@ -1543,7 +1558,8 @@ function render(t) {
     const c = -19.2, al = [c, 1.05, -0.2];
     plano(62.15, 64.35, tt => camAt(pos(al, 0, window._D22b ?? 8.3, 1.1), al, 36));
     const xJ = andaX(t, 62.10, 64.35, c - 0.25, c + 0.9), an = andando(t, 62.0, 64.4);
-    comitiva(t, xJ, 0.5, an, ['joao', 'tiago']);
+    comitiva(t, xJ, 0.5, an, ['joao']);
+    P_('tiago', xJ - 3.3, 0.5 - 2.6, { e: 'calmo', look: 0.45, ...passo(t, 6.5, 1.1) });   // Tiago continua logo atrás, inteiro FORA do quadro deste plano mais fechado
     _partida = { jesus: proj(xJ, 1, 0.5)[0] };
   } else if (t < 67.40) {
     // ——— 23 · "com o CORAÇÃO INTEIRO no AGORA": close de João andando para a DIREITA (câmera fixa); a mão no peito em "coração" e o sorriso em "agora" ———
@@ -1560,7 +1576,7 @@ function render(t) {
     L = ambiente(AMB.campoTarde);
     const c = -12.0, al = [c, 1.0, -0.4];
     plano(67.40, DUR, tt => camAt(pos(al, 0, window._D24 ?? 10.0, 1.2), al, 36));
-    const xJ = andaX(t, 67.45, DUR, c - 0.3, c + 1.12), an = andando(t, 67.40, DUR + 1);
+    const xJ = andaX(t, 67.40, DUR, c - 0.32, c + 1.14), an = andando(t, 67.30, DUR + 1);
     comitiva(t, xJ, 0.5, an, ['joao', 'tiago'], { e: 'serenoN' });
     _partida = { jesus: proj(xJ, 1, 0.5)[0] };
   }
@@ -1586,7 +1602,7 @@ function testeQuebra(T, t) {
   if (T === 'ninhoAtrasado' && c('14') && _animal) _animal.chegou = false;
   if (T === 'caboPequeno' && c('21a')) { ARADO.scale.setScalar(0.25); ARADO.updateMatrixWorld(true); }
   if (T !== 'caboPequeno') ARADO.scale.setScalar(1);
-  if (T === 'maoLonge' && c('21a') && _pose.lavrador) Object.assign(_pose.lavrador.arms, SOLTO_O);
+  if (T === 'maoLonge' && c('21a') && _pose.lavrador) Object.assign(_pose.lavrador.arms, ikBaixo(-1, 250, 520), ikBaixo(1, 350, 520));
   if (T === 'olharErrado' && c('17') && t > 46.1 && _pose.homem2) _pose.homem2.look = 0.5;
   if (T === 'semMoldura' && c('21a')) VINHETA.visible = false;
   if (T === 'sorriPai' && c('17') && _pose.homem2) _pose.homem2.e = 'alegre';
@@ -1596,8 +1612,8 @@ function testeQuebra(T, t) {
   if (T === 'boiCortado' && c('21a')) camAt([cam.position.x - 1.6, cam.position.y, cam.position.z], [_alvo.x - 1.6, _alvo.y, _alvo.z], cam.fov);
   if (T === 'caixao' && c('17')) { if (!window._cx) { window._cx = new THREE.Mesh(box(1.8, 0.5, 0.6), toon('#5a3a20')); window._cx.name = 'caixao'; scene.add(window._cx); } window._cx.visible = true; window._cx.position.set(22.2, 0.25, -1.4); }
   else if (window._cx) window._cx.visible = false;
-  if (T === 'sulcoReto' && c('21b') && _transf) _transf.P = _transf.P0.clone();
-  if (T === 'sulcoPequeno' && c('21b')) { camAt(pos([_alvo.x, _alvo.y, _alvo.z], -24, 95, 30), [_alvo.x, _alvo.y, _alvo.z], 38); vinheta(true); }
+  if (T === 'sulcoReto' && c('21c') && _transf) _transf.P = _transf.P0.clone();
+  if (T === 'sulcoPequeno' && c('21c')) { camAt(pos([_alvo.x, _alvo.y, _alvo.z], 0, 380, 120), [_alvo.x, _alvo.y, _alvo.z], 38); vinheta(true); }
   // regras herdadas (079 e anteriores)
   if (T === 'cortado' && c('12')) cards.homem1.m.position.x += 1.6;
   if (T === 'citado' && c('06')) _foco = ['tiago'];
@@ -1620,6 +1636,16 @@ function testeQuebra(T, t) {
   if (T === 'partidaCam' && c('03')) camAt([cam.position.x + 0.3 * (t - 7.4), cam.position.y, cam.position.z], [_alvo.x + 0.3 * (t - 7.4), _alvo.y, _alvo.z], cam.fov);
   if (T === 'fala' && c('06') && t > 18.3 && _pose.joao) _falaErr.push('fala(falaFirme ↔ alegre)');
   if (T === 'brilho' && c('09') && t > 25.5) { hemi.intensity *= 8; key.intensity *= 8; skyMat.uniforms.top.value.setRGB(1, 1, 1); skyMat.uniforms.hor.value.setRGB(1, 1, 1); }
+  // [082 revisão] regras novas da revisão
+  if (T === 'apontaErrado' && c('05') && t > 14.8 && _pose.sam2) Object.assign(_pose.sam2.arms, ikBaixo(1, 470, 600));
+  if (T === 'maoBorda' && c('18')) camAt([cam.position.x + 0.45, cam.position.y, cam.position.z], [_alvo.x + 0.45, _alvo.y, _alvo.z], cam.fov);
+  if (T === 'cangaCabeca' && c('21b')) { const cg = JUNTA.userData.canga, F = rostoCartao('lavrador'), d = F.clone().sub(cam.position).normalize(); cg.parent.updateMatrixWorld(true); cg.position.copy(cg.parent.worldToLocal(cam.position.clone().addScaledVector(d, cam.position.distanceTo(F) + 1.0))); cg.updateMatrixWorld(true); }
+  else if (JUNTA.userData.canga) { JUNTA.userData.canga.position.set(X_CANGA, Y_CANGA, 0); }
+  if (T === 'fatiaCasa' && c('11')) camAt([cam.position.x + 0.3, cam.position.y, cam.position.z], [_alvo.x + 0.3, _alvo.y, _alvo.z], cam.fov);
+  if (T === 'sumiu' && c('05')) cards.filipe.m.visible = false;
+  if (T === 'piscaInicio' && c('11') && t < 29.7 && _pose.jesus) _pose.jesus.blink = true;
+  if (T === 'grupoPouco' && c('05')) for (const k of ['sam3', 'sam4', 'sam5', 'sam6']) cards[k].m.visible = false;
+  if (T === 'olhaFrente' && c('21b') && t > 58.0 && _pose.lavrador) _pose.lavrador.look = -_pose.lavrador.look;
   if (T === 'meioFora' && c('22')) { const J = cards.jesus.m.position; pessoa('pedro', J.x - 0.15, J.z - 1.2, { e: 'calmo', ...SOLTO_O }, '#ffffff'); }
 }
 

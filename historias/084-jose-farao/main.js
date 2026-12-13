@@ -234,6 +234,35 @@ const PRISAO_LUZ = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.75), new THREE.
 
 // ——— QUARTO do faraó (x = −100): noite; parede azul-escura com faixa dourada, janela com a lua, a CAMA egípcia (pés de leão, cabeceira) ———
 const CAMA = { x: QX - 0.1, z: -0.75, h: 0.46 };
+// ═════════ [084 revisão · regras 1/2/19/63/127] a CAMA DO FARAÓ em 2D, no traço e na paleta dos cartões, vista do alto em 3/4: o colchão, a coberta azul sobre as
+//   pernas e o TRONCO do faraó desenhado pelo drawRobed, que gira em torno do QUADRIL (deitado −84° → sentado 0°): as pernas ficam paradas sob a coberta
+//   (nunca um cartão inteiro girando como tábua). 2 px do desenho por cm (pxm 0,001) ═════════
+const CAMA_OFF = canvas(1600, 2000), CAMA_PX = 0.0008;
+function desenhaCama(g, est) { const { th, p } = est, W2 = 2600, H2 = 2200;
+  g.clearRect(0, 0, W2, H2); g.lineJoin = 'round';
+  const leito = () => { g.beginPath(); g.moveTo(140, 1240); g.lineTo(2460, 1240); g.lineTo(2380, 1760); g.lineTo(220, 1760); g.closePath(); };
+  // o estrado dourado (frente) e os pés
+  g.beginPath(); g.moveTo(220, 1760); g.lineTo(2380, 1760); g.lineTo(2380, 1900); g.lineTo(220, 1900); g.closePath(); g.fillStyle = '#d8a640'; g.fill(); g.lineWidth = 16; g.strokeStyle = INK; g.stroke();
+  for (const x of [300, 2300]) { g.beginPath(); g.roundRect(x - 50, 1900, 100, 150, 20); g.fillStyle = '#c08a30'; g.fill(); g.stroke(); }
+  // a cabeceira (à esquerda)
+  g.beginPath(); g.roundRect(60, 900, 200, 980, 40); g.fillStyle = '#d8a640'; g.fill(); g.stroke();
+  // o colchão
+  leito(); g.fillStyle = '#f4ecdc'; g.fill(); g.stroke();
+  // o travesseiro
+  g.beginPath(); g.ellipse(470, 1430, 230, 120, 0, 0, 7); g.fillStyle = '#3a6ac0'; g.fill(); g.lineWidth = 14; g.stroke();
+  // o tronco: desenho do cartão (u 0..600, v 0..1000) girado em torno do quadril (u 300, v 700) pousado em (1180, 1500); só a parte de cima (v < 720)
+  const o = CAMA_OFF.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, 1600, 2000); o.scale(2, 2); o.translate(100, 0); drawRobed(o, { ...p, semSombra: true }, ELENCO.farao); o.setTransform(1, 0, 0, 1, 0, 0);
+  g.save(); g.translate(1330, 1500); g.rotate(th); g.beginPath(); g.rect(-900, -1500, 1800, 1500 + 40); g.clip(); g.drawImage(CAMA_OFF, -800, -1400); g.restore();
+  // a coberta azul sobre as pernas (do quadril até os pés), com dobras
+  g.beginPath(); g.moveTo(1210, 1330); g.quadraticCurveTo(1800, 1230, 2380, 1300); g.lineTo(2330, 1730); g.quadraticCurveTo(1800, 1800, 1200, 1720); g.quadraticCurveTo(1130, 1530, 1210, 1330); g.closePath();
+  g.fillStyle = '#3a5aa8'; g.fill(); g.lineWidth = 16; g.strokeStyle = INK; g.stroke();
+  g.strokeStyle = 'rgba(20,30,70,.45)'; g.lineWidth = 10; for (const [a, b] of [[1450, 1350], [1780, 1320], [2080, 1330]]) { g.beginPath(); g.moveTo(a, b); g.quadraticCurveTo(a + 60, 1520, a + 20, 1700); g.stroke(); }
+  g.fillStyle = '#e8b830'; g.fillRect(1230, 1700, 1100, 22); }
+const CAMA2D = mkAdereco(2600, 2200, desenhaCama, CAMA_PX);
+function camaFarao(t, est, luzc) { const A = CAMA2D, key = JSON.stringify([+est.th.toFixed(3), est.p.e, est.p.blink, +(est.p.look || 0).toFixed(2), +(est.p.armL || 0).toFixed(3), +(est.p.armR || 0).toFixed(3)]);
+  if (A.key !== key) { A.g.clearRect(0, 0, 2600, 2200); A.desenha(A.g, est); A.t.needsUpdate = true; A.key = key; }
+  A.m.visible = true; A.m.position.set(CAMA.x + 0.2, 0.95, CAMA.z + 0.3); A.m.quaternion.copy(cam.quaternion); A.m.material.color.set(luzc); A.m.updateMatrixWorld(); }
+
 { add(scene, new THREE.Mesh(box(12, 0.06, 10), toon('#ffffff', { map: pisoTx('#8a7a6a', 'rgba(60,40,30,.4)', 4) })), QX, 0, 0, 0);
   const paredeQ = textura('#34407a', g => { for (const [y, c] of [[60, '#e8b830'], [84, '#c0402a'], [430, '#e8b830']]) { g.fillStyle = c; g.fillRect(0, y, 512, 14); } g.fillStyle = 'rgba(232,184,48,.5)'; for (let i = 0; i < 8; i++) { g.beginPath(); g.ellipse(32 + i * 64, 470, 12, 22, 0, 0, 7); g.fill(); } }, 1);
   add(scene, new THREE.Mesh(box(12, 5, 0.4), toon('#ffffff', { map: paredeQ })), QX, 2.5, -2.9, 0.04);
@@ -241,13 +270,8 @@ const CAMA = { x: QX - 0.1, z: -0.75, h: 0.46 };
   add(scene, new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.3), new THREE.MeshBasicMaterial({ color: '#1e2a5a', fog: false })), QX + 1.9, 2.9, -2.68, 0);   // a janela (céu da noite)
   add(scene, new THREE.Mesh(new THREE.CircleGeometry(0.17, 24), new THREE.MeshBasicMaterial({ color: '#fff4d0', fog: false })), QX + 2.1, 3.15, -2.66, 0);   // a lua, acesa desde o início
   for (const [w, h, x, y] of [[1.16, 0.08, 0, 0.69], [1.16, 0.08, 0, -0.69], [0.08, 1.46, 0.54, 0], [0.08, 1.46, -0.54, 0]]) add(scene, new THREE.Mesh(box(w, h, 0.1), toon('#e8b830')), QX + 1.9 + x, 2.9 + y, -2.64, 0.01);
-  // a cama: estrado dourado, colchão branco, travesseiro e cabeceira; 4 pés
-  const C = CAMA, ouro = toon('#d8a640'); add(scene, new THREE.Mesh(box(2.1, 0.14, 0.95), ouro), C.x, C.h - 0.12, C.z, 0.03);
-  add(scene, new THREE.Mesh(box(2.0, 0.12, 0.9), toon('#f4ecdc')), C.x, C.h - 0.0, C.z, 0.025);
-  add(scene, new THREE.Mesh(box(0.16, 0.85, 0.95), ouro), C.x - 1.1, C.h + 0.25, C.z, 0.03);
-  add(scene, new THREE.Mesh(elipG(0.22, 0.1, 0.32), toon('#3a6ac0')), C.x - 0.82, C.h + 0.1, C.z, 0.02);
-  add(scene, new THREE.Mesh(box(1.4, 0.05, 0.92), toon('#3a6ac0')), C.x + 0.25, C.h + 0.075, C.z, 0.015);   // a coberta azul
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(scene, new THREE.Mesh(cil(0.06, 0.04, C.h - 0.18, 8), ouro), C.x + sx * 0.95, (C.h - 0.18) / 2, C.z + sz * 0.38, 0.015); }
+  // [084 revisão] a cama 3D saiu: no quarto, a CAMA e o faraó são um desenho 2D (CAMA2D), visto do alto, com o tronco que se levanta
+}
 function elipG(rx, ry, rz, ws = 18, hs = 12) { const g = new THREE.SphereGeometry(1, ws, hs); g.scale(rx, ry, rz); return g; }
 
 // ——— PALÁCIO (x = 0): piso claro, parede do fundo com faixas e flores de lótus (NADA de hieróglifo ou letra: regra 20), colunas de lótus, o ESTRADO de dois níveis e o TRONO ———
@@ -315,13 +339,17 @@ const GRAO = new THREE.Group(); scene.add(GRAO);
   GRAO.userData = { corpo, tampa, monte }; GRAO.position.set(S.x, 0, S.z);
   // casas da cidade e pirâmides ao fundo (longe, sem contorno pesado)
   for (let i = 0; i < 9; i++) add(scene, new THREE.Mesh(box(2.2 + rnd(i) * 1.6, 1.8 + rnd(i * 3) * 1.4, 2), toon(['#e8d0a4', '#dcc094', '#e2c89c'][i % 3], { map: janelas })), GX - 12 + i * 3.1, 1.2, -15 - rnd(i * 5) * 3, 0.04);
-  for (const [x, z, s] of [[-14, -60, 22], [10, -70, 30], [30, -64, 18]]) { const p = add(scene, new THREE.Mesh(new THREE.ConeGeometry(s * 0.75, s, 4), toon('#e0c080')), GX + x, s / 2, z, 0.08); p.rotation.y = Math.PI / 4; }
+  for (const [x, z, s] of [[-14, -60, 9], [10, -70, 12], [30, -64, 8]]) { const p = add(scene, new THREE.Mesh(new THREE.ConeGeometry(s * 0.75, s, 4), toon('#e0c080')), GX + x, s / 2, z, 0.08); p.rotation.y = Math.PI / 4; }
   for (const [x, z, h] of [[-7.5, -2.5, 5.2], [8.2, -3.0, 5.6], [-10, -10, 6], [12, -11, 5.4]]) palmeira(GX + x, z, h); }
 function grao(k) { const S = SILO, h = lerp(0.15, S.h - 0.35, clamp(k)), U = GRAO.userData; U.corpo.scale.y = h; U.corpo.position.y = h / 2; U.tampa.position.y = h + 0.002; U.monte.position.y = h + 0.2; U.monte.scale.y = 0.6 + 0.4 * clamp(k * 2); GRAO.updateMatrixWorld(true); }
 grao(0.1);
 // ——— a TERRA SECA (x = 370): chão rachado, plantas secas e murchas ———
-{ const rach = textura('#c8a878', g => { g.strokeStyle = 'rgba(90,60,40,.7)'; g.lineWidth = 4; for (let i = 0; i < 60; i++) { let x = rnd(i * 7) * 512, y = rnd(i * 13) * 512; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 4; k++) { x += (rnd(i * 3 + k) - 0.5) * 90; y += (rnd(i * 5 + k) - 0.5) * 90; g.lineTo(x, y); } g.stroke(); }
-    for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(${rnd(i) > .5 ? '240,220,180' : '120,90,60'},${.08 + rnd(i * 3) * .1})`; g.beginPath(); g.ellipse(rnd(i * 7) * 512, rnd(i * 13) * 512, 3 + rnd(i) * 8, 2 + rnd(i + 1) * 4, 0, 0, 7); g.fill(); } }, 8);
+{ const rach = textura('#c8a878', g => {   // [084 revisão · regra 107] placas de barro seco: uma malha de CÉLULAS fechadas e irregulares (riscos soltos liam como letras)
+    const N = 7, P = []; for (let i = 0; i <= N; i++) { P.push([]); for (let j = 0; j <= N; j++) { const borda = i === 0 || j === 0 || i === N || j === N; P[i].push([i * 512 / N + (borda ? 0 : (rnd(i * 13 + j) - 0.5) * 40), j * 512 / N + (borda ? 0 : (rnd(i * 7 + j * 3) - 0.5) * 40)]); } }
+    for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(${rnd(i) > .5 ? '240,220,180' : '120,90,60'},${.08 + rnd(i * 3) * .1})`; g.beginPath(); g.ellipse(rnd(i * 7) * 512, rnd(i * 13) * 512, 3 + rnd(i) * 8, 2 + rnd(i + 1) * 4, 0, 0, 7); g.fill(); }
+    g.strokeStyle = 'rgba(90,60,40,.75)'; g.lineWidth = 5; g.lineJoin = 'round';
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { g.beginPath(); g.moveTo(...P[i][j]); g.lineTo(...P[i + 1][j]); g.lineTo(...P[i + 1][j + 1]); g.lineTo(...P[i][j + 1]); g.closePath(); g.stroke(); }
+  }, 8);
   add(scene, new THREE.Mesh(box(40, 0.06, 40), toon('#ffffff', { map: rach })), FX, 0.005, -8, 0);
   for (const [x, z] of [[-3.2, -1.8], [2.8, -2.4], [-1.4, -4.0], [3.9, -5.2], [-4.6, -5.6], [0.6, -6.5]]) { const G = grupoCen('planta seca', []);
     for (let i = 0; i < 4; i++) { const c = add(G, new THREE.Mesh(cil(0.012, 0.018, 0.55, 5), toon('#8a6a3a')), FX + x + (i - 1.5) * 0.08, 0.26, z, 0.006); c.rotation.z = 0.5 + (i % 2) * 0.4; } }
@@ -361,12 +389,16 @@ function poeVaca(v, x, y, z, ry, fase, s = 1) { v.visible = s > 0.02; v.position
   v.userData.pernas.forEach((pg, i) => { pg.rotation.z = 0.3 * Math.sin(fase + (i === 0 || i === 3 ? 0 : Math.PI)); }); v.updateMatrixWorld(true); }
 // ═════════ [084] as ESPIGAS: BOA (haste verde, espiga dourada e cheia, com grãos e barbas) e SECA (haste parda, espiga fina e torta, a ponta QUEIMADA, quase preta) ═════════
 function criaEspiga(boa, i) { const G = new THREE.Group(); scene.add(G); const h = boa ? 1.05 : 0.95;
-  add(G, new THREE.Mesh(cil(0.022, 0.03, h, 8), toon(boa ? '#5a9a3a' : '#8a6a3a')), 0, h / 2, 0, 0.012);
+  add(G, new THREE.Mesh(cil(0.014, 0.02, h, 8), toon(boa ? '#8aa84a' : '#8a6a3a')), 0, h / 2, 0, 0.01);
   for (const [y, s] of [[0.32, 1], [0.58, -1]]) { const f = add(G, new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.42, 4), toon(boa ? '#6ab04a' : '#9a7a48')), s * (boa ? 0.12 : 0.07), boa ? y + 0.12 : y - 0.12, 0, 0.01); f.rotation.z = -s * (boa ? 0.9 : 2.75); f.scale.z = 0.25; }   // a seca: as folhas PENDEM para baixo (horizontais liam como cruz)
   const esp = new THREE.Group(); esp.position.set(0, h, 0); G.add(esp); if (!boa) esp.rotation.z = 2.3 + 0.2 * Math.sin(i * 2.1);   // a seca: a espiga PENDE de cabeça para baixo, murcha   // a seca: torta, caída
-  const n = boa ? 7 : 5, cg = boa ? '#f0c040' : '#7a5232';
-  for (let k = 0; k < n; k++) for (const s of [-1, 1]) add(esp, new THREE.Mesh(elipG(boa ? 0.05 : 0.03, boa ? 0.07 : 0.05, boa ? 0.045 : 0.03), toon(k >= n - 2 && !boa ? '#2a1a14' : cg)), s * (boa ? 0.042 : 0.022), 0.05 + k * (boa ? 0.062 : 0.05), 0, 0.01);
-  for (let k = 0; k < (boa ? 9 : 4); k++) { const b = add(esp, new THREE.Mesh(cil(0.004, 0.004, 0.22, 4), toon(boa ? '#e8b830' : '#3a2a1a')), (k - 4) * 0.012, (boa ? 0.5 : 0.3) + 0.08, 0, 0); b.rotation.z = (k - 4) * 0.08; }
+  // [084 revisão] espiga de TRIGO: espiguetas pontudas e alternadas, inclinadas para fora, e BARBAS longas (nada de grão redondo em fileira: lia como milho)
+  const n = boa ? 8 : 5, cg = boa ? '#e8b030' : '#7a5232';
+  for (let k = 0; k < n; k++) { const s = k % 2 ? 1 : -1, y = 0.04 + k * (boa ? 0.042 : 0.045), tam = boa ? 1 - k * 0.05 : 0.7;
+    const sp = add(esp, new THREE.Mesh(new THREE.ConeGeometry(0.026 * tam, 0.085 * tam, 6), toon(k >= n - 2 && !boa ? '#2a1a14' : cg)), s * 0.022, y, 0, 0.008); sp.rotation.z = -s * 0.45;
+    if (boa) { const bb = add(esp, new THREE.Mesh(cil(0.0025, 0.0025, 0.2, 4), toon('#d8a028')), s * 0.055, y + 0.12, 0, 0); bb.rotation.z = -s * 0.35; } }
+  add(esp, new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.09, 6), toon(boa ? cg : '#2a1a14')), 0, 0.06 + n * (boa ? 0.042 : 0.045), 0, 0.008);
+  if (boa) for (const s of [-1, 0, 1]) { const bb = add(esp, new THREE.Mesh(cil(0.0025, 0.0025, 0.24, 4), toon('#d8a028')), s * 0.02, 0.06 + n * 0.042 + 0.14, 0, 0); bb.rotation.z = -s * 0.15; }
   G.userData = { esp, boa }; G.visible = false; return G; }
 const EB = Array.from({ length: 7 }, (_, i) => criaEspiga(true, i)), ES = Array.from({ length: 7 }, (_, i) => criaEspiga(false, i));
 function poeEspiga(e, x, z, s, ry = 0, bal = 0) { e.visible = s > 0.02; e.position.set(x, 0, z); e.rotation.set(0, ry, bal); e.scale.set(s, s, s); e.updateMatrixWorld(true); }
@@ -405,12 +437,12 @@ const ELENCO = {
   joseG: { ...JOSE_BASE, manto: '#fbf8ee', barra: '#e8b830', faixa: '#3a6ac0', colar: '#f2c230' },
   copeiro: { pele: '#d0a07a', manto: '#7e3030', barra: '#e8b830', faixa: '#e8b830', cabelo: '#1a1210', estilo: 'curto' },
   padeiro: { pele: '#b98a62', manto: '#e0d2b4', faixa: '#8a6a4a', cabelo: '#2a1d16', estilo: 'curto', turbante: '#f6f0e2', turbante2: '#d8cca8', barba: '#2a1d16' },
-  guarda: { pele: '#b07a4e', manto: '#e8dcc0', faixa: '#c0402a', nemes: ['#e8dcc0', '#3a6ac0'] },
+  guarda: { pele: '#b07a4e', manto: '#e8dcc0', faixa: '#c0402a', cabelo: '#141018', estilo: 'curto', turbante: '#f2ead8', turbante2: '#c0402a' },   // [084 revisão] nemes SÓ no faraó
   m1: { pele: '#c8905e', manto: '#2e2a60', faixa: '#e8b830', cabelo: '#141018', estilo: 'careca', barra: '#e8b830' },
   m2: { pele: '#d9a87e', manto: '#5a3a6a', faixa: '#e8e0c8', cabelo: '#9a9690', estilo: 'curto', barba: '#c8c4bc', rugas: true, capuz: '#e8e0c8' },
   m3: { pele: '#b07a4e', manto: '#3a6a5a', faixa: '#e8b830', estilo: 'careca', cabelo: '#141018' },
   m4: { pele: '#c99a72', manto: '#8a4a2a', faixa: '#f2e6c8', turbante: '#e8b830', turbante2: '#b8862a', cabelo: '#1e1612', estilo: 'curto', barba: '#1e1612' },
-  m5: { pele: '#a8724e', manto: '#4a4a8a', faixa: '#e8dcc0', nemes: ['#e8dcc0', '#2e2a60'] },
+  m5: { pele: '#a8724e', manto: '#4a4a8a', faixa: '#e8dcc0', cabelo: '#141018', estilo: 'curto', turbante: '#e8dcc0', turbante2: '#2e2a60' },
   m6: { pele: '#d0a07a', manto: '#7a6a3a', faixa: '#3a2a1a', cabelo: '#9a9690', estilo: 'curto', barba: '#b0aca4', rugas: true },
   s1: { pele: '#b07a4e', manto: '#7a5a3a', faixa: '#e8b830', cabelo: '#141018', estilo: 'curto' },
   s2: { pele: '#c8905e', manto: '#3a5a8a', faixa: '#e8dcc0', cabelo: '#141018', estilo: 'curto' },
@@ -419,6 +451,8 @@ const ELENCO = {
   c3: { pele: '#b98a62', manto: '#c8883a', faixa: '#6a3a22', cabelo: '#1e1612', estilo: 'longo', capuz: '#8a5a8a', cilios: true },
   c4: { pele: '#d9a87e', manto: '#6a8a5a', faixa: '#f2e6c8', cabelo: '#4a2c1a', estilo: 'curto', barba: '#4a2c1a' },
   c5: { pele: '#8a5a3e', manto: '#8a6a4a', faixa: '#e8b830', cabelo: '#9a9690', estilo: 'curto', barba: '#b0aca4', turbante: '#f2f0e6', turbante2: '#3a6ac0' },
+  c7: { pele: '#a8724e', manto: '#d8c060', faixa: '#3a5a3a', cabelo: '#1e1612', estilo: 'curto', capuz: '#3a6a5a' },
+  c8: { pele: '#e2b48c', manto: '#8a3a2a', faixa: '#e8dcc0', cabelo: '#2a1d16', estilo: 'curto', barba: '#2a1d16', turbante: '#3a3a4a', turbante2: '#e8b830', listras: ['#8a3a2a', '#e8dcc0', '#3a6ac0'] },
   c6: { pele: '#e2b48c', manto: '#7a3a6a', faixa: '#e8dcc0', cabelo: '#2a1d16', estilo: 'curto' },
 };
 const HD = { farao: 2.6, joseP: 2.6, jose: 2.6, joseL: 2.6, joseG: 2.6, copeiro: 2.2, padeiro: 1.8, guarda: 1.6 };
@@ -680,7 +714,7 @@ Object.assign(AMB, {
 });
 // quem a frase cita entra no _foco (regra 52)
 const CITA = [
-  [2.40, 2.72, ['farao']],       // "o faraó acorda"
+  // ("o faraó acorda": o faraó é o desenho 2D da cama, não um cartão)
   [32.00, 32.64, ['copeiro']],   // "o copeiro-mor lembra"
   [35.84, 36.24, ['joseP']],     // "conta do José na prisão" (a lembrança)
   [40.00, 40.44, ['farao']],     // "o faraó manda"
@@ -1110,7 +1144,7 @@ function auditoria() {
       const partes = o => o.userData && o.userData.cab ? [caixaTela([o.children[0]]), caixaTela([o.userData.cab])].filter(Boolean) : [caixaTela([o])].filter(Boolean);
       const cx = vs.map(o => caixaTela([o])).filter(Boolean), px = vs.map(partes);
       for (const b of cx) { if ((b.y1 - b.y0) / 2 < 0.03) { res.caixas.push(`CONTA ${c.nome}: item com ${((b.y1 - b.y0) * 50).toFixed(1)}% < 3% da altura`); break; }
-        if (b.x0 < -1 || b.x1 > 1 || b.y0 < -1 || b.y1 > 1 || b.atras) { res.caixas.push(`CONTA ${c.nome}: item cortado pela borda`); break; } }
+        if (b.x0 < -0.9 || b.x1 > 0.9 || b.y0 < -0.9 || b.y1 > 0.9 || b.atras) { res.caixas.push(`CONTA ${c.nome}: item a menos de 5% da borda`); break; } }
       const enc = b => { const mx = 0.06 * (b.x1 - b.x0), my = 0.06 * (b.y1 - b.y0); return [b.x0 + mx, b.x1 - mx, b.y0 + my, b.y1 - my]; };
       let sob = 0; for (let i = 0; i < px.length; i++) for (let j = i + 1; j < px.length; j++) if (px[i].some(A => px[j].some(Bx => { const a = enc(A), b = enc(Bx); return a[0] < b[1] && b[0] < a[1] && a[2] < b[3] && b[2] < a[3]; }))) sob++;
       if (sob) res.caixas.push(`CONTA ${c.nome}: ${sob} par(es) sobrepostos na tela`); }
@@ -1131,6 +1165,16 @@ function auditoria() {
       if (d < 0.08) res.caixas.push(`DAR ${_dar.nome}: origem e destino a ${(d * 100).toFixed(1)}% da largura (< 8%)`); }
     // (B1 · "barbeado") José de BARBA (o da prisão) só antes de chegar ao palácio (42,48)
     if (cards.joseP.m.visible && _t > 42.48) res.caixas.push('JOSÉ DE BARBA depois de chegar barbeado');
+    // (T2 · regras 4/132, revisão v85) BRAÇO EM T: cotovelo na altura do ombro ou acima (v < 470) com a mão ABAIXO do cotovelo (antebraço caído) por mais de 3 quadros = ERRO
+    { const q = {}; for (const [k] of vis) { const po = _pose[k]; if (!po || !po.arms || po.luz) continue; for (const sd of [-1, 1]) { const b = bracoPos(po.arms, sd); if (b.cot[1] < 470 && b.mao[1] > b.cot[1] + 15) q[k + sd] = 1; } }
+      const a = _tAnt; if (a && Math.abs(_t - a.t) <= 0.001) res.caixas.push(...a.err);
+      else { const n = {}, err = []; for (const kk of Object.keys(q)) { n[kk] = (a && a.cena === _cena && _t - a.t < 0.04 && a.n[kk] ? a.n[kk] : 0) + 1; if (n[kk] > 3) err.push(`BRAÇO EM T (cotovelo na altura do ombro, antebraço caído): ${kk} (${n[kk]} quadros)`); }
+        res.caixas.push(...err); _tAnt = { t: _t, cena: _cena, n, err }; } }
+    // (P3 · regra 66 revisão) piscada de QUALQUER cartão dentro do intervalo de uma palavra (± 0,3 s) ou nos primeiros 0,2 s do plano
+    if (pertoChave(_t)) for (const [k] of vis) if ((_pose[k] || {}).blink) { res.caixas.push(`${k} PISCA dentro de palavra/ação/início de plano (${_t.toFixed(2)} s)`); break; }
+    // (G2 · regra 113) palavra de GRUPO: pelo menos n pessoas da lista à vista e inteiras no quadro
+    if (_grupo) { let n = 0; for (const k of _grupo.ks) { if (!cards[k].m.visible) continue; let fora = false; for (const u of [80, 520]) for (const v of [150, 960]) { const Q = poseCartao(k, u, v), q = proj(Q.x, Q.y, Q.z); if (q[2] >= 1 || Math.abs(q[0]) > 1 || Math.abs(q[1]) > 1) fora = true; } if (!fora) n++; }
+      if (n < _grupo.n) res.caixas.push(`GRUPO "${_grupo.nome}": só ${n} pessoas inteiras (< ${_grupo.n})`); }
     // (L1 · troca de roupa sem nudez) no instante da troca (72,2 ± 0,2 s) o LENÇOL cobre José do peito aos joelhos (topo ≥ 1,10 m, base ≤ 0,5 m, as duas bordas fora do corpo)
     if (_cena.startsWith('23') && Math.abs(_t - 72.2) < 0.2) { if (!LENCOL.m.visible) res.caixas.push('TROCA DE ROUPA À VISTA (sem o lençol)'); else { const b = new THREE.Box3().setFromObject(LENCOL.m), J = cards[_foco[0]].m.position;
       if (b.max.y < 1.1 || b.min.y > 0.5 || b.min.x > J.x - 0.3 || b.max.x < J.x + 0.3) res.caixas.push(`TROCA DE ROUPA À VISTA (o lençol não cobre: y ${b.min.y.toFixed(2)}–${b.max.y.toFixed(2)})`); } }
@@ -1233,29 +1277,31 @@ const soluco = (t, a, b, ph = 0) => (t >= a && t < b && Math.sin((t + ph) * 16.3
 let _pega = null, _pegaAnt = null, _pegou = false, _faces = [], _dirKey = null, _dirIni = {}, _falam = [], _naoOk = null, _serio = false, _brHist = [];
 let _aponta = null, _partida = null;
 let _insert = false, _ombro = null, _segura = [], _canga = null, _cangaChave = false, _briga = null, _paoChave = false, _colunaAberta = true;
-const SEED = { farao: 1, joseP: 5, jose: 5, joseL: 5, joseG: 5, copeiro: 11, padeiro: 13, guarda: 17, m1: 19, m2: 23, m3: 29, m4: 31, m5: 37, m6: 41, s1: 43, s2: 47, c1: 53, c2: 59, c3: 61, c4: 67, c5: 71, c6: 73 };
+const SEED = { farao: 1, joseP: 5, jose: 5, joseL: 5, joseG: 5, copeiro: 11, padeiro: 13, guarda: 17, m1: 19, m2: 23, m3: 29, m4: 31, m5: 37, m6: 41, s1: 43, s2: 47, c1: 53, c2: 59, c3: 61, c4: 67, c5: 71, c6: 73, c7: 79, c8: 83 };
 // ——— [084 · regra 111] TABELA DE LUMINÂNCIA por ambiente (brilho médio do quadro medido no render; vizinhos no tempo com |Δ| ≤ 25):
 //     prisão ~95 · quarto (noite) ~95 · sonho (lilás, moldura) ~110 · palácio (dia, interior) ~120 · lembrança (moldura dourada) ~110 ·
 //     visão fartura ~125 → fome ~110 · terra seca ~130 · celeiros ~130 · fim (tarde → crepúsculo) 125 → 100 ———
 Object.assign(AMB, {
   prisao: { top: '#2a2a48', hor: '#4a4060', hs: '#d8d0e8', hg: '#3a3040', hi: 1.5, kc: '#ffe8c8', ki: 1.1, luz: '#eee8f2', fog: '#2a2430', nuv: '#5a5a70' },
-  quarto: { top: '#141a40', hor: '#2a3468', hs: '#b8c4f0', hg: '#2a2a48', hi: 2.0, kc: '#c8d0ff', ki: 1.4, luz: '#e4e8f8', fog: '#1a1c30', nuv: '#4a5070' },
+  quarto: { top: '#141a40', hor: '#2a3468', hs: '#b8c4f0', hg: '#2a2a48', hi: 2.5, kc: '#c8d0ff', ki: 1.8, luz: '#e4e8f8', fog: '#1a1c30', nuv: '#4a5070' },
   sonho: { top: '#6a5ab0', hor: '#e8b4d0', hs: '#f6eaff', hg: '#5a5a7a', hi: 0.95, kc: '#ffe8f4', ki: 0.72, luz: '#f8f0ff', fog: '#d8c0e0', nuv: '#fff0f8' },
   paco: { top: '#3a86e0', hor: '#d8ecf6', hs: '#fff2e0', hg: '#6a5040', hi: 1.05, kc: '#ffe8c8', ki: 0.85, luz: '#fff6ea', fog: '#e8d4b0', nuv: '#ffffff' },
   fomeV: { top: '#a87038', hor: '#f0c888', hs: '#f2d8b4', hg: '#6a5038', hi: 1.45, kc: '#ffc888', ki: 1.15, luz: '#f8e4cc', fog: '#d8b080', nuv: '#f8dcb8' },
   seco: { top: '#3f7fd0', hor: '#cfe2ec', hs: '#fff0d8', hg: '#7a6040', hi: 1.6, kc: '#ffd8a0', ki: 1.4, luz: '#fff2e2', fog: '#e8d8c0', nuv: '#ffffff' },
+  fimTarde: { top: '#4a5ab0', hor: '#f4b484', hs: '#f8d0b0', hg: '#5a4a40', hi: 1.45, kc: '#ffa868', ki: 1.15, luz: '#ffe8d8', fog: '#d8a080', nuv: '#ffc898' },
   egito: { top: '#3f7fd0', hor: '#cfe2ec', hs: '#fff4e4', hg: '#7a6a50', hi: 1.6, kc: '#fff0d4', ki: 1.4, luz: '#fff6ea', fog: '#e8dcc4', nuv: '#ffffff' },
 });
 // palavras-chave e instantes de AÇÃO (regras 66/108/122/158: ninguém pisca a ±0,3 s delas)
-const KEYS = [2.72, 4.20, 5.28, 5.60, 7.12, 7.60, 8.08, 8.48, 9.76, 11.12, 11.76, 13.60, 14.16, 15.44, 16.96, 17.56, 18.19, 19.80, 20.20, 22.20, 25.44, 26.12, 26.76,
-  28.08, 28.48, 29.68, 30.28, 32.64, 33.20, 33.72, 34.24, 35.84, 37.12, 37.84, 39.08, 40.44, 40.72, 41.40, 42.80, 43.28, 44.04, 45.44, 46.64, 46.96, 47.36, 48.40,
-  49.36, 49.68, 50.80, 51.12, 52.88, 54.00, 56.16, 56.80, 57.52, 58.20, 58.64, 60.24, 61.01, 62.16, 62.64, 63.12, 63.68, 65.04, 66.36, 66.77, 68.44, 69.88, 70.36,
-  70.80, 71.20, 71.80, 72.08, 72.40, 73.04, 73.20, 73.45, 73.76, 74.24, 75.95, 76.96, 77.44, 79.12, 79.44, 81.40, 82.08, 82.80, 84.88, 85.04, 85.36, 88.88, 89.60,
-  90.32, 90.68, 91.28];
-const pertoChave = t => KEYS.some(k => Math.abs(t - k) <= 0.32);
+// [084 revisão · regras 66/108/122/158] NUNCA pisca dentro de [início − 0,3; fim + 0,3] de qualquer palavra de 4+ letras (o intervalo da PALAVRA, não só o início),
+//   nem a ±0,3 s de um instante de AÇÃO, nem nos primeiros 0,2 s de um plano
+const KEYS_I = [[0.22, 0.24], [0.32, 0.76], [0.88, 1.36], [1.44, 1.68], [1.84, 2.16], [2.4, 2.64], [2.72, 3.2], [3.36, 4.16], [4.2, 4.64], [4.96, 5.2], [5.28, 5.52], [5.6, 6.52], [6.8, 7.04], [7.12, 7.44], [7.6, 8], [8.08, 8.24], [8.48, 8.88], [9.28, 9.68], [9.76, 10.32], [10.44, 10.6], [10.64, 11.04], [11.12, 11.72], [11.76, 12.5], [12.56, 12.8], [12.88, 13.44], [13.6, 13.92], [14.16, 15.08], [15.44, 15.68], [15.84, 16.24], [16.76, 16.92], [16.96, 17.44], [17.56, 17.84], [17.92, 18.13], [18.19, 18.64], [19, 19.16], [19.2, 19.68], [19.8, 20], [20.2, 21.47], [21.6, 21.92], [22.2, 22.48], [22.6, 22.72], [22.8, 23.04], [23.6, 24.56], [24.76, 25.36], [25.44, 26.08], [26.12, 26.64], [26.76, 27.44], [27.6, 28], [28.08, 28.4], [28.48, 28.88], [28.96, 29.52], [29.68, 30.16], [30.28, 31.68], [32, 32.56], [32.64, 32.96], [33.72, 34], [34.24, 34.48], [34.64, 35.36], [35.48, 35.64], [35.84, 36.16], [36.4, 36.72], [36.96, 37.04], [37.12, 37.52], [37.84, 38.16], [38.4, 38.64], [38.72, 38.88], [39.08, 39.84], [40, 40.32], [40.44, 40.56], [40.72, 40.88], [41, 41.28], [41.4, 42.4], [42.48, 42.72], [42.8, 43.12], [43.28, 44], [44.04, 44.72], [45.24, 45.36], [45.44, 46.16], [46.2, 46.48], [46.96, 47.2], [48.08, 48.24], [48.4, 48.56], [48.64, 48.96], [49.36, 49.6], [49.68, 50.32], [50.4, 50.56], [50.6, 50.72], [50.8, 50.96], [51.12, 52.08], [52.16, 52.48], [52.56, 52.72], [52.88, 53.36], [53.4, 53.68], [54, 54.64], [54.72, 55.12], [55.36, 55.68], [55.76, 55.92], [56.16, 56.4], [56.8, 57.2], [57.52, 58], [58.2, 58.48], [58.64, 59.68], [59.92, 60.16], [60.24, 60.64], [61.2, 61.36], [62.16, 62.48], [62.64, 62.88], [63.12, 63.44], [63.68, 64], [64.32, 64.56], [64.84, 64.96], [65.04, 65.6], [65.84, 66.24], [66.36, 66.53], [66.77, 67.04], [67.36, 67.6], [67.84, 68.08], [68.12, 68.32], [68.44, 68.72], [69.08, 69.84], [69.88, 70.08], [70.36, 70.72], [70.8, 71.12], [71.2, 71.68], [71.8, 72], [72.08, 72.32], [72.4, 72.96], [73.2, 73.52], [73.76, 74], [74.24, 74.48], [74.6, 74.96], [75, 75.6], [75.68, 75.84], [75.95, 76.72], [76.96, 77.28], [77.44, 78.24], [78.84, 78.96], [79.12, 79.36], [79.44, 79.68], [79.84, 80.48], [80.64, 80.96], [81.4, 81.68], [81.76, 81.92], [82.08, 82.48], [82.52, 82.72], [82.8, 83.52], [83.68, 83.92], [84.28, 84.4], [84.48, 84.8], [85.04, 85.28], [85.36, 85.6], [85.68, 86.4], [86.56, 86.72], [86.76, 86.96], [87, 87.44], [87.6, 88.16], [88.88, 89.2], [89.6, 90], [90.08, 90.24], [90.32, 90.48], [90.68, 91.04], [91.28, 91.6], [91.8, 92.56]];
+const KEYS = KEYS_I.map(x => x[0]), ACOES = [2.72, 4.20, 13.60, 15.44, 18.19, 40.75, 43.28, 44.04, 46.64, 47.36, 62.75, 66.36, 70.36, 71.20, 72.20, 73.45, 73.88, 75.95, 81.40, 82.80, 85.36];
+const CORTES = [0, 2.29, 6.60, 10.95, 12.45, 15.05, 16.50, 21.35, 24.50, 27.35, 31.70, 35.40, 39.85, 41.30, 42.48, 44.78, 47.90, 52.05, 59.65, 62.00, 65.55, 69.45, 70.36, 71.65, 72.98, 74.22, 78.25, 80.50, 83.50, 86.45];
+const inicioPlano = t => CORTES.some(c => t >= c && t - c < 0.2);
+const pertoChave = t => KEYS_I.some(([s, e]) => t >= s - 0.3 && t <= e + 0.3) || ACOES.some(k => Math.abs(t - k) <= 0.3) || inicioPlano(t);
 const DIR = { anda: 1, corre: 1 };   // [regra 104] o guarda corre da esquerda para a direita; José entra no palácio da esquerda para a direita
 // ——— [084] AUDIT própria ———
-let _conta = [], _devora = null, _olhar = null, _precisaMoldura = false, _sonhoObjs = [], _origemDar = null;
+let _tAnt = null, _grupo = null, _conta = [], _devora = null, _olhar = null, _precisaMoldura = false, _sonhoObjs = [], _origemDar = null;
 // o grupo de um lugar: LL[k] = [x, z, y]; quem ficaria fatiado em QUALQUER quadro do plano (7 amostras da câmera: regra 165) sai do plano inteiro
 function grupo(LL, { base = {}, p = {}, luz, manter = false, posFn = null }) {
   const ks = Object.keys(LL), pf = posFn || ((k) => LL[k]), vis = visiveisPlano((k, tt) => pf(k, tt), ks, null, manter);
@@ -1323,11 +1369,13 @@ function colunaJunto(x, z, o, off = 0.1) { CIL_A.G.position.set(x + off, 4.5, z 
 // ═════════ [084] posições de cada cena ═════════
 // as VACAS do sonho (no NILO, x = 200; locais em relação a NX): GORDAS na margem de cá (7, espalhadas em profundidade: contáveis, regra 134);
 //   MAGRAS saem da água (4 na beira, 3 ainda no rio, com as pernas na água)
-const VG_POS = [[-1.5, 3.5], [0.6, 3.4], [1.55, 5.6], [-0.45, 5.7], [-1.45, 7.8], [1.0, 7.7], [-0.25, 9.45]];
+const VG_POS = [[-1.5, 4.3], [0.6, 4.2], [1.55, 6.4], [-0.45, 6.5], [-1.45, 8.6], [1.0, 8.5], [-0.25, 10.4]];
 const VG_RY = [0.5, -0.4, -0.9, 0.3, 0.8, -0.6, 0.2];   // depois de sair: viradas de 3/4 (o corpo gordo à vista)
-const VM_POS = [[-1.95, 2.15], [-0.7, 2.05], [0.6, 2.15], [1.85, 2.05], [-1.3, 1.5], [0.0, 1.42], [1.3, 1.5]];
-const VM_RY = [0.6, 0.2, 0.45, -0.7, 0.4, -0.1, -0.5];
+const VM_POS = [[-2.4, 1.7], [-1.6, 1.7], [-0.8, 1.7], [0.0, 1.7], [0.8, 1.7], [1.6, 1.7], [2.4, 1.7]];   // [084 revisão] as 7 magras numa fila só, de frente, na água: contáveis
+const VM_RY = [-1.45, -1.65, -1.5, -1.6, -1.68, -1.48, -1.62];
 // a vaca i sai da água: de (x0, −1,0, zr) até o alvo (x1, y1, z1) entre t0 e t0 + d; anda virada para o caminho e, parada, gira para a pose (ry)
+// a magra sobe da água NO LUGAR (já virada para a pose final): nunca se amontoam
+function sobeDaAgua(v, t, t0, d, A, ry) { if (t < t0) { v.visible = false; return; } const y1 = A[1] < 2.45 ? RIO.y - 0.05 : 0; poeVaca(v, NX + A[0], lerp(-1.05, y1, ease(t, t0, t0 + d)), A[1], ry, 0); }
 function saiDaAgua(v, t, t0, d, A, ry1, s = 1, yAlvo = 0) {
   const x1 = NX + A[0], z1 = A[1], x0 = NX + A[0] * 0.75, z0 = RIO.z0 + 0.9, k = clamp((t - t0) / d), ke = sm(k);
   const x = lerp(x0, x1, ke), z = lerp(z0, z1, ke), y = lerp(-1.05, yAlvo, clamp(k * 1.7)), dir = Math.atan2(-(z1 - z0), x1 - x0), gira = ease(t, t0 + d, t0 + d + 0.5);
@@ -1336,9 +1384,9 @@ function saiDaAgua(v, t, t0, d, A, ry1, s = 1, yAlvo = 0) {
 // as ESPIGAS (campo x = 260): 7 BOAS em fila (z = 0), 7 SECAS intercaladas um pouco à frente (z = 0,45)
 const EB_X = i => EX - 1.35 + 0.45 * i, ES_X = i => EX - 1.125 + 0.45 * i;
 // o PALÁCIO: lugares fixos (regras 26/105/113): os magos em duas fileiras na sala, os servos junto às colunas
-const LP = { m1: [-1.05, 0.35], m2: [0.0, 0.5], m3: [1.05, 0.35], m4: [-0.52, -0.62], m5: [0.52, -0.66], m6: [-1.5, -0.6] };
+const LP = { m1: [-1.3, 0.4], m2: [0.0, 0.5], m3: [1.3, 0.4], m4: [-0.65, -0.6], m5: [0.65, -0.6] };   // [084 revisão] cinco: os de trás nos VÃOS dos da frente (ninguém meio escondido)
 const FARAO_T = [0, -3.95, ESTR.h2];   // o faraó diante do trono, no nível de cima do estrado
-const MAGOS = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'];
+const MAGOS = ['m1', 'm2', 'm3', 'm4', 'm5'];
 const BUSCA = { x0: -1.45, x1: 1.45, z: 1.6 };   // a corrida do guarda (14)
 
 function render(t) {
@@ -1350,17 +1398,17 @@ function render(t) {
   ORBES.forEach(m => m.visible = false); _oi = 0; ORB_LEAD.visible = false;
   GOTAS.forEach(m => m.visible = false); _go = 0; _gotasReg = [];
   LUA.visible = false; MOLDURA.visible = false; CANGA.visible = false;
-  for (const A of [CESTO_E, CESTO_H, PAO, ...MEIA, COLAR, LENCOL, ...SACOS, SACO_DAR]) A.m.visible = false; MIGALHAS.forEach(m => m.visible = false);
+  for (const A of [CESTO_E, CESTO_H, PAO, ...MEIA, COLAR, LENCOL, ...SACOS, SACO_DAR, CAMA2D]) A.m.visible = false; MIGALHAS.forEach(m => m.visible = false);
   VACAS.forEach(v => v.visible = false); [...EB, ...ES].forEach(e => e.visible = false); ANEL.visible = false; PRISAO_LUZ.visible = false; grao(1);
   scene.fog.near = 60; scene.fog.far = 260;
   _cena = ''; _foco = []; _alt = 0; _ora = false; _prot = null; _cima = []; _obj = null; _objMin = 0; _parts = []; _falaErr = []; _fome = [];
   _porta = null; _transf = null; _abraco = null; _carinho = []; _toques = []; _dar = null; _eira = null; _fios = []; _aponta = null; _partida = null; for (const k in ESC) delete ESC[k];
   for (const k in _maos) delete _maos[k]; GLOWS.forEach(m => m.userData.dono = null);
-  NUVENS.forEach(n => n.visible = true); CENARIO.forEach(c => c.g.visible = true); CANGA.visible = false; BANC_G.visible = false; _juntas = {}; _chegadas = []; _perdao = null; _fora = true; _inteiros = []; _lava = null; _jatoMaos = null;
+  NUVENS.forEach(n => n.visible = true); CENARIO.forEach(c => c.g.visible = true); CANGA.visible = false; BANC_G.visible = false; PLAT_G.visible = false; MESA_G.visible = false; GRAOS.forEach(m => m.visible = false); INS.m.visible = false; ANEL_P.visible = true; _juntas = {}; _chegadas = []; _perdao = null; _fora = true; _inteiros = []; _lava = null; _jatoMaos = null;
   CILS.forEach(C => C.set(0)); POCA_H.visible = false; POCA_A.visible = false;
   _pega = null; _faces = []; _dirKey = null; _falam = []; _naoOk = null; _serio = false;
   _insert = false; _ombro = null; _segura = []; _canga = null; _cangaChave = false; _briga = null; _paoChave = false; CANGA_CEN.fixo = false; _colunaAberta = true;
-  _aberto = false; _conta = []; _devora = null; _olhar = null; _precisaMoldura = false; _origemDar = null;
+  _aberto = false; _grupo = null; _conta = []; _devora = null; _olhar = null; _precisaMoldura = false; _origemDar = null;
   let L;
   const amb = (a, b, k) => { L = ambiente(AMB[a], b ? AMB[b] : undefined, k); };
   const P_ = (k, x, z, p, y = 0) => pessoa(k, x, z, { e: 'serenoN', blink: B(t, SEED[k] || 3), look: 0, ...SOLTO_O, ...p }, L, y);
@@ -1381,40 +1429,40 @@ function render(t) {
   } else if (t < 6.60) {
     // ——— 02 · "e o faraó acorda completamente pilhado com dois sonhos bizarros": de noite, sentado na beira da cama, cochilando; em "acorda" (2,72) a cabeça
     //      sobe de um tranco e os olhos se arregalam; em "pilhado" (4,20) a mão vai ao peito, ofegante; em "bizarros" olha para um lado e outro, sem entender ———
-    _cena = '02 acorda'; _foco = ['farao']; _alt = 0.40; _fora = false; _aberto = true;   // (sentado na CAMA: não há mesa; câmera alta, regra 1)
+    _cena = '02 acorda'; _foco = []; _alt = 0; _fora = false; _insert = true;   // o faraó é o desenho 2D da cama (CAMA2D): deitado sob a coberta, ele SE SENTA em "acorda"
     amb('quarto');
-    const FQ = [CAMA.x + 0.35, -0.22], al = [FQ[0], 0.92, FQ[1]];
-    camMove(t, 2.29, 6.60, pos(al, 36, 3.3, 1.45), pos(al, 32, 3.1, 1.4), al, al, 36);
-    const ac = ease(t, 2.62, 2.86), e = t < 2.70 ? 'sleep' : t < 4.55 ? 'choque' : 'perplexo';
-    const resp = 0.006 * Math.sin(t * 9) * ease(t, 2.9, 3.2) * (1 - ease(t, 4.9, 5.4));   // ofegante
-    const mao = peito(ease(t, 3.95, 4.35));
-    P_('farao', FQ[0], FQ[1], { e, sentado: 1, queixo: 0.65 * (1 - ac), lean: 5 * (1 - ac), bob: resp - 0.02 * pulso(t, 2.7, 0.3), ...mao,
-      look: t < 4.9 ? 0 : 0.55 * Math.sin((t - 4.9) * 3.4) * (1 - ease(t, 6.0, 6.4)), cabeca: t < 4.9 ? 0 : 5 * Math.sin((t - 4.9) * 3.4) * (1 - ease(t, 6.0, 6.4)) });
+    const al = [CAMA.x + 0.12, 0.95, CAMA.z + 0.3];
+    camMove(t, 2.29, 6.60, pos(al, 0, 4.6, 0.75), pos(al, 0, 4.3, 0.7), al, al, 40);
+    const sobe = ease(t, 2.62, 3.05), e = t < 2.70 ? 'sleep' : t < 4.55 ? 'choque' : 'perplexo';
+    const mao = peito(ease(t, 3.95, 4.35)), olha = t < 4.9 ? 0 : 0.55 * Math.sin((t - 4.9) * 3.4) * (1 - ease(t, 6.0, 6.4));
+    camaFarao(t, { th: lerp(-1.47, 0, sobe), p: { e, blink: false, look: olha, cabeca: 8 * olha, ...mao } }, L);
   } else if (t < 10.95) {
     // ——— 03 · "sete vacas lindas saem do Nilo e do nada aparecem sete vacas magras": o SONHO (moldura, tom lilás); as 7 gordas sobem do rio uma a uma e
     //      se espalham na margem; em "aparecem" (9,76) as 7 magras surgem da água atrás delas ———
     _cena = '03 vacas saem'; _fora = true; sonho();
     amb('sonho');
-    const al = [NX, 0.2, 3.6];
-    camMove(t, 6.60, 10.95, [NX + 0.05, 9.6, 18.0], [NX + 0.05, 9.3, 17.4], al, al, 36);
+    const al = [NX, 0.2, 5.4];
+    camMove(t, 6.60, 10.95, [NX + 0.05, 11.2, 20.6], [NX + 0.05, 10.9, 20.0], al, al, 42);
     VG.forEach((v, i) => saiDaAgua(v, t, 6.95 + i * 0.16, 1.55, VG_POS[i], VG_RY[i]));
-    VM.forEach((v, i) => saiDaAgua(v, t, 9.62 + i * 0.12, 1.05, VM_POS[i], VM_RY[i], 1, VM_POS[i][1] < 2.45 ? RIO.y - 0.05 : 0));
-    if (t > 10.0 && t < 10.9) contaVacas(VG, 'vacas gordas');
+    VM.forEach((v, i) => sobeDaAgua(v, t, 9.55 + i * 0.04, 0.7, VM_POS[i], VM_RY[i]));   // [084 revisão] as magras SURGEM já espaçadas (4 + 3), cada uma no seu lugar
+    if (t > 10.0) contaVacas(VG, 'vacas gordas');
+    if (t > 10.44) contaVacas(VM, 'vacas magras');
   } else if (t < 12.45) {
     // ——— 04 · "magras, feias": mais perto e mais baixo, as magras (costelas, ancas, cabeça baixa) com as pernas na beira do rio ———
     _cena = '04 magras'; _fora = true; sonho();
     amb('sonho');
-    const al = [NX, 0.3, 3.4];
-    camMove(t, 10.95, 12.45, [NX + 0.4, 6.2, -6.4], [NX + 0.3, 6.0, -6.0], al, al, 34);   // do outro lado do rio: as magras na frente, as gordas atrás
+    const al = [NX, 0.0, 5.7];
+    camMove(t, 10.95, 12.45, [NX, 14.5, 15.4], [NX, 14.2, 15.0], al, al, 40);   // [084 revisão] de 3/4, alto: as 14 vacas inteiras e contáveis
     VG.forEach((v, i) => poeVaca(v, NX + VG_POS[i][0], 0, VG_POS[i][1], VG_RY[i], 0));
     VM.forEach((v, i) => poeVaca(v, NX + VM_POS[i][0], VM_POS[i][1] < 2.45 ? RIO.y - 0.05 : 0, VM_POS[i][1], VM_RY[i], 0.15 * Math.sin(t * 2 + i)));
+    if (t < 11.76) { contaVacas(VG, 'vacas gordas'); contaVacas(VM, 'vacas magras'); }
   } else if (t < 15.05) {
     // ——— 05 · "e elas simplesmente devoram as gordas": de novo do alto (outro ângulo); as magras andam até as gordas; cada GORDA encolhe e some num brilho
     //      de sonho por trás da magra que chega (nada de mordida, nada de violência: regra 20); as magras continuam MAGRAS ———
     _cena = '05 devoram'; _fora = true; sonho();
     amb('sonho');
-    const al = [NX - 0.05, 0.2, 4.9];
-    camMove(t, 12.45, 15.05, [NX - 0.05, 9.4, 17.8], [NX - 0.05, 9.2, 17.2], al, al, 36);
+    const al = [NX - 0.05, 0.2, 5.6];
+    camMove(t, 12.45, 15.05, [NX + 2.6, 10.4, 19.0], [NX + 2.5, 10.2, 18.6], al, al, 38);
     const devs = [];
     VM.forEach((v, i) => { const A = VM_POS[i], Bp = VG_POS[i], k = ease(t, 12.75 + i * 0.07, 13.75 + i * 0.07), x = NX + lerp(A[0], Bp[0], k), z = lerp(A[1], Bp[1] - 1.3, k);
       const ry = k > 0 && k < 1 ? Math.atan2(-((Bp[1] - 1.3) - A[1]), Bp[0] - A[0]) : k >= 1 ? VG_RY[i] : VM_RY[i];
@@ -1426,21 +1474,22 @@ function render(t) {
     if (t > 14.5) contaVacas(VM, 'vacas magras');
   } else if (t < 16.50) {
     // ——— 06 · "aí ele dorme de novo": o faraó, na cama, fecha os olhos e a cabeça cai devagar ———
-    _cena = '06 dorme'; _foco = ['farao']; _alt = 0.40; _fora = false; _aberto = true;
+    _cena = '06 dorme'; _foco = []; _alt = 0; _fora = false; _insert = true;   // o faraó se DEITA de novo (o tronco desce até o travesseiro) e fecha os olhos
     amb('quarto');
-    const FQ = [CAMA.x + 0.35, -0.22], al = [FQ[0], 0.92, FQ[1]];
-    camMove(t, 15.05, 16.50, pos(al, 14, 3.45, 1.45), pos(al, 13, 3.3, 1.42), al, al, 36);
-    const d = ease(t, 15.25, 15.95);
-    P_('farao', FQ[0], FQ[1], { e: t < 15.44 ? 'perplexo' : 'sleep', sentado: 1, queixo: 0.65 * d, lean: 5 * d, ...peito(1 - ease(t, 15.1, 15.6)) });
+    const al = [CAMA.x + 0.2, 0.95, CAMA.z + 0.3];
+    camMove(t, 15.05, 16.50, pos(al, 0, 4.4, 0.75), pos(al, 0, 4.25, 0.7), al, al, 40);
+    const d = ease(t, 15.3, 15.95);
+    camaFarao(t, { th: lerp(0, -1.47, d), p: { e: t < 15.44 ? 'perplexo' : 'sleep', blink: false, ...peito(1 - ease(t, 15.1, 15.45)) } }, L);
   } else if (t < 21.35) {
     // ——— 07 · "e vê sete espigas boas sendo engolidas por sete espigas secas e queimadas": o SONHO 2; as 7 boas (douradas, cheias) balançam; em "engolidas" as 7 SECAS
     //      (pardas, tortas, a ponta queimada) brotam na frente e as boas murcham e somem atrás delas ———
     _cena = '07 espigas'; _fora = true; sonho();
     amb('sonho');
-    const al = [EX + 0.15, 0.62, 0.2];
-    camMove(t, 16.50, 21.35, [EX + 0.15, 1.75, 10.6], [EX + 0.15, 1.65, 10.0], al, al, 34);
-    EB.forEach((e, i) => poeEspiga(e, EB_X(i), 0, 1 - ease(t, 18.45 + i * 0.1, 19.25 + i * 0.1), 0, 0.05 * Math.sin(t * 2 + i)));
-    ES.forEach((e, i) => poeEspiga(e, ES_X(i), 0.45, ease(t, 18.0 + i * 0.1, 18.9 + i * 0.1), 0.3, 0));
+    const al = [EX + 0.25, 1.6, 0.2];
+    camMove(t, 16.50, 17.6, [EX + 0.25, 0.75, 12.6], [EX + 0.25, 0.7, 12.2], al, al, 34);   // [084 revisão] câmera baixa: pouca terra vazia; para de avançar antes das secas
+    const E7 = 1.45, X7 = i => EX + 0.12 + (EB_X(i) - EX) * 1.08;   // espigas MAIORES (1,45×) e mais espaçadas
+    EB.forEach((e, i) => poeEspiga(e, X7(i), 0, E7 * (1 - ease(t, 18.45 + i * 0.1, 19.25 + i * 0.1)), 0, 0.05 * Math.sin(t * 2 + i)));
+    ES.forEach((e, i) => poeEspiga(e, X7(i) + 0.245, 0.45, E7 * ease(t, 18.0 + i * 0.1, 18.9 + i * 0.1), 0.3, 0));
     if (t > 16.9 && t < 18.0) _conta.push({ nome: 'espigas boas', objs: EB.map(e => e.userData.esp), n: 7 });
     if (t > 20.2) _conta.push({ nome: 'espigas secas', objs: ES.map(e => e.userData.esp), n: 7 });
     _transf = { nome: 'espigas boas', objs: EB.filter(e => e.visible), P0: V3(EX, 1.35, 0), P: V3(EX, 1.35 * (1 - ease(t, 18.45, 19.85)), 0), naPalavra: false, fim: t > 20.0 };
@@ -1487,14 +1536,14 @@ function renderB(t, getL, setL, Hh) {
     am('paco');
     const al = [0, 1.42, -3.95];
     camMove(t, 21.35, 24.50, pos(al, 16, 4.6, -0.05), pos(al, 12, 4.2, -0.05), al, al, 34);
-    farao({ e: fC(21.9, 24.3), look: 0.3, ...gesto(TU_D, ease(t, 21.75, 22.15)) }); _falam.push('farao');
+    farao({ e: fC(21.9, 24.3), look: 0.3, ...gesto(TU_R, ease(t, 21.75, 22.15)) }); _falam.push('farao');
   } else if (t < 27.35) {
     // ——— 09 · "todo mundo que era especialista no Egito: mago, sábio, geral": os seis na sala, em duas fileiras; em "mago" (25,44) o 1º dá um passo e se curva,
     //      em "sábio" (26,12) o velho de capuz; em "geral" (26,76) todos se curvam ———
-    _cena = '09 magos'; _foco = ['m1', 'm2']; _alt = 0.25; _fora = false;
+    _cena = '09 magos'; _foco = ['m1', 'm2']; _alt = 0.22; _fora = false;
     am('paco');
-    const al = [-0.15, 1.0, 0.0];
-    camAt(pos(al, 0, 11.0, 0.8), al, 34);
+    const al = [-0.05, 1.0, 0.0];
+    camAt(pos(al, 0, 12.2, 0.8), al, 34);
     const passoM = (k, t0) => { const a = clamp((t - t0) / 0.4); return { z: 0.45 * a, anda: t > t0 && t < t0 + 0.4, aceno: 22 * pulso(t, t0 + 0.35, 0.7) }; };
     const st = { m1: passoM('m1', 25.2), m2: passoM('m2', 25.88) }, geral = pulso(t, 26.7, 0.62);
     grupo(LP, { luz: L, posFn: (k, tt) => { const a = k === 'm1' ? clamp((tt - 25.2) / 0.4) : k === 'm2' ? clamp((tt - 25.88) / 0.4) : 0; return [LP[k][0], LP[k][1] + 0.45 * a]; },
@@ -1502,10 +1551,10 @@ function renderB(t, getL, setL, Hh) {
   } else if (t < 31.70) {
     // ——— 10 · "e ninguém consegue explicar nada, um silêncio constrangedor": os magos dão de ombros (palmas para cima, sem entender), olham uns para os outros;
     //      em "silêncio" (29,68) todos param e baixam os olhos; o faraó, no estrado, balança a cabeça ———
-    _cena = '10 ninguem'; _foco = ['farao', 'm2']; _alt = 0.22; _fora = false;
+    _cena = '10 ninguem'; _foco = ['farao', 'm2']; _alt = 0.18; _fora = false;
     am('paco');
     const al = [-0.1, 1.25, -1.6];
-    camMove(t, 27.35, 31.70, pos(al, 16, 9.4, 1.6), pos(al, 14, 8.8, 1.5), al, al, 36);
+    camMove(t, 27.35, 31.70, pos(al, 12, 11.4, 1.8), pos(al, 11, 10.8, 1.7), al, al, 36);
     const dO = conchaDe(SOLTO_O, lin(t, 27.75, 0.5), PERGUNTA), volta = conchaDe(SOLTO_O, 1 - lin(t, 29.35, 0.45), PERGUNTA), braco = t < 29.35 ? dO : volta;
     const cala = ease(t, 29.4, 29.9);
     magos(Object.fromEntries(MAGOS.map((k, i) => [k, { e: 'perplexo', ...braco, look: (1 - cala) * 0.5 * Math.sin(t * 2.2 + i * 1.7), queixo: 0.3 * cala }])));
@@ -1530,7 +1579,7 @@ function renderB(t, getL, setL, Hh) {
     const al = [CX + 0.02, 1.0, 0.1];
     camMove(t, 35.40, 39.85, pos(al, 2, 8.2, 0.35), pos(al, 0, 7.8, 0.3), al, al, 36);
     const kD = ease(t, 35.95, 36.4) * (1 - 0), volta = lin(t, 38.35, 0.35), kE = ease(t, 38.6, 39.0);
-    const braco = volta <= 0 ? gesto(TU_D, kD) : kE <= 0 ? gesto(TU_D, 1 - sm(volta)) : gesto(TU_E2, kE);
+    const braco = volta <= 0 ? gesto(TU_R, kD) : kE <= 0 ? gesto(TU_R, 1 - sm(volta)) : gesto(TU_L, kE);
     P_('joseP', CX, 0.25, { e: fC(35.9, 39.7), look: t < 38.4 ? 0.5 : -0.5, cabeca: t < 38.4 ? 4 : -4, ...braco });
     P_('copeiro', CX + 0.85, 0.0, { ...troca(t, 37.05, 'serenoN', 'alegre'), look: -0.5 });
     P_('padeiro', CX - 0.85, 0.0, { e: 'serenoN', look: 0.5 });
@@ -1541,7 +1590,7 @@ function renderB(t, getL, setL, Hh) {
     am('paco');
     const al = [0.55, 1.25, -2.8];
     camMove(t, 39.85, 41.30, pos(al, 12, 8.2, 0.3), pos(al, 11, 7.9, 0.3), al, al, 34);
-    farao({ e: fC(39.95, 41.0), look: 0.5, ...gesto(TU_D, ease(t, 40.1, 40.45)) }); _falam.push('farao');
+    farao({ e: fC(39.95, 41.0), look: 0.5, ...gesto(TU_R, ease(t, 40.1, 40.45)) }); _falam.push('farao');
     P_('guarda', 1.22, -1.95, { e: 'serenoN', look: -0.5, aceno: 22 * pulso(t, 40.75, 0.5), lean: 5 * pulso(t, 40.75, 0.5) });
   } else if (t < 42.48) {
     // ——— 14 · "correndo": câmera FIXA; o guarda atravessa a sala correndo da esquerda para a direita (≥ 1/3 da largura: regras 10/38) ———
@@ -1568,10 +1617,10 @@ function renderB(t, getL, setL, Hh) {
     //      em "mim" (47,36) ergue o rosto e abre a palma para cima: a LUZ (Deus dá a resposta) acende ATRÁS dos ombros, vinda de fora (regras 28/128) ———
     _cena = '16 nao depende'; _foco = ['jose']; _alt = 0.40; _fora = false;
     am('paco');
-    const al = [-0.42, 1.3, JOSE_F[1]];
-    camMove(t, 44.78, 47.90, pos(al, -8, 3.3, 0.04), pos(al, -6, 3.1, 0.04), al, al, 34);
-    const kD = ease(t, 44.95, 45.35), kV = lin(t, 46.25, 0.4), kP = ease(t, 46.35, 46.7), kU = ease(t, 47.25, 47.6);
-    const dir = kV <= 0 ? gesto(TU_D, kD) : kU <= 0 ? gesto(TU_D, 1 - sm(kV)) : gesto(CEU_D, kU);
+    const al = [-0.42, 1.25, JOSE_F[1]];
+    camMove(t, 44.78, 47.90, pos(al, -8, 2.8, 0.04), pos(al, -6, 2.7, 0.04), al, al, 34);   // [084 revisão · regra 78] bem mais perto que o 15 (nada de jump cut)
+    const kD = ease(t, 44.95, 45.35), kV = lin(t, 46.25, 0.4), kP = ease(t, 46.35, 46.7) * (1 - ease(t, 46.95, 47.2)), kU = ease(t, 47.2, 47.55);   // a mão esquerda SAI do peito antes de a direita subir (regra 77)
+    const am2 = (Bp, k) => ({ ...angMix(SOLTO_O, Bp, k), concha: k > 0.5 ? 'd' : undefined }), dir = kV <= 0 ? am2(TU_C, kD) : kU <= 0 ? am2(TU_C, 1 - sm(kV)) : am2(CEU_C, kU);   // ângulos interpolados: o cotovelo fica SEMPRE baixo (regra 132)
     const esq = flexiona(SOLTO_O, PEITO_I, kP);
     P_('jose', -0.42, JOSE_F[1], { e: fC(44.85, 47.75), look: kU > 0 ? 0 : 0.45, ergue: 0.55 * kU, nega: 6 * pulso(t, 46.75, 0.6) * Math.sin(t * 13),
       armR: dir.armR, bendR: dir.bendR, armL: esq.armL, bendL: esq.bendL, concha: dir.concha });
@@ -1584,10 +1633,10 @@ function renderB(t, getL, setL, Hh) {
     am('paco');
     const al = [0.6, 1.3, -2.7];
     camMove(t, 47.90, 52.05, pos(al, -12, 7.4, 0.25), pos(al, -11, 7.1, 0.22), al, al, 34);
-    const kF = ease(t, 48.05, 48.45) * (1 - ease(t, 49.1, 49.45));
-    farao({ e: t < 49.3 ? fC(47.95, 49.25) : 'calmo', look: 0.55, ...gesto(TU_D, kF) }); if (t < 49.3) _falam.push('farao');
+    const kF = ease(t, 48.05, 48.45) * (1 - ease(t, 48.85, 49.25));
+    farao({ e: t < 49.3 ? fC(47.95, 49.25) : 'calmo', look: 0.55, ...gesto(TU_R, kF) }); if (t < 49.3) _falam.push('farao');
     const kE = ease(t, 49.25, 49.6), kA = ease(t, 50.55, 50.85);
-    const gE = gesto(TU_E, kE), gD = gesto(ABRE_J, kA), brJ = { ...gE, armR: gD.armR, bendR: gD.bendR, concha: kA > 0.5 ? true : gE.concha };
+    const gE = gesto(TU_L, kE), gD = angMix(SOLTO_O, ABRE_J, kA), brJ = { ...gE, armR: gD.armR, bendR: gD.bendR, concha: kA > 0.5 ? true : gE.concha };
     P_('jose', JOSE_F[0], JOSE_F[1], { e: t < 49.3 ? 'calmo' : fC(49.36, 51.9), look: -0.55, aceno: 14 * (pulso(t, 48.3, 0.5) + pulso(t, 48.95, 0.5)), ...brJ });
     if (t > 49.36) _falam.push('jose');
   } else if (t < 59.65) {
@@ -1613,74 +1662,62 @@ function renderB(t, getL, setL, Hh) {
     const al = [0.55, 1.3, -2.6];
     camMove(t, 59.65, 62.00, pos(al, -6, 7.2, 0.2), pos(al, -5, 6.9, 0.2), al, al, 34);
     farao({ e: 'perplexo', look: 0.55, ergue: 0.25 * ease(t, 60.2, 60.7) });
-    P_('jose', JOSE_F[0], JOSE_F[1], { e: fA(59.7, 61.9), look: -0.55, ...gesto(TU_E, ease(t, 59.75, 60.15)) }); _falam.push('jose');
+    P_('jose', JOSE_F[0], JOSE_F[1], { e: fA(59.7, 61.9), look: -0.55, ...gesto(TU_L, ease(t, 59.75, 60.15)) }); _falam.push('jose');
   } else if (t < 65.55) {
-    // ——— 20 · VISÃO (moldura) "já emenda um plano pra estocar um quinto de tudo nos anos bons": 5 sacos na bancada; o servo pega o 5º (as mãos encostam e ele sobe)
-    //      e o leva no peito até a porta do celeiro ———
+    // ——— 20 · VISÃO (moldura) "já emenda um plano pra estocar um quinto de tudo nos anos bons": 4 sacos na bancada + o 5º JÁ no peito do servo, ao lado da ponta
+    //      da bancada (cotovelos colados, nada na cintura: regras 4/133); ele leva "um quinto" até a porta do celeiro ———
     _cena = '20 quinto'; _foco = ['s1']; _alt = 0.25; _fora = true; sonho(); BANC_G.visible = true;
     am('lembra'); grao(0.35); hemi.intensity *= 0.88; key.intensity *= 0.88;   // [084 · regra 15] um pouco mais baixo: o corte para o palácio (21) fica com folga
-    const al = [GX - 0.7, 0.95, -1.0];
-    camAt(pos(al, 0, 9.5, 0.6), al, 34);
-    const xs = SACO_X(4), kp = ease(t, 62.3, 62.65), ks = ease(t, 62.75, 63.05), kw = clamp((t - 63.1) / 1.55), x = lerp(xs, SILO2.x, kw), z = lerp(BANC.z - 0.5, SILO2.z + SILO2.r + 0.4, kw);
+    const al = [GX - 0.6, 1.0, -1.3], al2 = [SILO2.x + 0.05, 1.05, -1.9];
+    camMove(t, 63.0, 65.2, pos(al, 0, 9.4, 0.5), pos(al2, 0, 5.6, 0.3), al, al2, 34);   // [084 revisão] os 5 sacos no início; depois a câmera fecha no servo levando 'um quinto'
+    const kw = clamp((t - 63.0) / 1.8), x = lerp(BANC.x1 + 0.5, SILO2.x + 0.05, kw), z = lerp(BANC.z, SILO2.z + SILO2.r + 0.4, kw);
     for (let i = 0; i < 4; i++) poeAdereco(SACOS[i], V3(SACO_X(i), SACO_Y, BANC.z), L);
-    P_('s1', x, z, { e: 'serenoN', look: -0.3 });   // (posição, para as mãos)
-    const S0 = V3(SACO_X(4), SACO_Y, BANC.z), S1 = noPeito('s1', 560, 0, 0.14), C = S0.clone().lerp(S1, ks);
-    poeAdereco(SACOS[4], C, L); const pg = [ptAdereco(SACOS[4], 18, 100), ptAdereco(SACOS[4], 202, 100)];
-    const alvo = { ...SOLTO_O, ...maoNo('s1', -1, pg[0]), ...maoNo('s1', 1, pg[1]) };
-    P_('s1', x, z, { e: 'serenoN', look: kw > 0 ? 0.4 : -0.3, ...gesto(alvo, kp), segura: kp >= 1, ...(kw > 0 && kw < 1 ? passo(t, 6.5, 0) : {}) });
-    if (kp >= 1) { segura('saco', 's1', -1, pg[0], '#c8a874'); segura('saco', 's1', 1, pg[1], '#c8a874'); }
-    _pega = { nome: 'saco', naMao: ks > 0.02, tocando: kp >= 1, mao: maoW('s1', 1), grip: pg[1], obj: SACOS[4].m, dono: 's1', lado: 1 };
-    if (t < 62.3) _conta.push({ nome: 'sacos', objs: SACOS.map(s => s.m), n: 5 });
-  } else if (t < 69.70) {
+    P_('s1', x, z, { e: 'serenoN', look: -0.3 });
+    const sb = sacoBaixo('s1', SACOS[4], L), pg = sb.pegas;
+    P_('s1', x, z, { e: 'serenoN', look: kw > 0 ? 0.3 : -0.3, ...sb.arms, segura: true, ...(kw > 0 && kw < 1 ? passo(t, 6.5, 0) : {}) });
+    segura('saco', 's1', -1, pg[0], '#c8a874'); segura('saco', 's1', 1, pg[1], '#c8a874');
+    if (t < 63.0) _conta.push({ nome: 'sacos', objs: SACOS.map(s => s.m), n: 5 });
+  } else if (t < 69.45) {
     // ——— 21 · "e o faraó olha e pensa: 'como eu vou achar alguém melhor que isso?'": o faraó de perto; em "olha" (66,36) vira a cabeça e os olhos para José
-    //      (à direita, como no plano 17); em "pensa" a mão vai ao queixo; em "melhor" (68,44) sorri ———
-    _cena = '21 pensa'; _foco = ['farao']; _alt = 0.40; _fora = false;
+    //      (à direita, como no plano 17); em "pensa" a mão vai ao queixo; em "melhor" (68,44) sorri e DESCE do estrado (dois degraus) até José ———
+    _cena = '21 pensa'; _foco = ['farao']; _alt = t < 68.45 ? 0.40 : 0.30; _fora = false;
     am('paco');
-    const al = [0, 1.98, -3.95];
-    camMove(t, 65.55, 69.70, pos(al, -6, 3.5, -0.1), pos(al, -4, 3.3, -0.1), al, al, 34);
-    const ko = ease(t, 66.2, 66.55), kq = ease(t, 66.7, 67.05), kd = ease(t, 69.05, 69.45);
-    const br = kd > 0 ? gesto(QUEIXO, 1 - kd) : gesto(QUEIXO, kq);
-    farao({ ...troca(t, 68.3, 'perplexo', 'alegre'), look: 0.7 * ko, cabeca: 6 * ko, ...br, bracoFrente: kq > 0.55 && kd < 0.5 ? 'd' : undefined });
+    const cam21 = tt => { const q = posFarao(tt, 68.45, 69.35, false), kk = ease(tt, 68.35, 69.4); const alv = [lerp(0, q[0] + 0.15, kk), q[2] + 1.5 - 0.25 * kk, q[1]];
+      camAt(pos(alv, -6, lerp(3.3, 4.9, kk), -0.1), alv, 34, false); };
+    cam21(t); _camSpec = { a: 65.55, b: 69.45, f: cam21 };
+    const ko = ease(t, 66.2, 66.55), kq = ease(t, 66.7, 67.05), kd = ease(t, 67.8, 68.15);
+    const br = kd > 0 ? gesto(QUEIXO, 1 - kd) : gesto(QUEIXO, kq), q = posFarao(t, 68.45, 69.35, false), anda = t > 68.45 && t < 69.35;
+    P_('farao', q[0], q[1], { ...troca(t, 68.3, 'perplexo', 'alegre'), look: 0.7 * ko, cabeca: 6 * ko, ...br, bracoFrente: kq > 0.55 && kd < 0.5 ? 'd' : undefined, ...(anda ? passo(t, 6.5, 0) : {}) }, q[2]);
     _olhar = { k: 'farao', lado: 1, a: 66.2, b: 66.9 };
-  } else if (t < 70.62) {
-    // ——— 22a · "tira o anel": os dois no chão diante do estrado; o faraó tira o anel da mão esquerda com a direita e o mostra ———
+  } else if (t < 70.36) {
+    // ——— 22a · "tira o anel": os dois no chão diante do estrado; o faraó tira o anel da mão esquerda com a direita ———
     _cena = '22a anel'; _foco = ['farao', 'jose']; _alt = 0.40; _fora = false;
     am('paco');
-    const FA = [-0.32, -1.85], JO = [0.42, -1.75], al = [0.05, 1.3, -1.8];
-    camMove(t, 69.70, 70.62, pos(al, 0, 5.9, 0.0), pos(al, 0, 5.7, 0.0), al, al, 34);
-    const kL = ease(t, 69.75, 70.05), kR = ease(t, 69.85, 70.2), tira = ease(t, 70.25, 70.5);
+    const al = [(FA_I[0] + JOSE_F[0]) / 2, 1.3, -1.8];
+    camMove(t, 69.45, 70.36, pos(al, 0, 5.9, 0.0), pos(al, 0, 5.7, 0.0), al, al, 34);
+    const kL = ease(t, 69.55, 69.85), kR = ease(t, 69.65, 69.95), tira = ease(t, 70.02, 70.28);
     const esq = gesto({ ...SOLTO_O, ...ikG(-1, 214, 540) }, kL), dir = gesto({ ...SOLTO_O, ...ikG(1, 336, 512) }, kR);
-    P_('farao', FA[0], FA[1], { e: 'alegre', look: 0.5, armL: esq.armL, bendL: esq.bendL, armR: dir.armR, bendR: dir.bendR, segura: true });
-    P_('jose', JO[0], JO[1], { e: 'serenoN', look: -0.5 });
+    P_('farao', FA_I[0], FA_I[1], { e: 'alegre', look: 0.5, armL: esq.armL, bendL: esq.bendL, armR: dir.armR, bendR: dir.bendR, segura: true });
+    P_('jose', JOSE_F[0], JOSE_F[1], { e: 'serenoN', look: -0.5 });
     const ML = maoW('farao', -1), MR = maoW('farao', 1), Pa = frente(ML.clone().lerp(MR, tira), 0.02);
     ANEL.visible = true; ANEL.position.copy(Pa); ANEL.quaternion.copy(cam.quaternion); ANEL.updateMatrixWorld();
-    for (let q = 0; q < 2; q++) glow(Pa.x, Pa.y + 0.01, Pa.z + 0.01, 0.12 + 0.06 * q, 0.35 * ease(t, 70.2, 70.5));
+    for (let q = 0; q < 2; q++) glow(Pa.x, Pa.y + 0.01, Pa.z + 0.01, 0.12 + 0.06 * q, 0.35 * ease(t, 70.0, 70.3));
     if (tira < 0.05 || tira > 0.95) segura('anel', 'farao', tira > 0.5 ? 1 : -1, Pa, '#f2c230');
   } else if (t < 71.65) {
-    // ——— 22b · "coloca nele": INSERT das mãos (nenhum rosto no quadro); a mão do faraó leva o anel até a palma de José (em concha) e ele pousa em "nele" (71,20) ———
+    // ——— 22b · "anel, coloca nele": INSERT DESENHADO (regra 127), aberto NA palavra "anel" (70,36): os dedos do faraó seguram o anel em TODO quadro até ele
+    //      pousar na palma aberta de José em "nele" (71,20); depois a mão se abre e sai ———
     _cena = '22b nele'; _foco = []; _alt = 0; _fora = false; _insert = true;
     am('paco');
-    const FA = [-0.32, -1.85], JO = [0.42, -1.75], al = [0.06, 0.92, -1.8];
-    camMove(t, 70.62, 71.65, pos(al, 0, 1.0, 0.02), pos(al, 0, 0.95, 0.02), al, al, 32);
-    P_('jose', JO[0], JO[1], { e: 'serenoN', ...ikG(-1, 170, 530), concha: 'e' });   // a mão esquerda de José, aberta para cima, estendida para o faraó (já antes: regra 97)
-    const destino = frente(poseCartao('jose', 160, 518), 0.05);
-    const kA = ease(t, 70.66, 71.18), kV = ease(t, 71.3, 71.6);
-    P_('farao', FA[0], FA[1], { e: 'alegre', ...ikG(-1, 214, 540) });
-    const M0 = frente(poseCartao('farao', 440, 530), 0.02).lerp(destino, 0.45), alvoM = destino.clone().add(V3(0, 0.03, 0)), Mw = kV > 0 ? alvoM.clone().lerp(M0, kV) : M0.clone().lerp(alvoM, kA);
-    { const [u, v] = uvVis('farao', Mw); P_('farao', FA[0], FA[1], { e: 'alegre', look: 0.5, ...ikG(-1, 214, 540), ...ikG(1, u, v), segura: kA < 1 }); }
-    if (kA >= 1) { _pose.jose.segura = true; }
-    const Pa = kA < 1 ? Mw.clone().add(V3(0, -0.012, 0.02)) : destino.clone().add(V3(0, 0.012, 0.02));
-    ANEL.visible = true; ANEL.position.copy(Pa); ANEL.quaternion.copy(cam.quaternion); ANEL.rotateX(-0.9); ANEL.updateMatrixWorld();
-    for (let q = 0; q < 2; q++) glow(Pa.x, Pa.y + 0.01, Pa.z + 0.02, 0.07 + 0.04 * q, 0.3);
-    _dar = { nome: 'anel', obj: ANEL, destino: destino.clone().add(V3(0, 0.012, 0.02)), palavra: 71.20, desde: 70.7, dono: kA < 1 ? 'farao' : 'jose', recebe: 'jose' };
-    _obj = ['anel', [ANEL]]; _objMin = 0.05;
+    const al = [(FA_I[0] + JOSE_F[0]) / 2, 1.0, -1.8];
+    camAt(pos(al, 0, 2.0, 0.1), al, 34);
+    insertAnel(t);
   } else if (t < 72.98) {
-    // ——— 23 · "veste linho fino": dois servos erguem um LENÇOL de linho na frente de José (do peito aos joelhos; o rosto à vista) e o baixam: ele já está
+    // ——— 23 · "veste linho fino": dois servos erguem um LENÇOL de linho na frente de José (do peito aos pés; o rosto à vista) e o baixam: ele já está
     //      de LINHO FINO branco com barra dourada (a troca acontece atrás do pano: sem nudez) ———
     const J = t < 72.2 ? 'jose' : 'joseL';
     _cena = '23 linho'; _foco = [J]; _alt = 0.25; _fora = false;
     am('paco');
-    const JO = [0.42, -1.75], al = [0.42, 1.12, -1.75];
+    const JO = JOSE_F, al = [JO[0], 1.12, JO[1]];
     camMove(t, 71.65, 72.98, pos(al, 0, 9.4, 0.12), pos(al, 0, 9.1, 0.12), al, al, 34);
     const sobe = ease(t, 71.7, 72.0) * (1 - ease(t, 72.4, 72.75)), topo = lerp(0.95, 1.16, sobe), sy = lerp(0.42, 1, sobe);   // embaixo o pano fica FRANZIDO (recolhido nas mãos); erguido, cobre do peito aos pés
     P_(J, JO[0], JO[1], { e: 'alegre', look: 0 });
@@ -1691,43 +1728,40 @@ function renderB(t, getL, setL, Hh) {
     P_('s2', JO[0] + 0.98, JO[1] + 0.32, { e: 'serenoN', look: -0.4, ...SOLTO_O, ...ikFora(-1, ...uvVis('s2', pg[1])), segura: true });
     segura('lençol', 's1', 1, pg[0], '#fbf8ee'); segura('lençol', 's2', -1, pg[1], '#fbf8ee');
   } else if (t < 74.22) {
-    // ——— 24 · "dá colar de ouro": o faraó estende o COLAR (as duas mãos nas pontas) e José o recebe nas mãos; José o leva ao pescoço e ele fica no peito
-    //      (o desenho do colar do cartão tem o MESMO tamanho e forma: regra 43) ———
+    // ——— 24 · "dá colar de ouro": o faraó estende o COLAR e José o recebe nas mãos em concha; José o leva ao pescoço (o desenho do colar do cartão tem o MESMO tamanho: regra 43) ———
     _cena = '24 colar'; _fora = false;
     am('paco');
-    const FA = [-0.3, -1.85], JO = [0.32, -1.75], al = [0.0, 1.22, -1.8];
+    const FA = [JOSE_F[0] - 0.62, -1.85], JO = JOSE_F, al = [(FA[0] + JO[0]) / 2, 1.22, -1.8];
     camMove(t, 72.98, 74.22, pos(al, 10, 5.9, 0.05), pos(al, 8, 5.6, 0.05), al, al, 34);
-    const kD = ease(t, 73.0, 73.45), kE = ease(t, 73.47, 73.62), kS = ease(t, 73.62, 73.86), J = t < 73.88 ? 'joseL' : 'joseG';
+    const kD = ease(t, 73.0, 73.45), kS = ease(t, 73.62, 73.86), J = t < 73.88 ? 'joseL' : 'joseG';
     _foco = ['farao', J]; _alt = 0.40;
     P_(J, JO[0], JO[1], { e: 'alegre', look: -0.4 }); P_('farao', FA[0], FA[1], { e: 'alegre', look: 0.45 });
-    // o faraó segura o colar PELO MEIO da borda de cima, com a mão direita (uma mão só: nada de braços cruzando a linha do meio); José o recebe nas mãos em concha
-    const PEGA_M = [130, 30], Cf = frente(poseCartao('farao', 430, 590), 0.16), Cj = frente(poseCartao(J, 300, 482), 0.14), Cn = frente(poseCartao(J, 300, 477), 0.012);   // Cn: o centro do colar desenhado (u 300, v 477)
+    const PEGA_M = [130, 30], Cf = frente(poseCartao('farao', 430, 590), 0.16), Cj = frente(poseCartao(J, 300, 482), 0.14), Cn = frente(poseCartao(J, 300, 477), 0.012);
     const C = kS > 0 ? Cj.clone().lerp(Cn, kS) : Cf.clone().lerp(Cj, kD);
     if (J === 'joseL') ancora(COLAR, 130, 85, C, L);
-    const pg = COLAR_PEGA.map(q => ptAdereco(COLAR, ...q)), pm = ptAdereco(COLAR, ...PEGA_M);
+    const pm = ptAdereco(COLAR, ...PEGA_M);
     const [fu, fv] = uvVis('farao', pm), naMao = { ...SOLTO_O, ...ikFora(1, fu, fv) };
     const U0 = V3(0, 1, 0).applyQuaternion(cam.quaternion), pmF = Cj.clone().addScaledVector(U0, 0.11), [fu2, fv2] = uvVis('farao', pmF), solta = { ...SOLTO_O, ...ikFora(1, fu2, fv2) };
-    const fa = kD < 1 ? naMao : solta;   // depois de entregar, a mão fica onde soltou o colar
-    P_('farao', FA[0], FA[1], { e: 'alegre', look: 0.45, ...fa, segura: kD < 1 });
-    const maoF = (sd, Wp) => { const [u, v] = uvVis(J, Wp); return ikFora(sd, u, v); };   // cotovelo para FORA e para BAIXO (nada de ombro em T: regra 132)
-        const mR = (sd, Wp) => { const [u, v] = uvVis(J, Wp); return ikRamo(sd, u, v, ramoDe(CONCHA_P, sd)); }, sob = [ptAdereco(COLAR, 73, 140), ptAdereco(COLAR, 187, 140)];
-    const jo = J === 'joseG' ? conchaDe(SOLTO_O, 1 - lin(t, 73.92, 0.25), CONCHA_P) : kD >= 1 ? { ...SOLTO_O, ...mR(-1, sob[0]), ...mR(1, sob[1]), concha: true } : conchaDe(SOLTO_O, lin(t, 72.98, 0.12), CONCHA_P);   // as mãos em concha POR BAIXO do colar o erguem até o pescoço
+    P_('farao', FA[0], FA[1], { e: 'alegre', look: 0.45, ...(kD < 1 ? naMao : solta), segura: kD < 1 });
+    const mR = (sd, Wp) => { const [u, v] = uvVis(J, Wp); return ikRamo(sd, u, v, ramoDe(CONCHA_P, sd)); }, sob = [ptAdereco(COLAR, 73, 140), ptAdereco(COLAR, 187, 140)];
+    const jo = J === 'joseG' ? conchaDe(SOLTO_O, 1 - lin(t, 73.92, 0.25), CONCHA_P) : kD >= 1 ? { ...SOLTO_O, ...mR(-1, sob[0]), ...mR(1, sob[1]), concha: true } : conchaDe(SOLTO_O, lin(t, 72.98, 0.12), CONCHA_P);
     P_(J, JO[0], JO[1], { e: 'alegre', look: kS > 0 ? 0 : -0.4, queixo: 0.25 * kS, ...jo, segura: kD >= 1 });
     if (J === 'joseL') { if (kD < 1) segura('colar', 'farao', 1, pm, '#f2c230'); else { segura('colar', J, -1, sob[0], '#f2c230'); segura('colar', J, 1, sob[1], '#f2c230'); } }
     _dar = J === 'joseL' && kS <= 0 ? { nome: 'colar', obj: COLAR.m, destino: Cj, palavra: 73.45, desde: 73.0, dono: kD < 1 ? 'farao' : J, recebe: J, alt: () => altObj([COLAR.m]) } : null;
   } else if (t < 78.25) {
-    // ——— 25 · "e coloca o José praticamente como governador, só abaixo do trono": o faraó no alto, diante do trono, apresenta José (de linho e colar) no degrau
-    //      de baixo; a corte se curva em "governador" (75,95); a câmera sobe até o trono em "só abaixo do trono" ———
+    // ——— 25 · "e coloca o José praticamente como governador, só abaixo do trono": o faraó SOBE de volta ao trono (dois degraus) e José sobe ao degrau de baixo;
+    //      o faraó o apresenta com a palma para cima; a corte se curva em "governador" (75,95); a câmera sobe até o trono em "só abaixo do trono" ———
     _cena = '25 governador'; _foco = ['joseG', 'farao']; _alt = 0.22; _fora = false;
     am('paco');
-    const JG = [0.78, ESTR.z1 + 0.85, ESTR.h1], al0 = [0.3, 1.15, -2.0], al1 = [0.3, 1.55, -2.6];
-    camMove(t, 74.22, 78.25, [0.4, 4.9, 3.0], [0.4, 5.1, 2.5], al0, al1, 38);
-    farao({ e: 'alegre', look: 0.5, ...gesto(TU_D, ease(t, 74.35, 74.75) * (1 - ease(t, 76.6, 77.0))) });
-    P_('joseG', JG[0], JG[1], { e: 'alegre', look: 0, ...SOLTO_O }, JG[2]);
+    const al0 = [0.3, 1.15, -2.0], al1 = [0.3, 1.55, -2.6];
+    camMove(t, 74.22, 78.25, [0.55, 4.9, 3.0], [0.45, 5.1, 2.5], [0.45, 1.15, -2.0], al1, 38);
+    const q = posFarao(t, 74.3, 75.5, true), kJ = clamp((t - 74.6) / 0.8), jx = lerp(JOSE_F[0], 0.78, kJ), jz = lerp(JOSE_F[1], ESTR.z1 + 0.85, kJ);
+    P_('farao', q[0], q[1], { e: 'alegre', look: 0.5, ...gesto(TU_R, ease(t, 75.5, 75.85) * (1 - ease(t, 76.6, 77.0))), ...(t > 74.3 && t < 75.5 ? passo(t, 6.5, 0) : {}) }, q[2]);
+    P_('joseG', jx, jz, { e: 'alegre', look: 0, ...SOLTO_O, ...(kJ > 0 && kJ < 1 ? passo(t, 6.5, 0.4) : {}) }, degrau(jz));
     const curva = ease(t, 75.75, 76.15) * (1 - ease(t, 77.3, 77.7));
     magos({}, { e: 'serenoN', aceno: 24 * curva, lean: 7 * curva });
   } else if (t < 80.50) {
-    // ——— 26 · "e aí, quando a fome chega de verdade": a terra SECA e rachada, plantas murchas; o povo, triste, com as tigelas VAZIAS no chão; uma rajada de poeira baixa ———
+    // ——— 26 · "e aí, quando a fome chega de verdade": a terra SECA em placas rachadas, plantas murchas; o povo, triste, com as tigelas VAZIAS; poeira baixa ———
     _cena = '26 fome'; _foco = ['c2', 'c4']; _alt = 0.25; _fora = true;
     am('seco');
     const al = [FX + 0.1, 1.0, -0.3];
@@ -1737,50 +1771,59 @@ function renderB(t, getL, setL, Hh) {
     _fome = ['c1', 'c2', 'c4', 'c6'];
     for (let i = 0; i < 8; i++) { const a = t - 79.2 - i * 0.05; if (a > 0 && a < 1.2) fumo(FX - 2.2 + a * 3.6 + i * 0.12, 0.1 + 0.04 * (i % 3), -1.6 - (i % 2) * 0.3, 0.5 + 0.1 * i, 0.45 * Math.sin(Math.PI * a / 1.2), '#e2c89a'); }
   } else if (t < 83.50) {
-    // ——— 27 · "o Egito não quebra porque os armazéns estão cheios": o SILO EM CORTE; o grão cai de cima (de fora do quadro) e o nível SOBE até a boca em "cheios" (82,80);
-    //      dois do povo olham e se alegram ———
-    _cena = '27 cheios'; _foco = ['c1', 'c4']; _alt = 0.25; _fora = true;
+    // ——— 27 · "o Egito não quebra porque os armazéns estão cheios": o SILO EM CORTE; o servo, na plataforma, despeja um saco na CALHA e o grão escorre para dentro;
+    //      o nível SOBE até a boca em "cheios" (82,80); dois do povo olham e se alegram ———
+    _cena = '27 cheios'; _foco = ['c1', 'c4']; _alt = 0.22; _fora = true; PLAT_G.visible = true;
     am('egito');
-    const al = [SILO.x - 0.3, 1.25, SILO.z + 0.6];
-    camAt(pos(al, 4, 9.6, 0.3), al, 36);
+    const al = [GX + 0.15, 1.6, SILO.z + 0.6];
+    camAt(pos(al, 4, 11.0, 0.3), al, 36);
     const k = lerp(0.12, 1, ease(t, 80.75, 82.8)); grao(k);
-    for (let i = 0; i < GRAOS.length; i++) { const m = GRAOS[i], ph = (t * 1.3 + i / GRAOS.length) % 1, y = lerp(4.6, 0.3 + (SILO.h - 0.35) * k, ph);
-      m.visible = t < 82.9 && y > 0.25 + (SILO.h - 0.35) * k; m.position.set(SILO.x + 0.25 * Math.sin(i * 2.7), y, SILO.z + 0.1 + 0.2 * Math.cos(i * 1.9)); }
-    const LG = { c1: [SILO.x - 1.15, SILO.z + 1.7], c4: [SILO.x + 0.75, SILO.z + 1.8] };
-    grupo(LG, { luz: L, p: { c1: { ...troca(t, 81.2, 'perplexo', 'alegre'), look: 0.5 }, c4: { ...troca(t, 81.25, 'perplexo', 'alegre'), look: -0.5 } } });
-    const top0 = V3(SILO.x, 0.3, SILO.z), top = V3(SILO.x, 0.15 + (SILO.h - 0.35) * k, SILO.z);
-    _transf = { nome: 'grão no silo', objs: [GRAO], P0: V3(SILO.x, 0.15 + (SILO.h - 0.35) * 0.12, SILO.z), P: top, naPalavra: t > 82.8, fim: t > 83.2 };
+    const LG = { c1: [GX - 0.9, SILO.z + 2.1], c4: [GX - 0.15, SILO.z + 2.3] };
+    grupo(LG, { luz: L, p: { c1: { ...troca(t, 81.2, 'perplexo', 'alegre'), look: 0.6 }, c4: { ...troca(t, 81.25, 'perplexo', 'alegre'), look: 0.6 } } });
+    // o servo em cima da plataforma segura o saco inclinado (a boca para a calha) com as duas mãos dos lados
+    P_('s1', PLAT.x, PLAT.z + 0.15, { e: 'serenoN', look: 0.5 }, PLAT.h);
+    const sb = sacoBaixo('s1', SACO_DAR, L, 0, 0), pg = sb.pegas, boca = ptAdereco(SACO_DAR, 110, 40);   // o saco inclinado: a boca vira para a calha
+    P_('s1', PLAT.x, PLAT.z + 0.15, { e: 'serenoN', look: 0.5, ...sb.arms, segura: true }, PLAT.h);
+    segura('saco', 's1', -1, pg[0], '#c8a874'); segura('saco', 's1', 1, pg[1], '#c8a874');
+    // o fio de grão: da boca do saco à calha, pela calha e da ponta da calha até o grão
+    const nivel = 0.15 + (SILO.h - 0.35) * k, caminho = [boca, CALHA.a, CALHA.b, V3(CALHA.b.x, nivel + 0.05, CALHA.b.z)];
+    const comp = [0, ...caminho.slice(1).map((P, i) => P.distanceTo(caminho[i]))].map((s => d => s += d)(0)), tot = comp[comp.length - 1];
+    GRAOS.forEach((m, i) => { const s = ((t * 1.6 + i / GRAOS.length) % 1) * tot; let j = 1; while (j < comp.length - 1 && comp[j] < s) j++;
+      const P = caminho[j - 1].clone().lerp(caminho[j], (s - comp[j - 1]) / Math.max(1e-6, comp[j] - comp[j - 1])); m.visible = t < 82.95; m.position.set(P.x + 0.03 * Math.sin(i * 2.7), P.y + 0.03, P.z + 0.03 * Math.cos(i * 1.9)); });
+    _transf = { nome: 'grão no silo', objs: [GRAO], P0: V3(SILO.x, 0.15 + (SILO.h - 0.35) * 0.12, SILO.z), P: V3(SILO.x, nivel, SILO.z), naPalavra: t > 82.8, fim: t > 83.2 };
   } else if (t < 86.45) {
-    // ——— 28 · "e gente de todo lugar vem comprar comida dele": José (de colar) na porta do celeiro entrega um SACO a um estrangeiro (de turbante), que o recebe
-    //      nas mãos em "comida" (85,36); atrás, a fila de gente de roupas diferentes ———
-    _cena = '28 compram'; _foco = ['joseG', 'c5']; _alt = 0.25; _fora = true;
+    // ——— 28 · "e gente de todo lugar vem comprar comida dele": José (de colar) junto da sua MESA de sacos, na porta do celeiro, entrega um saco a um estrangeiro
+    //      que o recebe no PEITO em "comida" (85,36); atrás dele a FILA de estrangeiros de roupas diferentes avança até a mesa ———
+    _cena = '28 compram'; _foco = ['joseG', 'c5']; _alt = 0.25; _fora = true; MESA_G.visible = true;
     am('egito');
-    const J = [GX - 2.45, -2.05], Cc = [GX - 1.8, -1.8], al = [GX - 1.95, 1.1, -2.2];
-    camMove(t, 83.50, 86.45, pos(al, 0, 6.6, 0.55), pos(al, 0, 6.2, 0.5), al, al, 34);
-    const FILA = { c1: [GX - 1.05, -2.6], c3: [GX - 0.6, -3.35], c6: [GX - 0.15, -4.1], c2: [GX + 0.3, -4.85], c4: [GX + 0.75, -5.6] };   // a fila sobe em diagonal para o fundo
-    grupo(FILA, { luz: L, base: { e: 'serenoN', look: -0.5 } });
+    const J = [GX - 0.6, 1.3], Cc = [GX + 0.05, 1.45], al = [GX + 0.45, 1.2, 0.3];
+    camMove(t, 83.50, 86.45, pos(al, 0, 10.6, 2.0), pos(al, 0, 10.2, 1.9), al, al, 36);
+    const anda = clamp((t - 83.6) / 1.0), FILA = {}; FILA_P.forEach(([k, x, z]) => FILA[k] = [GX + x, z + 0.6 * anda]);
+    grupo(FILA, { luz: L, base: { e: 'serenoN', look: -0.5 }, p: Object.fromEntries(FILA_P.map(([k], i) => [k, { e: 'serenoN', look: -0.5, ...(anda > 0 && anda < 1 ? passo(t, 6.5, i) : {}) }])) });
+    _grupo = { nome: 'gente de todo lugar', ks: ['c5', ...FILA_P.map(q => q[0])], n: 6 };
+    for (let i = 0; i < 2; i++) poeAdereco(SACOS[i], V3(MESA.x - 0.2 + 0.4 * i, MESA.h + 0.235, MESA.z), L);
     P_('joseG', J[0], J[1], { e: 'alegre', look: 0.4 }); P_('c5', Cc[0], Cc[1], { e: 'serenoN', look: -0.4 });
-    // José segura o saco PELA BOCA amarrada, com a mão direita; o comprador o recebe nas mãos em concha (regra 32) e depois o abraça pelos lados
-    const kV = ease(t, 84.6, 85.36), kL = ease(t, 85.42, 85.6), ALT_S = (228 - 40) * 0.0019;
-    const N0 = frente(poseCartao('joseG', 455, 548), 0.14), N1 = frente(poseCartao('c5', 300, 540), 0.14).add(V3(0, ALT_S, 0)), N = N0.clone().lerp(N1, kV);
-    ancora(SACO_DAR, 110, 40, N, L); const boca = ptAdereco(SACO_DAR, 110, 40), lados = [ptAdereco(SACO_DAR, 40, 150), ptAdereco(SACO_DAR, 180, 150)];
-    const [ju, jv] = uvVis('joseG', boca), naBoca = { ...SOLTO_O, ...ikFora(1, ju, jv) };
-    const [ru, rv] = uvVis('joseG', N1), maosJ = kV < 1 ? naBoca : { ...SOLTO_O, ...ikFora(1, ru, rv) };   // depois de entregar, a mão fica aberta onde soltou
-    const mC = (sd, Wp) => { const [u, v] = uvVis('c5', Wp); return ikFora(sd, u, v); }, abraca = { ...SOLTO_O, ...mC(-1, lados[0]), ...mC(1, lados[1]) };
-    const maosC = kL > 0 ? reta(CONCHA_P, abraca, kL) : conchaDe(SOLTO_O, lin(t, 84.25, 0.2), CONCHA_P);
+    // José segura o saco PELA BOCA amarrada (mão direita); o comprador o recebe no PEITO (v ≈ 505), as duas mãos nos lados; José recolhe o braço pela FRENTE
+    const kV = ease(t, 84.6, 85.36), kR = ease(t, 85.45, 85.85);
+    const C0 = frente(poseCartao('joseG', 455, 610), 0.14), C1 = frente(poseCartao('c5', 300, 612), 0.14), C = C0.clone().lerp(C1, kV);
+    poeAdereco(SACO_DAR, C, L); const boca = ptAdereco(SACO_DAR, 110, 40), lados = [ptAdereco(SACO_DAR, 26, 196), ptAdereco(SACO_DAR, 194, 196)];
+    const [ju, jv] = uvVis('joseG', boca), naBoca = { ...SOLTO_O, ...ikBaixo(1, ju, jv) };
+    const maosJ = kV < 1 ? naBoca : angMix(naBoca, SOLTO_O, kR);
+    const mC = (sd, Wp) => { const [u, v] = uvVis('c5', Wp); return ikRamo(sd, u, v, ramoDe(SOLTO_O, sd)); }, nosLados = { ...SOLTO_O, ...mC(-1, lados[0]), ...mC(1, lados[1]) };
+    const maosC = nosLados;
     P_('joseG', J[0], J[1], { e: 'alegre', look: 0.4, ...maosJ, segura: kV < 1 });
-    P_('c5', Cc[0], Cc[1], { ...troca(t, 85.75, 'serenoN', 'alegre'), look: -0.4, ...maosC, segura: kV >= 1 });
-    if (kV < 1) segura('saco', 'joseG', 1, boca, '#c8a874'); else { const b0 = ptAdereco(SACO_DAR, 50, 225), b1 = ptAdereco(SACO_DAR, 170, 225); segura('saco', 'c5', -1, b0.lerp(lados[0], kL), '#c8a874'); segura('saco', 'c5', 1, b1.lerp(lados[1], kL), '#c8a874'); }
-    _dar = kV < 1 || t < 85.5 ? { nome: 'saco', obj: SACO_DAR.m, destino: N1.clone().add(SACO_DAR.m.position.clone().sub(boca)), palavra: 85.36, desde: 84.6, dono: kV < 1 ? 'joseG' : 'c5', recebe: 'c5', alt: () => altObj([SACO_DAR.m]) } : null;
+    P_('c5', Cc[0], Cc[1], { ...troca(t, 85.75, 'serenoN', 'alegre'), look: -0.4, ...(kV <= 0.75 ? angMix(SOLTO_O, nosLados, ease(t, 84.7, 85.0)) : maosC), concha: kV > 0.3 ? true : undefined, segura: kV >= 1 });   // as palmas para cima, uma de cada lado do saco (regra 32)
+    if (kV < 1) segura('saco', 'joseG', 1, boca, '#c8a874'); if (kV > 0.75) { segura('saco', 'c5', -1, lados[0], '#c8a874'); segura('saco', 'c5', 1, lados[1], '#c8a874'); }
+    _dar = t < 85.5 ? { nome: 'saco', obj: SACO_DAR.m, destino: C1, palavra: 85.36, desde: 84.6, dono: kV < 1 ? 'joseG' : 'c5', recebe: 'c5', alt: () => altObj([SACO_DAR.m]) } : null;
   } else {
-    // ——— 29 · "e fica aquela sensação estranha de que uma noite de sonho pode virar o destino de um país inteiro": José e o faraó diante dos celeiros cheios,
-    //      no fim da tarde; a luz esfria para o crepúsculo e a câmera sobe e recua até mostrar o país (celeiros, cidade, pirâmides) ———
-    _cena = '29 pais'; _foco = t < 88.8 ? ['joseG', 'farao'] : []; _alt = t < 88.8 ? 0.24 : 0; _fora = true;
-    am('tarde', 'crepusculo', ease(t, 88.6, 92.4));
-    const al0 = [GX + 0.1, 1.15, 1.4], al1 = [GX + 0.1, 1.6, -4.0];
-    camMove(t, 86.45, 92.6, [GX + 0.2, 1.6, 7.6], [GX + 0.3, 7.5, 16.5], al0, al1, 36, 40);
-    P_('farao', GX - 0.38, 1.4, { e: 'alegre', look: 0.4 });
-    P_('joseG', GX + 0.45, 1.35, { e: 'alegre', look: -0.4 });
+    // ——— 29 · "e fica aquela sensação estranha de que uma noite de sonho pode virar o destino de um país inteiro": José e o faraó, em plano MÉDIO, diante dos
+    //      celeiros cheios e das pirâmides inteiras ao fundo; a luz do fim da tarde esfria devagar ———
+    _cena = '29 pais'; _foco = ['joseG', 'farao']; _alt = 0.30; _fora = true; MESA_G.visible = true;
+    am('egito'); { const k = ease(t, 88.6, 92.4); key.color.lerp(new THREE.Color('#ffb070'), 0.6 * k); hemi.color.lerp(new THREE.Color('#ffd8b8'), 0.4 * k); key.intensity *= 1 - 0.12 * k; }   // [084 revisão] o céu azul de sempre; só a LUZ esquenta (nada de faixa vermelha)
+    const al = [GX + 0.05, 1.45, 2.6];
+    camMove(t, 86.45, 93.28, pos(al, 0, 6.4, 0.15), pos(al, 0, 6.0, 0.15), al, al, 34);
+    P_('farao', GX - 0.38, 2.6, { e: 'alegre', look: 0.4 });
+    P_('joseG', GX + 0.45, 2.55, { e: 'alegre', look: -0.4 });
   }
 }
 
@@ -1790,31 +1833,106 @@ const LIVRE_BAIXO = { ...ikG(-1, 222, 540), ...ikG(1, 378, 540), concha: true };
 const ABRE_P = { ...ikG(-1, 95, 548), ...ikG(1, 505, 548), concha: true };   // "a lei toda": os dois braços abertos, palmas para cima
 const PALMAS_F = { ...SOLTO_O, ...ikG(-1, 228, 545), ...ikG(1, 372, 545), concha: true };
 const CONCHA_P = { ...ikG(-1, 243, 548), ...ikG(1, 357, 548), concha: true };   // "numa frase só": as mãos em concha à frente do peito, cada uma do SEU lado (regra 85)
-const CEU_D = { ...SOLTO_O, ...ikG(1, 452, 522), concha: 'd' };   // [084] "não depende de mim": a palma direita aberta PARA CIMA, à altura do peito (o rosto é que sobe)
+const CEU_D = { ...SOLTO_O, ...ikFora(1, 600, 505), concha: 'd' };   // [084 revisão] a palma para cima com o braço ESTENDIDO (cotovelo abaixo do ombro)   // [084] "não depende de mim": a palma direita aberta PARA CIMA, à altura do peito (o rosto é que sobe)
 const PEITO_C = { ...SOLTO_O, ...ikG(1, 346, 505) };   // [084] o copeiro: a mão direita no peito (longe da mão do cálice: regra 77)
 const TU_E2 = { ...SOLTO_O, ...ikFora(-1, 112, 540), concha: 'e' };   // [084] a palma para o padeiro (menos estendida: as mãos não se tocam, regra 121)
 const correG = (t, f = 9) => { const s = Math.sin(t * f); return { armL: 0.3 + 0.35 * s, bendL: -0.15, armR: 0.3 - 0.35 * s, bendR: -0.15, walk: t * f, bob: -Math.abs(Math.sin(t * f)) * 0.02, lean: 8 }; };   // [084] correr: os braços balançam dobrados, cada um do SEU lado
 const PESCOCO = { ...ikFora(-1, 200, 420), ...ikFora(1, 400, 420) };   // [084] as mãos nas pontas do colar, junto do pescoço
-const ABRE_J = { ...ikG(-1, 140, 548), ...ikG(1, 460, 548), concha: true };   // [084] "liga os pontos": as duas mãos abertas, palmas para cima
+// [084 revisão · regras 58/75/132] TU_R/TU_L: o braço ESTENDIDO à altura do peito, cotovelo abaixo do ombro, palma para cima (o TU_D antigo era braço em T com o antebraço caído)
+const TU_D_T = { ...ikFora(1, 500, 575) };   // (só para o teste: o braço em T antigo)
+const TU_R = { ...SOLTO_O, ...ikFora(1, 615, 525), concha: 'd' }, TU_L = { ...SOLTO_O, ...ikFora(-1, -15, 525), concha: 'e' };
+const ABRE_J = { ...ikFora(-1, 130, 545), ...ikFora(1, 470, 545), concha: true };   // [084] "liga os pontos": as duas mãos abertas, palmas para cima
 // as vacas da VISÃO (campo x = 260, atrás das espigas): 4 na fileira da frente, 3 atrás — [x, z, ry]
-const VIS_G = [[-1.55, -3.4, -1.0], [0.0, -3.6, -2.1], [1.55, -3.4, -1.0], [-0.85, -6.7, -2.1], [0.85, -6.7, -1.0], [-1.6, -10.8, -2.0], [1.6, -10.8, -1.1]];
+const VIS_G = [[-1.4, -3.4, -1.0], [0.0, -3.6, -2.1], [1.4, -3.4, -1.0], [-0.8, -6.7, -2.1], [0.8, -6.7, -1.0], [-1.3, -10.8, -2.0], [1.3, -10.8, -1.1]];
+
+
+// [084 revisão · regras 4/82/133] o SACO carregado BAIXO, à frente do corpo, com os braços quase retos e os COTOVELOS COLADOS (as mãos nos lados de baixo do saco)
+function sacoBaixo(k, A, luzc, rot = 0, du = 0) { poeAdereco(A, frente(poseCartao(k, 300 + du, 612), 0.14), luzc, '', rot); const pg = [ptAdereco(A, 26, 196), ptAdereco(A, 194, 196)];
+  const m = (sd, Wp) => { const [u, v] = uvVis(k, Wp); return ikRamo(sd, u, v, ramoDe(SOLTO_O, sd)); }; return { arms: { ...SOLTO_O, ...m(-1, pg[0]), ...m(1, pg[1]) }, pegas: pg }; }
+const TU_C = { ...SOLTO_O, ...ikFora(1, 470, 545), concha: 'd' }, CEU_C = { ...SOLTO_O, ...ikFora(1, 462, 522), concha: 'd' };
+// o ramo do cotovelo MAIS BAIXO (nunca o cotovelo na altura do ombro: regra 132)
+const ikBaixo = (sd, u, v) => { const r = [1, -1].map(s => ikRamo(sd, u, v, s)), c = r.map(x => bracoPos({ ...SOLTO_O, ...x }, sd).cot[1]); return c[0] >= c[1] ? r[0] : r[1]; };   // [084 revisão] no CLOSE (16) a palma aberta mais junto do corpo (nada de mão cortada pela borda)
+// ═════════ [084 revisão] o faraó DESCE do estrado (21) e SOBE de volta (25) andando: dois degraus (y suave na beira de cada nível) ═════════
+const FA_I = [JOSE_F[0] - 0.75, -1.85];   // onde ele para, no chão, ao lado de José (a entrega do anel, do linho e do colar)
+const degrau = z => 0.24 * sm((-3.7 - z) / 0.14 + 0.5) + 0.24 * sm((-2.0 - z) / 0.14 + 0.5);
+function posFarao(t, a, b, sobe) { let k = clamp((t - a) / (b - a)); if (sobe) k = 1 - k;
+  const x = lerp(FARAO_T[0], FA_I[0], k), z = lerp(FARAO_T[1], FA_I[1], k); return [x, z, degrau(z)]; }
+// ═════════ [084 revisão · regra 127] o INSERT DESENHADO do anel: um quadro inteiro desenhado (fundo do palácio desfocado), preso à câmera; a mão do faraó (manga branca,
+//   punho dourado) SEGURA o anel entre o polegar e o indicador em todo quadro até ele pousar na palma aberta de José (manga parda) em "nele" (71,20) ═════════
+const INS_PX = 2 * 0.5 * Math.tan(17 * Math.PI / 180) / 1920;
+const R_ANEL = { r0: [300, 700], r1: [600, 1060], r2: [612, 1150] };
+function anelEm(t) { const k1 = ease(t, 70.4, 71.0), k2 = ease(t, 71.0, 71.2); const [a, b, c] = [R_ANEL.r0, R_ANEL.r1, R_ANEL.r2];
+  return k2 > 0 ? [lerp(b[0], c[0], k2), lerp(b[1], c[1], k2)] : [lerp(a[0], b[0], k1), lerp(a[1], b[1], k1)]; }
+function desenhaIns(g, t) { const W2 = 1080, H2 = 1920, ink = INK;
+  const gr = g.createLinearGradient(0, 0, 0, H2); gr.addColorStop(0, '#e2cfa2'); gr.addColorStop(0.55, '#d2b888'); gr.addColorStop(1, '#a8885a'); g.fillStyle = gr; g.fillRect(0, 0, W2, H2);
+  g.save(); g.filter = 'blur(18px)'; g.fillStyle = 'rgba(58,106,192,.35)'; g.fillRect(0, 420, W2, 60); g.fillStyle = 'rgba(192,64,42,.3)'; g.fillRect(0, 500, W2, 50);
+  g.fillStyle = 'rgba(232,184,48,.45)'; g.fillRect(120, 120, 330, 520); g.fillStyle = 'rgba(58,106,192,.35)'; g.fillRect(190, 200, 190, 300); g.restore();
+  const tubo = (pts, w, cor) => { g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.lineWidth = w + 22; g.strokeStyle = ink; g.stroke(); g.lineWidth = w; g.strokeStyle = cor; g.stroke(); };
+  const bola = (x, y, rx, ry, cor, rot = 0) => { g.beginPath(); g.ellipse(x, y, rx, ry, rot, 0, 7); g.fillStyle = cor; g.fill(); g.lineWidth = 11; g.strokeStyle = ink; g.stroke(); };
+  // a palma de José (da direita, de baixo): antebraço com a manga parda, a mão aberta para cima, os dedos levemente curvados (concha)
+  tubo([[1180, 1900], [880, 1420]], 170, '#c8a878');
+  tubo([[880, 1420], [760, 1300]], 120, '#e2b08a');
+  bola(640, 1235, 175, 88, '#e2b08a', -0.08);
+  for (const [x0, y0, x1, y1] of [[500, 1190, 430, 1135], [520, 1235, 440, 1205], [530, 1280, 450, 1268], [560, 1312, 490, 1318]]) tubo([[x0, y0], [x1, y1]], 46, '#e2b08a');
+  tubo([[700, 1175], [655, 1105]], 50, '#e2b08a');
+  g.strokeStyle = 'rgba(150,90,60,.6)'; g.lineWidth = 6; g.beginPath(); g.moveTo(560, 1250); g.quadraticCurveTo(650, 1215, 740, 1250); g.stroke();
+  // o anel (dourado, com a pedra azul): ~11% da altura do quadro
+  const [rx, ry] = anelEm(t), pousou = t >= 71.2;
+  const anel = () => { g.beginPath(); g.ellipse(rx, ry, 118, 78, -0.15, 0, 7); g.lineWidth = 58; g.strokeStyle = ink; g.stroke(); g.lineWidth = 36; g.strokeStyle = '#f2c230'; g.stroke();
+    g.lineWidth = 8; g.strokeStyle = 'rgba(255,248,200,.9)'; g.beginPath(); g.ellipse(rx, ry, 118, 78, -0.15, 3.6, 4.6); g.stroke();
+    bola(rx + 8, ry - 92, 44, 34, '#3a6ac0'); g.fillStyle = 'rgba(255,255,255,.75)'; g.beginPath(); g.ellipse(rx - 4, ry - 102, 12, 8, -0.4, 0, 7); g.fill(); };
+  // a mão do faraó: até pousar ela acompanha o anel (os dedos na borda de cima); depois se abre e sai para cima e para a esquerda
+  const sai = ease(t, 71.25, 71.6), mx = (pousou ? R_ANEL.r2[0] : rx) - 150 - 520 * sai, my = (pousou ? R_ANEL.r2[1] : ry) - 190 - 380 * sai;
+  if (pousou) anel();
+  tubo([[-120, my - 420], [mx - 40, my - 30]], 170, '#f6f2e6');
+  g.save(); g.beginPath(); g.ellipse(mx - 40, my - 30, 98, 60, 0.9, 0, 7); g.fillStyle = '#e8b830'; g.fill(); g.lineWidth = 11; g.strokeStyle = ink; g.stroke(); g.restore();   // o punho dourado
+  bola(mx + 40, my + 40, 112, 92, '#c8905e', 0.6);
+  if (!pousou) anel();
+  const aberto = pousou ? 1 : 0;
+  tubo([[mx + 95, my + 20], [mx + 150 + 40 * aberto, my + 105 - 60 * aberto]], 46, '#c8905e');   // o indicador (por cima do anel)
+  tubo([[mx + 60, my + 110], [mx + 150 - 30 * aberto, my + 150 + 40 * aberto]], 50, '#c8905e');   // o polegar (por baixo)
+  if (!pousou) for (let q = 0; q < 3; q++) { const a = t * 3 + q * 2.1; g.fillStyle = 'rgba(255,250,210,.85)'; g.beginPath(); g.arc(rx + 130 * Math.cos(a), ry - 110 + 40 * Math.sin(a), 9, 0, 7); g.fill(); } }
+const INS = mkAdereco(1080, 1920, desenhaIns, INS_PX);
+INS.m.material.depthTest = false; INS.m.material.fog = false; INS.m.renderOrder = 30;
+const ANEL_P = new THREE.Object3D(); scene.add(ANEL_P);
+function insertAnel(t) { const A = INS; A.g.clearRect(0, 0, 1080, 1920); desenhaIns(A.g, t); A.t.needsUpdate = true; A.key = null;
+  A.m.visible = true; A.m.position.copy(cam.position).add(V3(0, 0, -0.5).applyQuaternion(cam.quaternion)); A.m.quaternion.copy(cam.quaternion); A.m.material.color.set('#c2c2c2'); A.m.updateMatrixWorld();   // (brilho casado com o palácio: regra 15)
+  const [rx, ry] = anelEm(t); ANEL_P.position.copy(ptAdereco(A, rx, ry)); ANEL_P.updateMatrixWorld();
+  _dar = { nome: 'anel', obj: ANEL_P, destino: ptAdereco(A, ...R_ANEL.r2), palavra: 71.20, desde: 70.4, dono: null, recebe: null };
+  _obj = ['anel', () => (2 * 78 + 58) / 1920]; _objMin = 0.10; }
+// ═════════ [084 revisão] a PLATAFORMA e a CALHA do silo em corte (27): o servo despeja o saco na calha e o grão escorre para dentro ═════════
+const PLAT = { x: SILO.x - SILO.r - 0.5, z: SILO.z + 0.1, h: 1.6 };
+const PLAT_G = new THREE.Group(); scene.add(PLAT_G);
+const CALHA = { a: V3(PLAT.x + 0.4, 2.3, PLAT.z + 0.2), b: V3(SILO.x - 0.25, 2.05, SILO.z + 0.2) };
+{ add(PLAT_G, new THREE.Mesh(box(0.95, PLAT.h, 0.95), toon('#ffffff', { map: pedraTx })), PLAT.x, PLAT.h / 2, PLAT.z, 0.03);
+  for (let i = 0; i < 5; i++) add(PLAT_G, new THREE.Mesh(box(0.5, 0.06, 0.18), toon('#8a5a34')), PLAT.x - 0.75, 0.3 + i * 0.32, PLAT.z + 0.5, 0.01);   // os degraus de madeira da escada
+  for (const s of [-1, 1]) add(PLAT_G, new THREE.Mesh(box(0.06, PLAT.h + 0.2, 0.06), toon('#7a4a24')), PLAT.x - 0.75 + s * 0.27, (PLAT.h + 0.2) / 2, PLAT.z + 0.5, 0.01);
+  const d = CALHA.b.clone().sub(CALHA.a), L2 = d.length(), m = add(PLAT_G, new THREE.Mesh(box(L2, 0.05, 0.26), toon('#8a5a34')), (CALHA.a.x + CALHA.b.x) / 2, (CALHA.a.y + CALHA.b.y) / 2, CALHA.a.z, 0.012);
+  m.rotation.z = Math.atan2(d.y, d.x);
+  for (const s of [-1, 1]) { const l = add(PLAT_G, new THREE.Mesh(box(L2, 0.12, 0.03), toon('#6a4022')), (CALHA.a.x + CALHA.b.x) / 2, (CALHA.a.y + CALHA.b.y) / 2 + 0.05, CALHA.a.z + s * 0.13, 0.008); l.rotation.z = Math.atan2(d.y, d.x); } }
+// ═════════ [084 revisão] a MESA de José (28/29), ATRÁS dele (nunca entre a câmera e alguém: regra 167), e a FILA de estrangeiros (dois a dois, os de trás nos vãos) ═════════
+const MESA = { x: GX - 1.0, z: 0.45, h: 0.75 };
+const MESA_G = new THREE.Group(); scene.add(MESA_G);
+{ add(MESA_G, new THREE.Mesh(box(1.0, 0.08, 0.6), toon('#9a6a3a')), MESA.x, MESA.h - 0.04, MESA.z, 0.02);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(MESA_G, new THREE.Mesh(box(0.07, MESA.h - 0.08, 0.07), toon('#7a4a24')), MESA.x + sx * 0.42, (MESA.h - 0.08) / 2, MESA.z + sz * 0.22, 0.01); }
+const FILA_P = [['c6', 0.55, 0.75], ['c3', 1.15, 0.55], ['c1', 0.85, -0.05], ['c2', 1.45, -0.25], ['c7', 1.15, -0.85], ['c8', 1.75, -1.05]];
 
 // casos que PRECISAM falhar, um por regra da AUDIT (sh scratchpad/084/testes.sh)
 function testeQuebra(T, t) {
   const em = n => _cena.startsWith(n);
   if (T === 'cortado' && em('16')) { cards.jose.m.position.x -= 0.9; cards.jose.m.updateMatrixWorld(); }
-  if (T === 'citado' && em('02')) _foco = [];
+  if (T === 'citado' && em('11')) _foco = [];
   if (T === 'antebracoX' && em('17') && _pose.jose) Object.assign(_pose.jose.arms, ikRamo(-1, 330, 496, -1), ikRamo(1, 270, 496, 1));
   if (T === 'quadril' && em('19') && _pose.jose) Object.assign(_pose.jose.arms, ikRamo(1, 420, 640, 1));
-  if (T === 'cotoveloVira' && em('08') && _pose.farao && t > 22.4) { const Pp = _pose.farao.arms, m = bracoPos(Pp, 1).mao, s0 = ramoDe(Pp, 1); if (Math.round(t * 30) % 2) Object.assign(Pp, ikRamo(1, m[0], m[1], -s0)); }
-  if (T === 'piscaChave' && em('02') && _pose.farao && Math.abs(t - 2.72) < 0.05) _pose.farao.blink = true;
+  if (T === 'cotoveloVira' && em('16') && _pose.jose && t > 45.5) { const Pp = _pose.jose.arms, m = bracoPos(Pp, 1).mao, s0 = ramoDe(Pp, 1); if (Math.round(t * 30) % 2) Object.assign(Pp, ikRamo(1, m[0], m[1], -s0)); }
+  if (T === 'piscaChave' && em('15') && _pose.jose && Math.abs(t - 43.28) < 0.05) _pose.jose.blink = true;
   if (T === 'fala' && em('08')) _falaErr.push('fala(falaCalmo ↔ alegre)');
   if (T === 'brilho' && em('19')) { hemi.intensity *= 1 + 4 * ease(t, 60.5, 60.8); key.intensity *= 1 + 4 * ease(t, 60.5, 60.8); }
   if (T === 'brilhoCorte' && em('26')) { hemi.intensity *= 3; key.intensity *= 3; }
   if (T === 'cabecaFora' && em('09')) camAt([-0.15, 0.6, 3.0], [-0.15, 0.35, -1], 40, false);
   if (T === 'palmaVertical' && em('08') && _pose.farao && _falam.includes('farao')) _pose.farao.palmas = 'd';
   if (T === 'darSalta' && em('28') && t > 84.8 && t < 85.1 && Math.round(t * 30) % 2) { SACO_DAR.m.position.x += 0.3; SACO_DAR.m.updateMatrixWorld(); }
-  if (T === 'fatia' && em('09')) { cards.m6.m.position.x -= 0.75; cards.m6.m.updateMatrixWorld(); }
+  if (T === 'fatia' && em('09')) { cards.m1.m.position.x -= 0.6; cards.m1.m.updateMatrixWorld(); }
   if (T === 'partidaCurta' && em('14') && cards.guarda.m.visible) { const x = lerp(-0.2, 0.2, clamp((t - 41.3) / 1.18)); cards.guarda.m.position.x = x; cards.guarda.m.updateMatrixWorld(); const P = cards.guarda.m.position; _partida = { guarda: proj(P.x, P.y + 0.9, P.z)[0] }; }
   if (T === 'dirInvertida' && em('14') && cards.guarda.m.visible) { const x = lerp(0.92, -0.92, clamp((t - 41.3) / 1.18)); cards.guarda.m.position.x = x; cards.guarda.m.updateMatrixWorld(); const P = cards.guarda.m.position; _partida = { guarda: proj(P.x, P.y + 0.9, P.z)[0] }; }
   if (T === 'troncoCabeca' && em('16') && cards.jose.m.visible) { if (!window._troncoTeste) { window._troncoTeste = { g: new THREE.Group(), tipo: 'tronco de teste', troncos: [[V3(), V3(), 0.2]] }; scene.add(window._troncoTeste.g); CENARIO.push(window._troncoTeste); }
@@ -1828,8 +1946,11 @@ function testeQuebra(T, t) {
   if (T === 'morde' && em('05') && t > 13.0) { const g = VG[2], m = VM[2]; m.position.copy(g.position).add(V3(-0.75, 0, 0)); m.rotation.y = 0; m.updateMatrixWorld(true); }
   if (T === 'semMoldura' && em('07')) MOLDURA.visible = false;
   if (T === 'olharFraco' && em('21') && _pose.farao) _pose.farao.look = 0;
-  if (T === 'darPerto' && em('22b') && _dar) _dar.destino = ANEL.getWorldPosition(new THREE.Vector3()).add(V3(0.02, 0, 0));
+  if (T === 'darPerto' && em('22b') && _dar) _dar.destino = ANEL_P.getWorldPosition(new THREE.Vector3()).add(V3(0.005, 0, 0));
   if (T === 'barba' && em('15')) { pessoa('joseP', cards.jose.m.position.x + 2, cards.jose.m.position.z - 1, { e: 'serenoN' }, '#ffffff'); }
+  if (T === 'piscaMeio' && em('15') && _pose.jose && Math.abs(t - 44.4) < 0.05) _pose.jose.blink = true;
+  if (T === 'bracoT' && em('08') && _pose.farao) Object.assign(_pose.farao.arms, TU_D_T);
+  if (T === 'grupoPouco' && em('28')) ['c1', 'c2', 'c3'].forEach(k => cards[k].m.visible = false);
   if (T === 'lencolBaixo' && em('23')) { LENCOL.m.position.y = 0.3; LENCOL.m.updateMatrixWorld(); }
 }
 
