@@ -1528,8 +1528,8 @@ function render(t) {
     _cena = '02 foto'; _foco = ['jesus']; _alt = 0.40;
     amb('monteAlto');
     closeA(JA, 3.80, 6.22, 6, 4, 3.5, 3.25, 1.32);
-    contraluz('jesus', 0.4 + 0.6 * ease(t, 4.0, 5.0));
     P_('jesus', ...JA, { e: t < 5.2 ? 'serenoN' : 'alegre', look: 0 });
+    contraluz('jesus', 0.4 + 0.6 * ease(t, 4.0, 5.0));   // [regra 198] DEPOIS do P_: com a posição do cartão NESTE quadro (antes, no 1º quadro do plano, ia para onde o cartão estava no anterior)
   } else if (t < 8.20) {
     // ——— 03 · "do Deus que ninguém consegue ver,": plano aberto; a LUZ (coluna larga que desce de fora do quadro até a poça) cai sobre Jesus — Deus só como luz ———
     _cena = '03 luz'; _foco = ['jesus']; _alt = 0.25;
@@ -1687,9 +1687,11 @@ function render(t) {
     _cena = '21 plenitude'; _foco = ['jesus']; _alt = 0.40;
     amb('tardeT');
     closeA(JA, 48.10, 49.96, 3, 2, 3.3, 3.1, 1.3);
+    P_('jesus', ...JA, { e: t < 49.0 ? 'serenoN' : 'alegre', look: 0, ergue: 0.25 });
+    // [regra 198 · revisão v92] o contraluz e o calor do peito vêm DEPOIS do P_: antes dele usavam a posição do cartão do quadro ANTERIOR e, no 1º quadro
+    //   da fatia de um worker do render (1473, 49,1 s), o contraluz apagava. Assim render(t) não depende do histórico
     contraluz('jesus', 1);
     glowPeito('jesus', 0.75 * ease(t, 48.6, 49.4), 0.8, 560);
-    P_('jesus', ...JA, { e: t < 49.0 ? 'serenoN' : 'alegre', look: 0, ergue: 0.25 });
   } else if (t < 52.36) {
     // ——— 22 · "e foi pelo sangue da cruz que ele fez paz": a CRUZ VAZIA em silhueta no morro distante (ninguém nela; nada de sangue); na frente, LONGE dela, os dois
     //      que estavam BRIGADOS, afastados e de cara fechada; em "paz" (52,00) a luz quente sobe atrás do morro ———
