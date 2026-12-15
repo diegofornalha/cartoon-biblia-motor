@@ -1470,8 +1470,8 @@ function render(t) {
     _cena = '05 aflicoes'; _foco = ['jesus']; _alt = 0.40;
     amb('monteAlto');
     closeA(JA, 13.72, 16.12, 6, 4, 3.5, 3.25, 1.32);
-    contraluz('jesus', 0.5 + 0.4 * ease(t, 15.0, 15.8));
     P_('jesus', ...JA, { e: t < 14.55 ? 'serenoN' : t < 15.2 ? 'tired' : 'serenoN', look: 0, queixo: 0.25 * ease(t, 14.5, 14.9) * (1 - ease(t, 15.15, 15.55)), ergue: 0.2 * ease(t, 15.2, 15.6) });
+    contraluz('jesus', 0.5 + 0.4 * ease(t, 15.0, 15.8));   // [regra 198 · revisão v96] DEPOIS do P_: com a posição do cartão NESTE quadro (antes, no 1º quadro do plano, 412, ia para onde o cartão estava no anterior)
   } else if (t < 18.57) {
     // ——— 06 · "tudo em favor do corpo que é a igreja,": a roda inteira; Paulo na frente ABRE os braços, palmas para cima, em "igreja" (17,68); todos sorriem ———
     _cena = '06 igreja'; _foco = ['paulo']; _alt = 0.25;

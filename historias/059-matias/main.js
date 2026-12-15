@@ -675,8 +675,11 @@ function render(t) {
     const mo = ease(t, 57.65, 57.95), mm = ease(t, 58.55, 58.85), ma = ease(t, 58.75, 59.05);
     const hx = perto ? lerp(416, 440, mo) : lerp(440, 470, mm), hy = perto ? lerp(700, 660, mo) : lerp(660, 640, mm);
     poe('pedro', ...PEDRO);
-    if (perto) { const P = doCartao('pedro', 440, 644); _cena = '26a pedra verde'; _foco = []; _sempre = ['pedro', 'matias', 'jose']; _alt = 0;
-      camAt([P.x + 0.05, P.y + 0.25, PEDRO[1] + 1.5], [P.x, P.y, PEDRO[1]], 30); }
+    if (perto) { _cena = '26a pedra verde'; _foco = []; _sempre = ['pedro', 'matias', 'jose']; _alt = 0;
+      // [regra 198 · revisão v60] doCartao usa o giro do cartão para a câmera ATUAL: antes ele pegava a câmera do quadro ANTERIOR e o 1º quadro do plano (1729)
+      //   saía com o close em outro lugar. Agora parte de uma câmera fixa e repete até assentar (o mesmo ponto em que o plano ficava do 2º quadro em diante)
+      camAt([PEDRO[0], 1.5, PEDRO[1] + 1.5], [PEDRO[0], 1.1, PEDRO[1]], 30);
+      for (let i = 0; i < 6; i++) { poe('pedro', ...PEDRO); const P = doCartao('pedro', 440, 644); camAt([P.x + 0.05, P.y + 0.25, PEDRO[1] + 1.5], [P.x, P.y, PEDRO[1]], 30); } }
     else { _cena = '26b cai em Matias'; _foco = ['matias', 'pedro', 'jose']; _alt = 0.4; _prot = 'matias'; camAt([SX, 1.5, 5.0], [SX, 1.12, -0.6], 40); }
     pedro({ e: 'alegre', blink: false, look: 0.8, ...urna(UV[0], UV[1], 0, 'e'), ...ik(1, hx, hy), pedrinha: { cor: COR_M, lado: 'd' } }, L);
     if (perto) { PEDRA_PROXY.position.copy(doCartao('pedro', hx, hy - 16)).add(V3(0, 0, 0.02)); _obj = ['pedrinha verde', [PEDRA_PROXY]]; _objMin = 0.10; }
