@@ -1,0 +1,106 @@
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+01 multidao        0.00–3.43 (3.43 s)  [altura mín. 25%]
+   1º: jesus[-0.92,-0.28] alt 32% a1[-0.35,0.19] alt 28% velho[-0.01,0.51] alt 27% a2[0.30,0.87] alt 28%
+   últ: jesus[-0.99,-0.30] alt 34% a1[-0.37,0.20] alt 29% velho[-0.01,0.54] alt 28% a2[0.32,0.92] alt 30%
+   ✗ 0.00 ROSTO de velho: bochecha/orelha coberta pela cabeça de a1 (177 px < 191) [regra 193] | 0.00 ROSTO de velho: bochecha/orelha coberta pela cabeça de a2 (183 px < 194) [regra 193] | 0.00 CABEÇAS DESENHADAS de velho e a1 com vão de -61 px (< 11 px = 1% da largura) [regras 188/193] | 0.00 CABEÇAS DESENHADAS de velho e a2 com vão de -47 px (< 11 px = 1% da largura) [regras 188/193] | 0.00 MÃO esquerda de velho a -0.8% (-9 px) do contorno de a1 (< 3%: encostando nele) | 0.00 MÃO direita de velho a -0.5% (-6 px) do contorno de a2 (< 3%: encostando nele) … (+837)
+02 sobe            3.43–5.97 (2.53 s)  [altura mín. 25%]
+   1º: jesus[-0.88,-0.17] alt 38%
+   últ: jesus[0.16,0.87] alt 38%
+   ✗ 3.43 JUMP CUT de jesus no corte 01 multidao → 02 sobe (tamanho 10% < 15%, deslocamento 6% < 10%)
+03 ora             5.97–8.17 (2.20 s)  [altura mín. 40%]
+   1º: jesus[-0.79,0.79] alt 84%
+   últ: jesus[-0.86,0.86] alt 91%
+04 insiste         8.17–9.03 (0.87 s)  [altura mín. 40%]
+   1º: jesus[-0.73,0.30] alt 54%
+   últ: jesus[-0.73,0.30] alt 54%
+   ✗ 8.17 MÃO esquerda de jesus ERGUIDA cai no corte 03 ora → 04 insiste (v 560 → 690) | 8.17 MÃO direita de jesus ERGUIDA cai no corte 03 ora → 04 insiste (v 560 → 690)
+04b barco          9.03–11.70 (2.67 s)  [altura mín. 25%]
+   1º: pedro[0.23,0.78] alt 28% d3[-0.28,0.27] alt 29% d4[-0.81,-0.24] alt 29%
+   últ: pedro[0.61,1.14] alt 27% d3[0.14,0.66] alt 27% d4[-0.34,0.19] alt 28%
+   ✗ 11.20 pedro cortado x[0.48,1.01] | 11.23 pedro cortado x[0.49,1.03] | 11.27 pedro cortado x[0.51,1.04] | 11.30 pedro cortado x[0.52,1.06] | 11.33 pedro cortado x[0.53,1.07] | 11.37 pedro cortado x[0.55,1.08] … (+70)
+05 noite           11.70–15.03 (3.33 s)  [altura mín. 10%]
+   1º: pedro[0.11,0.37] alt 14% d3[-0.13,0.13] alt 13% d4[-0.37,-0.11] alt 13%
+   últ: pedro[0.12,0.41] alt 15% d3[-0.14,0.14] alt 15% d4[-0.41,-0.12] alt 15%
+   ✗ 11.70 MÃOS de pedro e d3 a 5.1% da largura (parecem de mãos dadas) | 11.70 MÃOS de d3 e d4 a 6.9% da largura (parecem de mãos dadas) | 11.70 MÃO de d3 a 6.1% do braço de pedro (braços enganchados) | 11.70 MÃO de d4 a 7.4% do braço de d3 (braços enganchados) | 11.70 EXPRESSÃO de pedro salta no corte 04b barco → 05 noite ('serenoN' → 'sad': regra 81) | 11.70 EXPRESSÃO de d3 salta no corte 04b barco → 05 noite ('serenoN' → 'sad': regra 81) … (+398)
+06 ondas           15.03–18.00 (2.97 s)  [altura mín. 25%]
+   1º: pedro[0.22,0.74] alt 27% d3[-0.27,0.26] alt 28% d4[-0.78,-0.23] alt 29%
+   últ: pedro[0.22,0.74] alt 27% d3[-0.27,0.26] alt 28% d4[-0.78,-0.23] alt 29%
+07 olham           18.00–20.20 (2.20 s)  [altura mín. 35%]
+   1º: pedro[-0.06,0.76] alt 44% d3[-0.70,0.07] alt 41%
+   últ: pedro[-0.06,0.76] alt 44% d3[-0.70,0.07] alt 41%
+08 anda            20.20–22.23 (2.03 s)  [altura mín. 30%]
+   1º: jesus[0.13,0.84] alt 37%
+   últ: jesus[-0.84,-0.13] alt 38%
+09 panico          22.23–24.73 (2.50 s)  [altura mín. 30%]
+   1º: d4[-0.75,0.04] alt 42% d3[-0.08,0.67] alt 39%
+   últ: d4[-0.75,0.04] alt 42% d3[-0.08,0.67] alt 39%
+10 gritam          24.73–26.70 (1.97 s)  [altura mín. 25%]
+   1º: pedro[0.23,0.77] alt 28% d3[-0.26,0.26] alt 27% d4[-0.75,-0.23] alt 27%
+   últ: pedro[0.23,0.77] alt 28% d3[-0.26,0.26] alt 27% d4[-0.75,-0.23] alt 27%
+11 chega           26.70–29.10 (2.40 s)  [altura mín. 28%]
+   1º: jesus[0.10,0.74] alt 34%
+   últ: jesus[-0.66,-0.02] alt 33%
+12 coragem         29.10–31.70 (2.60 s)  [altura mín. 40%]
+   1º: jesus[-0.79,0.79] alt 84%
+   últ: jesus[-0.84,0.84] alt 90%
+13 virada          31.70–33.67 (1.97 s)  [altura mín. 25%]
+   1º: pedro[0.22,0.76] alt 28% d3[-0.25,0.27] alt 27% d4[-0.72,-0.20] alt 27%
+   últ: pedro[0.23,0.80] alt 30% d3[-0.26,0.28] alt 29% d4[-0.75,-0.22] alt 28%
+14 pedro           33.67–38.10 (4.43 s)  [altura mín. 40%]
+   1º: pedro[-0.86,0.55] alt 75%
+   últ: pedro[-0.91,0.77] alt 79%
+15 venha           38.10–39.73 (1.63 s)  [altura mín. 40%]
+   1º: jesus[-0.89,0.89] alt 94%
+   últ: jesus[-0.92,0.92] alt 98%
+16 sai             39.73–43.50 (3.77 s)  [altura mín. 25%]
+   1º: pedro[-0.82,-0.30] alt 26%
+   últ: pedro[0.31,0.92] alt 31%
+   ✗ 40.50 pedro passo parado (0.33 m/s) | 40.37 pedro NO LAGO (x 151.1, z -58.7) sem estar no barco nem declarado sobre a água | 40.40 CONTORNO de o barco encosta na cabeça de pedro (vão 0 px < 22: regra 109) | 40.40 pedro NO LAGO (x 151.1, z -58.6) sem estar no barco nem declarado sobre a água | 40.43 CONTORNO de o barco encosta na cabeça de pedro (vão 0 px < 22: regra 109) | 40.43 pedro NO LAGO (x 151.1, z -58.6) sem estar no barco nem declarado sobre a água … (+92)
+17 repara          43.50–45.43 (1.93 s)  [altura mín. 35%]
+   1º: pedro[-0.74,0.02] alt 40%
+   últ: pedro[-0.02,0.78] alt 42%
+   ✗ 43.50 CONTORNO de o barco encosta na cabeça de pedro (vão 0 px < 22: regra 109) | 43.53 CONTORNO de o barco encosta na cabeça de pedro (vão 0 px < 22: regra 109) | 43.57 CONTORNO de o barco encosta na cabeça de pedro (vão 0 px < 22: regra 109) | 43.60 CONTORNO de o barco encosta na cabeça de pedro (vão 0 px < 22: regra 109) | 43.63 CONTORNO de o barco encosta na cabeça de pedro (vão 0 px < 22: regra 109) | 43.67 CONTORNO de o barco encosta na cabeça de pedro (vão 0 px < 22: regra 109) … (+52)
+18 afunda          45.43–46.93 (1.50 s)  [altura mín. 30%]
+   1º: pedro[-0.45,0.45] alt 47%
+   últ: pedro[-0.45,0.45] alt 47%
+19 salva           46.93–49.37 (2.43 s)  [altura mín. 40%]
+   1º: pedro[-0.70,0.70] alt 75%
+   últ: pedro[-0.75,0.75] alt 79%
+   ✗ 48.57 pedro a 5.0% (54 px) da borda direita (< 5%: nomeado ou do grupo) | 48.60 pedro a 4.9% (53 px) da borda direita (< 5%: nomeado ou do grupo) | 48.63 pedro a 4.9% (53 px) da borda direita (< 5%: nomeado ou do grupo) | 48.67 pedro a 4.8% (52 px) da borda direita (< 5%: nomeado ou do grupo) | 48.70 pedro a 4.8% (52 px) da borda direita (< 5%: nomeado ou do grupo) | 48.73 pedro a 4.8% (51 px) da borda direita (< 5%: nomeado ou do grupo) … (+18)
+20 puxa            49.37–51.43 (2.07 s)  [altura mín. 30%]
+   1º: jesus[0.02,0.77] alt 39% pedro[-0.73,-0.02] alt 37%
+   últ: jesus[-0.06,0.77] alt 39% pedro[-0.73,-0.02] alt 38%
+   ✗ 49.50 MÃO direita de pedro a 2.9% (31 px) do contorno de jesus (< 3%: encostando nele) | 49.53 MÃO direita de pedro a 2.0% (22 px) do contorno de jesus (< 3%: encostando nele) | 49.53 MÃO esquerda de jesus a 2.2% (23 px) do contorno de pedro (< 3%: encostando nele) | 49.57 MÃO direita de pedro a 1.0% (10 px) do contorno de jesus (< 3%: encostando nele) | 49.57 MÃO esquerda de jesus a 1.1% (12 px) do contorno de pedro (< 3%: encostando nele) | 49.60 MÃO direita de pedro a -0.1% (-1 px) do contorno de jesus (< 3%: encostando nele) … (+88)
+21 pouca fe        51.43–54.47 (3.03 s)  [altura mín. 35%]
+   1º: jesus[-0.23,0.72] alt 45% pedro[-0.71,0.06] alt 40%
+   últ: jesus[-0.13,0.77] alt 48% pedro[-0.76,0.05] alt 42%
+   ✗ 51.43 CABEÇAS DESENHADAS de pedro e jesus com vão de -61 px (< 11 px = 1% da largura) [regras 188/193] | 51.43 CONTORNO de o barco encosta na cabeça de pedro (vão 0 px < 22: regra 109) | 51.43 CONTORNO de o barco encosta na cabeça de jesus (vão 0 px < 22: regra 109) | 51.43 PUNHO: a mão de jesus a 70 cm do punho de pedro (> 7 cm: não segura) | 51.43 POSE salta no corte 20 puxa → 21 pouca fe: mão esquerda de jesus anda 130 px (regra 81) | 51.43 EXPRESSÃO de pedro salta no corte 20 puxa → 21 pouca fe ('perplexo' → 'sad': regra 81) … (+421)
+22 sobem           54.47–56.27 (1.80 s)  [altura mín. 25%]
+   1º: jesus[0.55,1.25] alt 35% pedro[-0.05,0.59] alt 33%
+   últ: jesus[-0.36,0.17] alt 28% pedro[-0.80,-0.27] alt 28%
+   ✗ 54.47 jesus cortado x[0.55,1.25] | 54.50 jesus cortado x[0.54,1.23] | 54.53 jesus cortado x[0.53,1.22] | 54.57 jesus cortado x[0.51,1.20] | 54.60 jesus cortado x[0.50,1.19] | 54.63 jesus cortado x[0.48,1.18] … (+152)
+23 para            56.27–58.50 (2.23 s)  [altura mín. 25%]
+   1º: jesus[-0.14,0.49] alt 34% pedro[-0.66,-0.04] alt 33%
+   últ: jesus[-0.14,0.49] alt 34% pedro[-0.66,-0.04] alt 33%
+   ✗ 56.27 CABEÇAS DESENHADAS de pedro e jesus com vão de 8 px (< 11 px = 1% da largura) [regras 188/193] | 56.30 CABEÇAS DESENHADAS de pedro e jesus com vão de 8 px (< 11 px = 1% da largura) [regras 188/193] | 56.33 CABEÇAS DESENHADAS de pedro e jesus com vão de 8 px (< 11 px = 1% da largura) [regras 188/193] | 56.37 CABEÇAS DESENHADAS de pedro e jesus com vão de 8 px (< 11 px = 1% da largura) [regras 188/193] | 56.40 CABEÇAS DESENHADAS de pedro e jesus com vão de 8 px (< 11 px = 1% da largura) [regras 188/193] | 56.43 CABEÇAS DESENHADAS de pedro e jesus com vão de 8 px (< 11 px = 1% da largura) [regras 188/193] … (+61)
+24 silencio        58.50–61.47 (2.97 s)  [altura mín. 25%]
+   1º: jesus[0.37,0.88] alt 26% pedro[-0.04,0.47] alt 27% d3[-0.47,0.04] alt 27% d4[-0.90,-0.38] alt 27%
+   últ: jesus[0.38,0.91] alt 27% pedro[-0.05,0.48] alt 28% d3[-0.49,0.04] alt 28% d4[-0.93,-0.39] alt 27%
+   ✗ 58.50 MÃOS de pedro e jesus a 7.0% da largura (parecem de mãos dadas) | 58.50 MÃOS de pedro e d3 a 7.4% da largura (parecem de mãos dadas) | 58.50 MÃOS de d3 e d4 a 7.3% da largura (parecem de mãos dadas) | 58.50 MÃO de jesus a 7.6% do braço de pedro (braços enganchados) | 58.50 MÃO de d4 a 7.9% do braço de d3 (braços enganchados) | 58.50 CABEÇAS DESENHADAS de pedro e jesus com vão de 3 px (< 11 px = 1% da largura) [regras 188/193] … (+469)
+25 ajoelham        61.47–64.43 (2.97 s)  [altura mín. 25%]
+   1º: pedro[0.17,1.03] alt 32% d3[-0.40,0.39] alt 31% d4[-0.93,-0.16] alt 31%
+   últ: pedro[0.16,0.98] alt 23% d3[-0.38,0.37] alt 23% d4[-0.89,-0.15] alt 22%
+   ✗ 61.47 pedro cortado x[0.17,1.03] | 61.50 pedro cortado x[0.17,1.03] | 61.53 pedro cortado x[0.17,1.03] | 61.57 pedro cortado x[0.17,1.03] | 61.60 pedro cortado x[0.17,1.03] | 61.63 pedro cortado x[0.17,1.03] … (+651)
+26 filho           64.43–67.87 (3.43 s)  [altura mín. 40%]
+   1º: jesus[-0.80,0.80] alt 85%
+   últ: jesus[-0.87,0.87] alt 92%
+objetos: nenhum cartão dentro de objeto
+olhos fechados: nenhum trecho > 2 s fora de oração
+TOTAL de quadros com problema: 3384
+node audit.mjs historias/111-jesus-anda-aguas  365,53s user 22,04s system 107% cpu 6:01,39 total
