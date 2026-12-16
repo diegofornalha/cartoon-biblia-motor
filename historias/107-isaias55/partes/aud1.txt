@@ -1,0 +1,97 @@
+01 sede            0.00–2.50 (2.50 s)  [altura mín. 25%]
+   1º: a1[-1.00,-0.38] alt 26% velho[-0.31,0.31] alt 28% d3[0.38,1.00] alt 26%
+   últ: a1[-1.12,-0.43] alt 30% velho[-0.35,0.35] alt 32% d3[0.43,1.12] alt 30%
+   ✗ 0.17 a1 cortado x[-1.00,-0.38] | 0.20 a1 cortado x[-1.00,-0.38] | 0.20 d3 cortado x[0.38,1.00] | 0.23 a1 cortado x[-1.00,-0.38] | 0.23 d3 cortado x[0.38,1.00] | 0.27 a1 cortado x[-1.00,-0.38] … (+318)
+02 corre           2.50–4.73 (2.23 s)  [altura mín. 25%]
+   1º: homem[-1.70,-0.86] alt 32%
+   últ: homem[-0.21,0.41] alt 33%
+   ✗ 2.50 homem cortado x[-1.70,-0.86] | 2.53 homem cortado x[-1.70,-0.86] | 2.57 homem cortado x[-1.69,-0.86] | 2.60 homem cortado x[-1.68,-0.85] | 2.63 homem cortado x[-1.67,-0.84] | 2.67 homem cortado x[-1.66,-0.83] … (+188)
+03 gasta           4.73–8.63 (3.90 s)  [altura mín. 30%]
+   1º: homem[-0.84,-0.06] alt 41% merc[0.05,0.80] alt 39%
+   últ: homem[-0.89,-0.07] alt 43% merc[0.06,0.85] alt 41%
+   ✗ 5.27 BRAÇO EM T (cotovelo na altura do ombro, antebraço caído): homem1 (4 quadros) | 5.30 BRAÇO EM T (cotovelo na altura do ombro, antebraço caído): homem1 (5 quadros) | 5.33 BRAÇO EM T (cotovelo na altura do ombro, antebraço caído): homem1 (6 quadros) | 5.37 MÃO NO QUADRIL com o cotovelo para fora: merc-1 (2 quadros) | 5.37 MÃO NO QUADRIL com o cotovelo para fora: merc1 (2 quadros) | 5.37 BRAÇO EM T (cotovelo na altura do ombro, antebraço caído): homem1 (7 quadros) … (+157)
+04 chega           8.63–10.13 (1.50 s)  [altura mín. 30%]
+   1º: isaias[-0.70,0.01] alt 37%
+   últ: isaias[-0.12,0.59] alt 37%
+   ✗ 9.20 isaias passo parado (0.40 m/s)
+05 vem             10.13–12.23 (2.10 s)  [altura mín. 40%]
+   1º: isaias[-0.81,0.81] alt 85%
+   últ: isaias[-0.85,0.85] alt 89%
+   ✗ 10.13 mão de isaias a menos de 5% da borda (x 0.93) | 10.17 mão de isaias a menos de 5% da borda (x 0.90)
+06 aguas           12.23–14.73 (2.50 s)  [altura mín. 25%]
+   1º: a1[-1.14,-0.60] alt 28% d3[-0.59,-0.06] alt 28% velho[-1.19,-0.51] alt 35%
+   últ: a1[-0.49,0.03] alt 27% d3[0.06,0.59] alt 28% velho[-1.19,-0.51] alt 35%
+   ✗ 12.23 a1 cortado x[-1.14,-0.60] | 12.23 a1 bloqueado por velho | 12.23 velho cortado x[-1.19,-0.51] | 12.27 a1 cortado x[-1.13,-0.59] | 12.27 a1 bloqueado por velho | 12.27 velho cortado x[-1.19,-0.51] … (+534)
+07 bebe            14.73–16.17 (1.43 s)  [altura mín. 40%]
+   1º: d3[-0.98,0.38] alt 71%
+   últ: d3[-1.03,0.39] alt 74%
+   ✗ 15.30 d3 cortado x[-1.00,0.38] | 15.33 d3 cortado x[-1.00,0.39] | 15.37 d3 cortado x[-1.00,0.39] | 15.40 d3 cortado x[-1.01,0.39] | 15.43 d3 cortado x[-1.01,0.39] | 15.47 d3 cortado x[-1.01,0.39] … (+94)
+08 solta           16.17–18.70 (2.53 s)  [altura mín. 40%]
+   1º: isaias[-0.73,0.73] alt 77%
+   últ: isaias[-0.76,0.76] alt 80%
+09 sem preco       18.70–21.10 (2.40 s)  [altura mín. 30%]
+   1º: homem[-0.94,-0.17] alt 40% vend[0.01,0.76] alt 39%
+   últ: homem[-0.99,-0.18] alt 42% vend[0.01,0.79] alt 41%
+   ✗ 19.17 BRAÇO EM T (cotovelo na altura do ombro, antebraço caído): homem1 (4 quadros) | 19.20 BRAÇO EM T (cotovelo na altura do ombro, antebraço caído): homem1 (5 quadros) | 19.23 BRAÇO EM T (cotovelo na altura do ombro, antebraço caído): homem1 (6 quadros) | 19.27 BRAÇO EM T (cotovelo na altura do ombro, antebraço caído): homem1 (7 quadros) | 19.30 BRAÇO EM T (cotovelo na altura do ombro, antebraço caído): homem1 (8 quadros) | 19.33 BRAÇO EM T (cotovelo na altura do ombro, antebraço caído): homem1 (9 quadros) … (+95)
+10 vinho leite     21.10–23.20 (2.10 s)  [altura mín. 40%]
+   1º: vend[-0.87,0.15] alt 49%
+   últ: vend[-0.90,0.15] alt 51%
+   ✗ 21.10 OBJETO-CHAVE vinho cortado pela borda | 21.10 MÃO esquerda de vend ERGUIDA cai no corte 09 sem preco → 10 vinho leite (v 518 → 690) | 21.13 OBJETO-CHAVE vinho cortado pela borda | 21.17 OBJETO-CHAVE vinho cortado pela borda | 21.20 OBJETO-CHAVE vinho cortado pela borda | 21.23 OBJETO-CHAVE vinho cortado pela borda … (+222)
+11 de graca        23.20–25.80 (2.60 s)  [altura mín. 40%]
+   1º: homem[-0.79,0.79] alt 84%
+   últ: homem[-0.83,0.83] alt 88%
+12 confronta       25.80–27.60 (1.80 s)  [altura mín. 40%]
+   1º: isaias[-0.87,0.87] alt 92%
+   últ: isaias[-0.90,0.90] alt 95%
+   ✗ 27.03 MÃO esquerda de isaias no meio (v 500, abaixo de 2/3 do cinto ao queixo) com o cotovelo para fora por 7 quadros (regra 197) | 27.03 MÃO direita de isaias no meio (v 500, abaixo de 2/3 do cinto ao queixo) com o cotovelo para fora por 7 quadros (regra 197) | 27.07 MÃO esquerda de isaias no meio (v 500, abaixo de 2/3 do cinto ao queixo) com o cotovelo para fora por 8 quadros (regra 197) | 27.07 MÃO direita de isaias no meio (v 500, abaixo de 2/3 do cinto ao queixo) com o cotovelo para fora por 8 quadros (regra 197) | 27.10 MÃO esquerda de isaias no meio (v 500, abaixo de 2/3 do cinto ao queixo) com o cotovelo para fora por 9 quadros (regra 197) | 27.10 MÃO direita de isaias no meio (v 500, abaixo de 2/3 do cinto ao queixo) com o cotovelo para fora por 9 quadros (regra 197) … (+28)
+13 nao e pao       27.60–30.90 (3.30 s)  [altura mín. 40%]
+   1º: d5[-0.73,0.73] alt 77%
+   últ: d5[-0.76,0.76] alt 80%
+   ✗ 27.60 cesto vazio da cor da roupa de d5 (Δ luminância 21 < 40) | 27.63 cesto vazio da cor da roupa de d5 (Δ luminância 21 < 40) | 27.67 cesto vazio da cor da roupa de d5 (Δ luminância 21 < 40) | 27.70 cesto vazio da cor da roupa de d5 (Δ luminância 21 < 40) | 27.73 cesto vazio da cor da roupa de d5 (Δ luminância 21 < 40) | 27.77 cesto vazio da cor da roupa de d5 (Δ luminância 21 < 40) … (+93)
+14 nao satisfaz    30.90–34.47 (3.57 s)  [altura mín. 40%]
+   1º: d5[-0.90,0.90] alt 95%
+   últ: d5[-0.94,0.94] alt 99%
+   ✗ 30.90 cesto vazio da cor da roupa de d5 (Δ luminância 21 < 40) | 30.93 cesto vazio da cor da roupa de d5 (Δ luminância 21 < 40) | 30.97 cesto vazio da cor da roupa de d5 (Δ luminância 21 < 40) | 31.00 cesto vazio da cor da roupa de d5 (Δ luminância 21 < 40) | 31.03 cesto vazio da cor da roupa de d5 (Δ luminância 21 < 40) | 31.07 cesto vazio da cor da roupa de d5 (Δ luminância 21 < 40) … (+101)
+15 escuta          34.47–36.70 (2.23 s)  [altura mín. 40%]
+   1º: isaias[-0.79,0.79] alt 84%
+   últ: isaias[-0.83,0.83] alt 88%
+16 come            36.70–39.80 (3.10 s)  [altura mín. 40%]
+   1º: d3[-0.82,0.82] alt 87%
+   últ: d3[-0.86,0.86] alt 91%
+   ✗ 36.73 MÃO NO QUADRIL com o cotovelo para fora: d31 (2 quadros) | 36.77 MÃO NO QUADRIL com o cotovelo para fora: d31 (3 quadros) | 36.90 COME: o pão de d3 longe da boca na palavra (u 378, v 489) | 36.93 COME: o pão de d3 longe da boca na palavra (u 369, v 466) | 37.60 MÃO NO QUADRIL com o cotovelo para fora: d31 (2 quadros) | 37.63 MÃO NO QUADRIL com o cotovelo para fora: d31 (3 quadros) … (+129)
+17 oferece         39.80–42.70 (2.90 s)  [altura mín. 40%]
+   1º: vend[-0.82,0.82] alt 87%
+   últ: vend[-0.86,0.86] alt 91%
+   ✗ 40.00 vend: mãos JUNTAS no meio por 7 quadros (104 px < 110; antebraços em X) | 40.00 MÃO esquerda de vend no meio (v 520, abaixo de 2/3 do cinto ao queixo) com o cotovelo para fora por 7 quadros (regra 197) | 40.00 MÃO direita de vend no meio (v 520, abaixo de 2/3 do cinto ao queixo) com o cotovelo para fora por 7 quadros (regra 197) | 40.03 vend: mãos JUNTAS no meio por 8 quadros (104 px < 110; antebraços em X) | 40.03 MÃO esquerda de vend no meio (v 520, abaixo de 2/3 do cinto ao queixo) com o cotovelo para fora por 8 quadros (regra 197) | 40.03 MÃO direita de vend no meio (v 520, abaixo de 2/3 do cinto ao queixo) com o cotovelo para fora por 8 quadros (regra 197) … (+168)
+18 intimo          42.70–44.30 (1.60 s)  [altura mín. 40%]
+   1º: isaias[-0.95,0.95] alt 100%
+   últ: isaias[-0.99,0.99] alt 104%
+19 ouvido          44.30–46.83 (2.53 s)  [altura mín. 25%]
+   1º: isaias[0.36,0.92] alt 29% a1[-0.39,0.15] alt 28% d3[-0.91,-0.38] alt 28%
+   últ: isaias[0.37,0.95] alt 30% a1[-0.40,0.15] alt 29% d3[-0.94,-0.39] alt 29%
+   ✗ 44.30 MÃO esquerda de isaias ERGUIDA cai no corte 18 intimo → 19 ouvido (v 496 → 690)
+20 alma            46.83–49.53 (2.70 s)  [altura mín. 40%]
+   1º: a1[-0.87,0.87] alt 92%
+   últ: a1[-0.90,0.90] alt 95%
+   ✗ 48.13 BRILHO DA ALMA de a1 na FRENTE do cartão (regra 13) | 48.17 BRILHO DA ALMA de a1 na FRENTE do cartão (regra 13) | 48.20 BRILHO DA ALMA de a1 na FRENTE do cartão (regra 13) | 48.23 BRILHO DA ALMA de a1 na FRENTE do cartão (regra 13) | 48.27 BRILHO DA ALMA de a1 na FRENTE do cartão (regra 13) | 48.30 BRILHO DA ALMA de a1 na FRENTE do cartão (regra 13) … (+36)
+21 alianca         49.53–52.73 (3.20 s)  [altura mín. 30%]
+   1º: isaias[0.37,0.96] alt 30% a1[-0.41,0.16] alt 29% d3[-0.95,-0.39] alt 28%
+   últ: isaias[0.39,1.00] alt 31% a1[-0.42,0.16] alt 30% d3[-0.99,-0.40] alt 30%
+   ✗ 49.53 LUZ DIVINA fora da aliança (só em "aliança eterna" e "misericórdias") | 49.57 LUZ DIVINA fora da aliança (só em "aliança eterna" e "misericórdias") | 49.60 LUZ DIVINA fora da aliança (só em "aliança eterna" e "misericórdias") | 49.63 LUZ DIVINA fora da aliança (só em "aliança eterna" e "misericórdias") | 49.67 LUZ DIVINA fora da aliança (só em "aliança eterna" e "misericórdias") | 49.70 LUZ DIVINA fora da aliança (só em "aliança eterna" e "misericórdias") … (+486)
+22 misericordia    52.73–54.90 (2.17 s)  [altura mín. 30%]
+   1º: a1[0.01,0.89] alt 46% d3[-0.87,-0.01] alt 45%
+   últ: a1[0.01,0.92] alt 48% d3[-0.90,-0.01] alt 47%
+   ✗ 52.93 MÃO esquerda de d3 no meio (v 500, abaixo de 2/3 do cinto ao queixo) com o cotovelo para fora por 7 quadros (regra 197) | 52.93 MÃO direita de d3 no meio (v 500, abaixo de 2/3 do cinto ao queixo) com o cotovelo para fora por 7 quadros (regra 197) | 52.93 MÃO esquerda de a1 no meio (v 500, abaixo de 2/3 do cinto ao queixo) com o cotovelo para fora por 7 quadros (regra 197) | 52.93 MÃO direita de a1 no meio (v 500, abaixo de 2/3 do cinto ao queixo) com o cotovelo para fora por 7 quadros (regra 197) | 52.97 MÃO esquerda de d3 no meio (v 500, abaixo de 2/3 do cinto ao queixo) com o cotovelo para fora por 8 quadros (regra 197) | 52.97 MÃO direita de d3 no meio (v 500, abaixo de 2/3 do cinto ao queixo) com o cotovelo para fora por 8 quadros (regra 197) … (+230)
+23 convite         54.90–58.07 (3.17 s)  [altura mín. 40%]
+   1º: isaias[-0.73,0.73] alt 77%
+   últ: isaias[-0.77,0.77] alt 81%
+24 venda           58.07–66.57 (8.50 s)  [altura mín. 25%]
+   1º: homem[-1.15,-0.40] alt 38% vend[-0.23,0.49] alt 37%
+   últ: homem[-1.06,-0.37] alt 35% vend[-0.21,0.45] alt 34%
+   ✗ 58.07 homem cortado x[-1.15,-0.40] | 58.10 homem cortado x[-1.15,-0.40] | 58.13 homem cortado x[-1.15,-0.40] | 58.17 homem cortado x[-1.15,-0.40] | 58.20 homem cortado x[-1.15,-0.40] | 58.23 homem cortado x[-1.15,-0.40] … (+888)
+objetos: nenhum cartão dentro de objeto
+✗ OBJETO-CHAVE PEQUENO (<10% da altura): 10 vinho leite leite (63 quadros, 21.10–23.17)
+✗ OBJETO-CHAVE PEQUENO (<10% da altura): 17 oferece pão (87 quadros, 39.80–42.67)
+objeto-chave (menor altura por plano): 10 vinho leite leite 8% | 13 nao e pao cesto vazio 17% | 14 nao satisfaz cesto vazio 17% | 17 oferece pão 6%
+olhos fechados: nenhum trecho > 2 s fora de oração
+TOTAL de quadros com problema: 4017

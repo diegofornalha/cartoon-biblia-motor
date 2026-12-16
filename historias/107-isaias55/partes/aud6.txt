@@ -1,0 +1,81 @@
+01 sede            0.00–2.50 (2.50 s)  [altura mín. 25%]
+   1º: a1[-0.88,-0.29] alt 26% velho[-0.30,0.30] alt 28% d3[0.29,0.88] alt 26%
+   últ: a1[-0.99,-0.32] alt 30% velho[-0.34,0.34] alt 32% d3[0.32,0.99] alt 30%
+02 corre           2.50–4.73 (2.23 s)  [altura mín. 25%]
+   1º: homem[-1.00,-0.28] alt 30%
+   últ: homem[-0.22,0.34] alt 29%
+03 gasta           4.73–8.63 (3.90 s)  [altura mín. 30%]
+   1º: homem[-0.84,-0.06] alt 41% merc[0.05,0.80] alt 39%
+   últ: homem[-0.89,-0.07] alt 43% merc[0.06,0.85] alt 41%
+   ✗ 7.60 MÃO esquerda de homem a 2.4% do contorno da própria cabeça/barba (< 3%) | 7.63 MÃO esquerda de homem a 1.2% do contorno da própria cabeça/barba (< 3%) | 7.67 MÃO esquerda de homem a 0.6% do contorno da própria cabeça/barba (< 3%) | 7.70 MÃO esquerda de homem a 0.3% do contorno da própria cabeça/barba (< 3%) | 7.73 MÃO esquerda de homem a 0.3% do contorno da própria cabeça/barba (< 3%) | 7.77 MÃO esquerda de homem a 0.3% do contorno da própria cabeça/barba (< 3%) … (+25)
+04 chega           8.63–10.13 (1.50 s)  [altura mín. 30%]
+   1º: isaias[-0.67,0.03] alt 37%
+   últ: isaias[-0.12,0.59] alt 37%
+05 vem             10.13–12.23 (2.10 s)  [altura mín. 40%]
+   1º: isaias[-0.69,0.56] alt 66%
+   últ: isaias[-0.72,0.58] alt 69%
+06 aguas           12.23–14.73 (2.50 s)  [altura mín. 30%]
+   1º: a1[-0.97,-0.35] alt 32% d3[-0.40,0.22] alt 33%
+   últ: a1[-0.58,0.03] alt 32% d3[0.00,0.62] alt 33%
+   ✗ 13.53 MÃO esquerda de d3 a 2.3% do contorno da própria cabeça/barba (< 3%) | 13.57 MÃO esquerda de d3 a 1.4% do contorno da própria cabeça/barba (< 3%) | 13.60 MÃO esquerda de d3 a 0.8% do contorno da própria cabeça/barba (< 3%) | 13.63 MÃO esquerda de d3 a 0.5% do contorno da própria cabeça/barba (< 3%) | 13.67 MÃO esquerda de d3 a 0.4% do contorno da própria cabeça/barba (< 3%) | 13.70 MÃO esquerda de d3 a 0.4% do contorno da própria cabeça/barba (< 3%) … (+21)
+07 bebe            14.73–16.17 (1.43 s)  [altura mín. 40%]
+   1º: d3[-0.72,0.42] alt 60%
+   últ: d3[-0.74,0.43] alt 62%
+08 solta           16.17–18.70 (2.53 s)  [altura mín. 40%]
+   1º: isaias[-0.73,0.73] alt 77%
+   últ: isaias[-0.76,0.76] alt 80%
+09 sem preco       18.70–21.10 (2.40 s)  [altura mín. 30%]
+   1º: homem[-0.94,-0.17] alt 40% vend[0.01,0.76] alt 39%
+   últ: homem[-0.99,-0.18] alt 42% vend[0.01,0.79] alt 41%
+10 vinho leite     21.10–23.20 (2.10 s)  [altura mín. 40%]
+   1º: vend[-0.87,0.15] alt 49%
+   últ: vend[-0.90,0.15] alt 51%
+11 de graca        23.20–25.80 (2.60 s)  [altura mín. 40%]
+   1º: homem[-0.79,0.79] alt 84%
+   últ: homem[-0.83,0.83] alt 88%
+12 confronta       25.80–27.60 (1.80 s)  [altura mín. 40%]
+   1º: isaias[-0.87,0.87] alt 92%
+   últ: isaias[-0.90,0.90] alt 95%
+13 nao e pao       27.60–30.90 (3.30 s)  [altura mín. 40%]
+   1º: d5[-0.73,0.73] alt 77%
+   últ: d5[-0.76,0.76] alt 80%
+14 nao satisfaz    30.90–34.47 (3.57 s)  [altura mín. 40%]
+   1º: d5[-0.90,0.90] alt 95%
+   últ: d5[-0.94,0.94] alt 99%
+15 escuta          34.47–36.70 (2.23 s)  [altura mín. 40%]
+   1º: isaias[-0.79,0.79] alt 84%
+   últ: isaias[-0.83,0.83] alt 88%
+16 come            36.70–39.80 (3.10 s)  [altura mín. 40%]
+   1º: d3[-0.82,0.82] alt 87%
+   últ: d3[-0.86,0.86] alt 91%
+17 oferece         39.80–42.70 (2.90 s)  [altura mín. 40%]
+   1º: vend[-0.82,0.82] alt 87%
+   últ: vend[-0.86,0.86] alt 91%
+18 intimo          42.70–44.30 (1.60 s)  [altura mín. 40%]
+   1º: isaias[-0.95,0.95] alt 100%
+   últ: isaias[-0.99,0.99] alt 104%
+19 ouvido          44.30–46.83 (2.53 s)  [altura mín. 25%]
+   1º: isaias[0.36,0.92] alt 29% a1[-0.39,0.15] alt 28% d3[-0.91,-0.38] alt 28%
+   últ: isaias[0.37,0.95] alt 30% a1[-0.40,0.15] alt 29% d3[-0.94,-0.39] alt 29%
+20 alma            46.83–49.53 (2.70 s)  [altura mín. 40%]
+   1º: a1[-0.87,0.87] alt 92%
+   últ: a1[-0.90,0.90] alt 95%
+21 alianca         49.53–52.73 (3.20 s)  [altura mín. 25%]
+   1º: isaias[0.37,0.96] alt 30% a1[-0.41,0.16] alt 29% d3[-0.95,-0.39] alt 28%
+   últ: isaias[0.39,1.00] alt 31% a1[-0.42,0.16] alt 30% d3[-0.99,-0.40] alt 30%
+   ✗ 50.23 MÃO esquerda de a1 a 2.0% do contorno da própria cabeça/barba (< 3%) | 50.27 MÃO esquerda de d3 a 2.2% do contorno da própria cabeça/barba (< 3%) | 50.27 MÃO esquerda de a1 a 1.2% do contorno da própria cabeça/barba (< 3%) | 50.30 MÃO esquerda de d3 a 1.7% do contorno da própria cabeça/barba (< 3%) | 50.30 MÃO esquerda de a1 a 0.6% do contorno da própria cabeça/barba (< 3%) | 50.33 MÃO esquerda de d3 a 1.4% do contorno da própria cabeça/barba (< 3%) … (+143)
+22 misericordia    52.73–54.90 (2.17 s)  [altura mín. 30%]
+   1º: a1[0.01,0.89] alt 46% d3[-0.87,-0.01] alt 45%
+   últ: a1[0.01,0.92] alt 48% d3[-0.90,-0.01] alt 47%
+   ✗ 52.73 MÃO esquerda de d3 a 2.1% do contorno da própria cabeça/barba (< 3%) | 52.73 MÃO esquerda de a1 a 0.5% do contorno da própria cabeça/barba (< 3%) | 52.77 MÃO esquerda de d3 a 2.1% do contorno da própria cabeça/barba (< 3%) | 52.77 MÃO esquerda de a1 a 0.5% do contorno da própria cabeça/barba (< 3%) | 52.80 MÃO esquerda de d3 a 2.1% do contorno da própria cabeça/barba (< 3%) | 52.80 MÃO esquerda de a1 a 0.5% do contorno da própria cabeça/barba (< 3%) … (+124)
+23 convite         54.90–58.07 (3.17 s)  [altura mín. 40%]
+   1º: isaias[-0.73,0.73] alt 77%
+   últ: isaias[-0.77,0.77] alt 81%
+24 venda           58.07–61.07 (3.00 s)  [altura mín. 25%]
+   1º: homem[-0.85,-0.15] alt 36% vend[0.01,0.68] alt 35%
+   últ: homem[-0.79,-0.14] alt 33% vend[0.01,0.64] alt 32%
+objetos: nenhum cartão dentro de objeto
+objeto-chave (menor altura por plano): 13 nao e pao cesto vazio 17% | 14 nao satisfaz cesto vazio 17% | 17 oferece pão 21%
+olhos fechados: nenhum trecho > 2 s fora de oração
+TOTAL de quadros com problema: 337
+node audit.mjs historias/107-isaias55  18,10s user 4,81s system 76% cpu 29,979 total

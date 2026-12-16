@@ -1,0 +1,88 @@
+01 sede            0.00–2.50 (2.50 s)  [altura mín. 25%]
+   1º: a1[-0.82,-0.27] alt 24% velho[-0.28,0.28] alt 25% d3[0.27,0.82] alt 24%
+   últ: a1[-0.89,-0.29] alt 27% velho[-0.31,0.31] alt 28% d3[0.29,0.89] alt 27%
+   ✗ 0.00 a1 pequeno 24% < 25% | 0.00 d3 pequeno 24% < 25% | 0.03 a1 pequeno 24% < 25% | 0.03 d3 pequeno 24% < 25% | 0.07 a1 pequeno 24% < 25% | 0.07 d3 pequeno 24% < 25% … (+47)
+02 corre           2.50–4.73 (2.23 s)  [altura mín. 25%]
+   1º: homem[-1.00,-0.26] alt 29%
+   últ: homem[-0.22,0.34] alt 29%
+   ✗ 2.57 MÃO NO QUADRIL com o cotovelo para fora: homem-1 (2 quadros) | 2.60 MÃO NO QUADRIL com o cotovelo para fora: homem-1 (3 quadros) | 2.63 homem: mão passa da linha do meio (antebraços em X) | 2.63 MÃO NO QUADRIL com o cotovelo para fora: homem-1 (4 quadros) | 2.67 homem: mão passa da linha do meio (antebraços em X) | 2.67 MÃO NO QUADRIL com o cotovelo para fora: homem-1 (5 quadros) … (+44)
+03 gasta           4.73–8.63 (3.90 s)  [altura mín. 30%]
+   1º: homem[-0.84,-0.06] alt 41% merc[0.05,0.80] alt 39%
+   últ: homem[-0.89,-0.07] alt 43% merc[0.06,0.85] alt 41%
+   ✗ 6.53 COTOVELO de merc (esquerdo) troca de lado num quadro | 6.57 MÃO NO QUADRIL com o cotovelo para fora: merc-1 (2 quadros) | 6.60 MÃO NO QUADRIL com o cotovelo para fora: merc-1 (3 quadros) | 6.63 MÃO NO QUADRIL com o cotovelo para fora: merc-1 (4 quadros) | 6.67 MÃO NO QUADRIL com o cotovelo para fora: merc-1 (5 quadros) | 6.73 MÃO esquerda de merc no meio (v 549, abaixo de 2/3 do cinto ao queixo) com o cotovelo para fora por 7 quadros (regra 197) … (+56)
+04 chega           8.63–10.13 (1.50 s)  [altura mín. 30%]
+   1º: isaias[-0.67,0.03] alt 37%
+   últ: isaias[-0.12,0.59] alt 37%
+05 vem             10.13–12.23 (2.10 s)  [altura mín. 40%]
+   1º: isaias[-0.41,1.19] alt 84%
+   últ: isaias[-0.43,1.25] alt 88%
+   ✗ 10.13 isaias cortado x[-0.41,1.19] | 10.17 isaias cortado x[-0.41,1.19] | 10.20 isaias cortado x[-0.41,1.19] | 10.23 isaias cortado x[-0.41,1.19] | 10.27 isaias cortado x[-0.41,1.19] | 10.30 isaias cortado x[-0.41,1.19] … (+127)
+06 aguas           12.23–14.73 (2.50 s)  [altura mín. 30%]
+   1º: a1[-1.28,-0.65] alt 32% d3[-0.61,0.02] alt 33%
+   últ: a1[-0.82,-0.20] alt 32% d3[-0.14,0.48] alt 33%
+   ✗ 12.23 a1 cortado x[-1.28,-0.65] | 12.27 a1 cortado x[-1.26,-0.63] | 12.30 a1 cortado x[-1.25,-0.62] | 12.33 a1 cortado x[-1.23,-0.60] | 12.37 a1 cortado x[-1.21,-0.58] | 12.40 a1 cortado x[-1.19,-0.57] … (+116)
+07 bebe            14.73–16.17 (1.43 s)  [altura mín. 40%]
+   1º: d3[-0.72,0.42] alt 60%
+   últ: d3[-0.74,0.43] alt 62%
+   ✗ 14.73 OBJETO-CHAVE fonte cortado pela borda | 14.77 OBJETO-CHAVE fonte cortado pela borda | 14.80 OBJETO-CHAVE fonte cortado pela borda | 14.83 OBJETO-CHAVE fonte cortado pela borda | 14.87 OBJETO-CHAVE fonte cortado pela borda | 14.90 OBJETO-CHAVE fonte cortado pela borda … (+56)
+08 solta           16.17–18.70 (2.53 s)  [altura mín. 40%]
+   1º: isaias[-0.73,0.73] alt 77%
+   últ: isaias[-0.76,0.76] alt 80%
+09 sem preco       18.70–21.10 (2.40 s)  [altura mín. 30%]
+   1º: homem[-0.94,-0.17] alt 40% vend[0.01,0.76] alt 39%
+   últ: homem[-0.99,-0.18] alt 42% vend[0.01,0.79] alt 41%
+   ✗ 19.67 PALMA de vend na cabeça/barba (ponta dos dedos em v 497 < 512) | 19.70 PALMA de vend na cabeça/barba (ponta dos dedos em v 488 < 512) | 19.73 PALMA de vend na cabeça/barba (ponta dos dedos em v 486 < 512) | 19.77 PALMA de vend na cabeça/barba (ponta dos dedos em v 486 < 512) | 19.80 PALMA de vend na cabeça/barba (ponta dos dedos em v 486 < 512) | 19.83 PALMA de vend na cabeça/barba (ponta dos dedos em v 486 < 512) … (+28)
+10 vinho leite     21.10–23.20 (2.10 s)  [altura mín. 40%]
+   1º: vend[-0.87,0.15] alt 49%
+   últ: vend[-0.90,0.15] alt 51%
+   ✗ 21.30 vend: OMBRO EM T (cotovelo v 428, mão junto do ombro) | 21.33 vend: OMBRO EM T (cotovelo v 414, mão junto do ombro) | 21.37 vend: OMBRO EM T (cotovelo v 414, mão junto do ombro) | 21.40 vend: OMBRO EM T (cotovelo v 414, mão junto do ombro) | 21.40 BRAÇO EM T (cotovelo na altura do ombro, antebraço caído): vend1 (4 quadros) | 21.43 vend: OMBRO EM T (cotovelo v 414, mão junto do ombro) … (+158)
+11 de graca        23.20–25.80 (2.60 s)  [altura mín. 40%]
+   1º: homem[-0.79,0.79] alt 84%
+   últ: homem[-0.83,0.83] alt 88%
+12 confronta       25.80–27.60 (1.80 s)  [altura mín. 40%]
+   1º: isaias[-0.87,0.87] alt 92%
+   últ: isaias[-0.90,0.90] alt 95%
+13 nao e pao       27.60–30.90 (3.30 s)  [altura mín. 40%]
+   1º: d5[-0.73,0.73] alt 77%
+   últ: d5[-0.76,0.76] alt 80%
+14 nao satisfaz    30.90–34.47 (3.57 s)  [altura mín. 40%]
+   1º: d5[-0.90,0.90] alt 95%
+   últ: d5[-0.94,0.94] alt 99%
+15 escuta          34.47–36.70 (2.23 s)  [altura mín. 40%]
+   1º: isaias[-0.79,0.79] alt 84%
+   últ: isaias[-0.83,0.83] alt 88%
+16 come            36.70–39.80 (3.10 s)  [altura mín. 40%]
+   1º: d3[-0.82,0.82] alt 87%
+   últ: d3[-0.86,0.86] alt 91%
+   ✗ 36.70 d3: OMBRO EM T (cotovelo v 395, mão junto do ombro) | 36.73 d3: OMBRO EM T (cotovelo v 385, mão junto do ombro) | 37.43 d3: OMBRO EM T (cotovelo v 381, mão junto do ombro) | 37.47 d3: OMBRO EM T (cotovelo v 388, mão junto do ombro) | 37.50 d3: OMBRO EM T (cotovelo v 398, mão junto do ombro) | 37.53 d3: OMBRO EM T (cotovelo v 409, mão junto do ombro) … (+68)
+17 oferece         39.80–42.70 (2.90 s)  [altura mín. 40%]
+   1º: vend[-0.82,0.82] alt 87%
+   últ: vend[-0.86,0.86] alt 91%
+   ✗ 39.80 pão da cor da roupa de vend (Δ luminância 35 < 40) | 39.83 pão da cor da roupa de vend (Δ luminância 35 < 40) | 39.87 pão da cor da roupa de vend (Δ luminância 35 < 40) | 39.90 pão da cor da roupa de vend (Δ luminância 35 < 40) | 39.93 pão da cor da roupa de vend (Δ luminância 35 < 40) | 39.97 pão da cor da roupa de vend (Δ luminância 35 < 40) … (+81)
+18 intimo          42.70–44.30 (1.60 s)  [altura mín. 40%]
+   1º: isaias[-0.95,0.95] alt 100%
+   últ: isaias[-0.99,0.99] alt 104%
+19 ouvido          44.30–46.83 (2.53 s)  [altura mín. 25%]
+   1º: isaias[0.36,0.92] alt 29% a1[-0.39,0.15] alt 28% d3[-0.91,-0.38] alt 28%
+   últ: isaias[0.37,0.95] alt 30% a1[-0.40,0.15] alt 29% d3[-0.94,-0.39] alt 29%
+20 alma            46.83–49.53 (2.70 s)  [altura mín. 40%]
+   1º: a1[-0.87,0.87] alt 92%
+   últ: a1[-0.90,0.90] alt 95%
+21 alianca         49.53–52.73 (3.20 s)  [altura mín. 30%]
+   1º: isaias[0.37,0.96] alt 30% a1[-0.41,0.16] alt 29% d3[-0.95,-0.39] alt 28%
+   últ: isaias[0.39,1.00] alt 31% a1[-0.42,0.16] alt 30% d3[-0.99,-0.40] alt 30%
+   ✗ 49.53 isaias pequeno 30% < 30% | 49.53 a1 pequeno 29% < 30% | 49.53 d3 pequeno 28% < 30% | 49.57 isaias pequeno 30% < 30% | 49.57 a1 pequeno 29% < 30% | 49.57 d3 pequeno 28% < 30% … (+178)
+22 misericordia    52.73–54.90 (2.17 s)  [altura mín. 30%]
+   1º: a1[0.01,0.89] alt 46% d3[-0.87,-0.01] alt 45%
+   últ: a1[0.01,0.92] alt 48% d3[-0.90,-0.01] alt 47%
+23 convite         54.90–58.07 (3.17 s)  [altura mín. 40%]
+   1º: isaias[-0.73,0.73] alt 77%
+   últ: isaias[-0.77,0.77] alt 81%
+24 venda           58.07–61.07 (3.00 s)  [altura mín. 25%]
+   1º: homem[-0.85,-0.15] alt 36% vend[0.01,0.68] alt 35%
+   últ: homem[-0.79,-0.14] alt 33% vend[0.01,0.64] alt 32%
+   ✗ 59.63 PALMA de vend na cabeça/barba (ponta dos dedos em v 519 < 523) | 59.67 PALMA de vend na cabeça/barba (ponta dos dedos em v 497 < 524) | 59.70 PALMA de vend na cabeça/barba (ponta dos dedos em v 488 < 524) | 59.73 PALMA de vend na cabeça/barba (ponta dos dedos em v 486 < 524) | 59.77 PALMA de vend na cabeça/barba (ponta dos dedos em v 486 < 524) | 59.80 PALMA de vend na cabeça/barba (ponta dos dedos em v 486 < 524) … (+37)
+objetos: nenhum cartão dentro de objeto
+objeto-chave (menor altura por plano): 13 nao e pao cesto vazio 17% | 14 nao satisfaz cesto vazio 17% | 17 oferece pão 21%
+olhos fechados: nenhum trecho > 2 s fora de oração
+TOTAL de quadros com problema: 1068
