@@ -1,0 +1,95 @@
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+01 paulo           0.00–2.20 (2.20 s)  [altura mín. 40%]
+   1º: paulo[-0.62,0.62] alt 63%
+   últ: paulo[-0.65,0.65] alt 66%
+02 galera          2.20–4.67 (2.47 s)  [altura mín. 25%]
+   1º: vizinha[-0.95,-0.42] alt 27% velho[-0.49,0.03] alt 27% fiel[-0.03,0.49] alt 27% moco[0.42,0.96] alt 27%
+   últ: vizinha[-0.97,-0.43] alt 27% velho[-0.50,0.03] alt 27% fiel[-0.03,0.50] alt 28% moco[0.43,0.97] alt 28%
+03 chuva           4.67–8.17 (3.50 s)  [altura mín. 40%]
+   1º: velho[-0.81,0.05] alt 44% fiel[-0.05,0.80] alt 43%
+   últ: velho[-0.84,0.05] alt 45% fiel[-0.05,0.83] alt 45%
+   ✗ 6.07 fiel: mãos JUNTAS no meio por 7 quadros (41 px < 110; antebraços em X) | 6.07 velho: mãos JUNTAS no meio por 7 quadros (41 px < 110; antebraços em X) | 6.67 fiel: OMBRO EM T (cotovelo v 431, mão junto do ombro) | 6.67 velho: OMBRO EM T (cotovelo v 431, mão junto do ombro) | 6.67 CABEÇAS DESENHADAS de fiel e velho com vão de 0.0 px (< 10.8 px = 1% da largura: os contornos se cobrem) [regra 195] | 6.70 CABEÇAS DESENHADAS de fiel e velho com vão de 0.0 px (< 10.8 px = 1% da largura: os contornos se cobrem) [regra 195] … (+48)
+04 vira            8.17–9.63 (1.47 s)  [altura mín. 40%]
+   1º: paulo[-0.78,0.78] alt 80%
+   últ: paulo[-0.81,0.81] alt 83%
+05 chuva planta    9.63–11.53 (1.90 s)  [altura mín. 25%]
+   1º: 
+   últ: 
+06 floresce        11.53–13.07 (1.53 s)  [altura mín. 30%]
+   1º: fiel[-0.84,0.05] alt 45%
+   últ: fiel[-0.86,0.05] alt 47%
+07 tudo mesmo      13.07–16.47 (3.40 s)  [altura mín. 40%]
+   1º: fiel[-0.68,0.68] alt 69%
+   últ: fiel[-0.71,0.71] alt 72%
+   ✗ 15.10 fiel: OMBRO EM T (cotovelo v 456, mão junto do ombro) | 15.13 fiel: OMBRO EM T (cotovelo v 413, mão junto do ombro) | 15.20 BRAÇO EM T (cotovelo na altura do ombro, antebraço caído): fiel-1 (4 quadros) | 15.20 BRAÇO EM T (cotovelo na altura do ombro, antebraço caído): fiel1 (4 quadros) | 15.23 COTOVELO de fiel (esquerdo) troca de lado num quadro | 15.23 COTOVELO de fiel (direito) troca de lado num quadro
+08 revelacao       16.47–18.37 (1.90 s)  [altura mín. 30%]
+   1º: paulo[-0.45,0.45] alt 46%
+   últ: paulo[-0.46,0.46] alt 48%
+09 conhecia        18.37–20.27 (1.90 s)  [altura mín. 40%]
+   1º: fiel[-0.42,0.73] alt 58%
+   últ: fiel[-0.44,0.77] alt 61%
+10 parecido        20.27–23.00 (2.73 s)  [altura mín. 30%]
+   1º: fiel[-0.91,-0.03] alt 45% jesus[0.03,0.92] alt 46%
+   últ: fiel[-0.95,-0.03] alt 47% jesus[0.03,0.96] alt 47%
+   ✗ 20.80 jesus: OMBRO EM T (cotovelo v 451, mão junto do ombro) | 20.83 jesus: OMBRO EM T (cotovelo v 409, mão junto do ombro) | 20.90 BRAÇO EM T (cotovelo na altura do ombro, antebraço caído): jesus-1 (4 quadros) | 20.90 BRAÇO EM T (cotovelo na altura do ombro, antebraço caído): jesus1 (4 quadros) | 20.93 BRAÇO EM T (cotovelo na altura do ombro, antebraço caído): jesus-1 (5 quadros) | 20.93 BRAÇO EM T (cotovelo na altura do ombro, antebraço caído): jesus1 (5 quadros) … (+9)
+11 irmaos          23.00–26.47 (3.47 s)  [altura mín. 25%]
+   1º: jesus[-0.33,0.33] alt 26%
+   últ: jesus[-0.35,0.35] alt 27%
+   ✗ 23.00 MÃO de vizinha na cabeça de fiel (3.0% do contorno) | 23.00 MÃO de velho na cabeça de moco (3.0% do contorno) | 23.00 MÃO esquerda de vizinha a 2.8% do contorno da própria cabeça/barba (< 3%: regra 199) | 23.00 MÃO esquerda de irma1 a 2.6% do contorno da própria cabeça/barba (< 3%: regra 199) | 23.00 MÃO esquerda de irma2 a 2.6% do contorno da própria cabeça/barba (< 3%: regra 199) | 23.03 MÃO de vizinha na cabeça de fiel (3.0% do contorno) … (+514)
+12 encaixa         26.47–27.57 (1.10 s)  [altura mín. 40%]
+   1º: paulo[-0.76,0.76] alt 78%
+   últ: paulo[-0.78,0.78] alt 80%
+13 pecas           27.57–29.17 (1.60 s)  [altura mín. 25%]
+   1º: fiel[-0.61,-0.03] alt 29%
+   últ: fiel[-0.66,-0.06] alt 30%
+14 predestinou     29.17–30.57 (1.40 s)  [altura mín. 40%]
+   1º: fiel[-0.91,0.46] alt 69%
+   últ: fiel[-0.95,0.47] alt 72%
+15 chamou          30.57–32.17 (1.60 s)  [altura mín. 25%]
+   1º: fiel[-0.63,0.17] alt 39%
+   últ: fiel[-0.43,0.31] alt 37%
+16 justificou      32.17–34.60 (2.43 s)  [altura mín. 30%]
+   1º: fiel[-0.79,0.12] alt 46%
+   últ: fiel[-0.14,0.75] alt 45%
+17 declarado       34.60–36.20 (1.60 s)  [altura mín. 40%]
+   1º: fiel[-0.77,0.61] alt 70%
+   últ: fiel[-0.80,0.64] alt 73%
+18 esforco         36.20–37.80 (1.60 s)  [altura mín. 40%]
+   1º: fiel[-0.96,0.77] alt 87%
+   últ: fiel[-1.00,0.80] alt 90%
+19 fe              37.80–39.00 (1.20 s)  [altura mín. 40%]
+   1º: fiel[-0.68,0.54] alt 62%
+   últ: fiel[-0.70,0.56] alt 64%
+20 ciclo           39.00–40.07 (1.07 s)  [altura mín. 25%]
+   1º: fiel[-0.38,0.34] alt 36%
+   últ: fiel[-0.16,0.51] alt 34%
+21 alto            40.07–41.50 (1.43 s)  [altura mín. 25%]
+   1º: fiel[-0.77,0.16] alt 46%
+   últ: fiel[-0.11,0.77] alt 45%
+22 glorificou      41.50–42.77 (1.27 s)  [altura mín. 40%]
+   1º: fiel[-0.74,0.59] alt 69%
+   últ: fiel[-0.76,0.61] alt 70%
+23 garantido       42.77–45.73 (2.97 s)  [altura mín. 25%]
+   1º: fiel[0.10,0.69] alt 30%
+   últ: fiel[0.04,0.58] alt 27%
+24 calma           45.73–48.13 (2.40 s)  [altura mín. 40%]
+   1º: fiel[-0.56,0.70] alt 64%
+   últ: fiel[-0.58,0.73] alt 67%
+   ✗ 46.90 fiel: mãos JUNTAS no meio por 7 quadros (20 px < 110; antebraços em X)
+25 caos            48.13–51.57 (3.43 s)  [altura mín. 25%]
+   1º: vizinha[-0.94,-0.41] alt 26% velho[-0.48,0.03] alt 26% fiel[-0.03,0.49] alt 27% moco[0.42,0.96] alt 27%
+   últ: vizinha[-0.96,-0.42] alt 27% velho[-0.49,0.03] alt 27% fiel[-0.03,0.50] alt 27% moco[0.43,0.98] alt 27%
+26 puxado          51.57–54.50 (2.93 s)  [altura mín. 30%]
+   1º: fiel[-0.04,0.69] alt 39% velho[-0.68,0.04] alt 38%
+   últ: fiel[-0.04,0.71] alt 40% velho[-0.70,0.04] alt 39%
+objetos: nenhum cartão dentro de objeto
+objeto-chave (menor altura por plano): 05 chuva planta muda 14% | 06 floresce planta 16%
+olhos fechados: nenhum trecho > 2 s fora de oração
+TOTAL de quadros com problema: 596

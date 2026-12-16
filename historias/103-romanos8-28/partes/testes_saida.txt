@@ -1,0 +1,57 @@
+cortado =>    ✗ 13.50 fiel cortado x[-2.00,-0.62] 
+citado =>    ✗ 0.10 paulo é citado na frase (0.08–0.32) e está fora do _foco 
+antebracoX =>    ✗ 35.00 fiel: ANTEBRAÇOS EM X 
+quadril =>    ✗ 33.03 MÃO NO QUADRIL com o cotovelo para fora: fiel1 (2 quadros) 
+cotoveloVira =>    ✗ 33.13 COTOVELO de fiel (direito) troca de lado num quadro 
+piscaChave =>    ✗ 29.67 fiel PISCA perto da palavra-chave (29.67 s) 
+fala =>    ✗ 8.90 FALA com olhos diferentes: fala(falaCalmo ↔ alegre) 
+brilho =>    ✗ 32.80–33.13 brilho 85→124 (> 30 em 0,5 s) 
+brilhoCorte =>    ✗ 26.47 BRILHO salta 88 → 156 em 0.17 s (atravessa o corte 11 irmaos → 12 encaixa) 
+cabecaFora =>  35.00 fiel: cabeça fora do quadro (em cima) com o tronco dentro 
+palmaVertical =>    ✗ 9.00 paulo fala com a PALMA VERTICAL (regra 75: palma para cima) 
+fatia =>  3.00 moco: FATIA na borda de lado do quadro 
+maosDadas =>    ✗ 24.00 MÃOS de fiel e jesus a 0.8% da largura (parecem de mãos dadas) 
+maoCabeca =>    ✗ 21.00 MÃO de fiel na cabeça de jesus (-14.0% do contorno) 
+bracoT =>    ✗ 31.70 BRAÇO EM T (cotovelo na altura do ombro, antebraço caído): fiel1 (4 quadros) 
+ceuFaixa =>    ✗ 3.00 céu cinza no alto (max−min 4, lum 74) 
+jumpCut =>    ✗ 34.62 JUMP CUT: fiel com 3% de tamanho e 9% de deslocamento no corte 16 justificou → 17 declarado 
+posePula =>    ✗ 34.62 POSE PULA NO CORTE: fiel (mão a 189 px) 16 justificou → 17 declarado 
+surge =>  3.53 CARTÃO velho SURGE de um quadro para o outro no plano 02 galera 
+rostoCapuz =>  3.00 ROSTO de vizinha coberto pela cabeça/turbante de velho (12 px < 141) 
+peitoBaixo =>    ✗ 47.20 MÃO NO PEITO de fiel fora do peito (u 262, v 545) 
+peitoVertical =>  47.20 MÃO NO PEITO de fiel com a palma VERTICAL (lê "oi"/"juro": regra 183) 
+peitoConcha =>  47.20 MÃO NO PEITO de fiel em CONCHA ('e': lê como tigelinha) 
+figClareado =>    ✗ 24.00 ROSTO de irma1 clareado por efeito +148% (vale para figurantes: regra 193) 
+altZero =>    ✗ 13.50 plano com _foco (fiel) e _alt = 0 (regra 112) 
+altZeroVerbo =>    ✗ 10.00 plano com verbo e _alt = 0 (regra 193) 
+pequeno =>    ✗ 3.00 vizinha pequeno 27% < 45% 
+semGrupo =>  3.00 GRUPO "galera": só 3 pessoas inteiras (< 4) 
+cabecaVeu =>  3.00 CABEÇAS DESENHADAS de vizinha e velho com vão de 0.0 px (< 10.8 px = 1% da largura: os contornos se cobrem) [regra 195] 
+tinge =>    ✗ 35.03 COR DO ROSTO de fiel muda 46% dentro do plano (> 15%: pele/roupa nunca mudam de cor) 
+tingeCorte =>    ✗ 36.23 COR DO ROSTO de fiel muda 38% no corte 17 declarado → 18 esforco (> 15%) 
+luzFrente =>  42.00 LUZ de Deus NA FRENTE do rosto de fiel (precisa ficar atrás do cartão: regra 13) 
+luzLonge =>    ✗ 31.00 CONTRALUZ longe de quem o recebe (posto com a posição de outro quadro) 
+colunaLonge =>  43.00 COLUNA de luz longe de quem a recebe (posta com a posição de outro quadro) 
+meio =>  46.30 MÃO esquerda de fiel no meio (v 560, abaixo de 2/3 do cinto ao queixo) com o cotovelo para fora por 7 quadros (regra 197) 
+familia =>    ✗ 34.62 EXPRESSÃO de fiel salta no corte 16 justificou → 17 declarado ('calmo' → 'abatido': regra 81) 
+degrauDentro =>    ✗ 33.10 fiel DENTRO do degrau 2 (pé em 0.32 m, topo em 0.44 m) 
+degrauNoAr =>    ✗ 33.10 fiel com o pé NO AR (0.56 m, degrau 2 com topo em 0.44 m) 
+brilhoCai =>    ✗ 39.02 BRILHO ATRÁS de fiel DIMINUI na subida (1.00 → 0.60) 
+brilhoSome =>    ✗ 33.00 BRILHO ATRÁS de fiel sumiu na escada 
+brilhoFrente =>  33.00 BRILHO de fiel NA FRENTE do cartão (regra 13) 
+plantaParada =>    ✗ 12.93 PLANTA sobe só -0.0% da tela (< 15%: regra 29) 
+plantaEncolhe =>    ✗ 12.53 PLANTA encolhe (1.07 → 0.50 m) 
+chuvaRosto =>    ✗ 14.00 GOTA (chuva) no rosto de fiel 
+caosCoroa =>    ✗ 50.00 CAOS sobre a cabeça de fiel (coroa: regra 116) 
+semMoldura =>    ✗ 19.00 METÁFORA sem a moldura (regra 59) 
+molduraRua =>    ✗ 14.00 MOLDURA fora da metáfora (no quarto ou na rua) 
+letra =>    ✗ 0.50 paulo com rolo de TRAÇOS (lê como escrita) 
+objPlanta =>    ✗ 10.00 OBJETO DO VERBO muda com 14% < 50% da altura 
+sentado =>  46.00 fiel SENTADO/AJOELHADO de frente (regra 196: lê em pé) 
+glowLonge =>    ✗ 46.00 BRILHO de fiel longe dele (posto com a posição de outro quadro) 
+maoBarba =>    ✗ 26.60 MÃO esquerda de paulo a -2.0% do contorno da própria cabeça/barba (< 3%: regra 199) 
+conchaBarba =>    ✗ 21.00 MÃO esquerda de jesus a -0.7% do contorno da própria cabeça/barba (< 3%: regra 199) 
+bracosX =>    ✗ 46.00 fiel: BRAÇOS EM X (os cotovelos no meio do peito) 
+keysBuraco =>    ✗ 30.63 PALAVRA da fala em 30.60–31.28 fora da KEYS_I (sem filtro de piscada) 
+cabeloJesus =>    ✗ 22.60 MÃO esquerda de jesus a -0.2% do cabelo/barba DESENHADO (< 3%: regra 199) 
+FIM
