@@ -1,0 +1,67 @@
+01 cananeia        0.00–2.70 (2.70 s)  [altura mín. 40%]
+   1º: cana[-0.78,0.78] alt 83%
+   últ: cana[-0.82,0.82] alt 87%
+02 filha           2.70–5.53 (2.83 s)  [altura mín. 25%]
+   1º: cana[0.17,0.88] alt 26%
+   últ: cana[0.18,0.92] alt 27%
+03 resolva         5.53–7.13 (1.60 s)  [altura mín. 40%]
+   1º: cana[-0.86,0.86] alt 91%
+   últ: cana[-0.90,0.90] alt 95%
+04 passando        7.13–8.33 (1.20 s)  [altura mín. 25%]
+   1º: jesus[-0.40,0.20] alt 32% d1[-0.91,-0.34] alt 30%
+   últ: jesus[0.29,0.90] alt 32% d1[-0.26,0.30] alt 30%
+05 atras           8.33–9.83 (1.50 s)  [altura mín. 30%]
+   1º: cana[-0.89,-0.04] alt 39%
+   últ: cana[0.00,0.73] alt 38%
+06 compaixao       9.83–13.03 (3.20 s)  [altura mín. 40%]
+   1º: cana[-0.76,0.76] alt 80%
+   últ: cana[-0.79,0.79] alt 84%
+07 silencio        13.03–16.83 (3.80 s)  [altura mín. 40%]
+   1º: jesus[-0.80,0.80] alt 85%
+   últ: jesus[-0.84,0.84] alt 89%
+08 incomodados     16.83–19.80 (2.97 s)  [altura mín. 25%]
+   1º: d1[-0.54,0.21] alt 40% d4[0.21,0.96] alt 39%
+   últ: d1[-0.97,-0.21] alt 40% d4[-0.21,0.54] alt 39%
+09 manda embora    19.80–22.17 (2.37 s)  [altura mín. 25%]
+   1º: jesus[-0.75,-0.17] alt 30% d1[-0.23,0.29] alt 28% d4[0.26,0.77] alt 27%
+   últ: jesus[-0.78,-0.19] alt 31% d1[-0.23,0.31] alt 28% d4[0.27,0.80] alt 28%
+10 direto          22.17–24.90 (2.73 s)  [altura mín. 30%]
+   1º: jesus[-0.82,-0.06] alt 40% d1[0.06,0.79] alt 38%
+   últ: jesus[-0.84,-0.06] alt 41% d1[0.06,0.81] alt 39%
+11 ovelhas         24.90–27.83 (2.93 s)  [altura mín. 40%]
+   1º: jesus[-0.81,0.81] alt 86%
+   últ: jesus[-0.85,0.85] alt 90%
+12 ajoelha         27.83–30.10 (2.27 s)  [altura mín. 25%]
+   1º: cana[-0.89,0.05] alt 33% jesus[-0.03,0.90] alt 33%
+   últ: cana[-0.90,0.05] alt 25% jesus[-0.03,0.96] alt 36%
+13 me ajuda        30.10–32.80 (2.70 s)  [altura mín. 40%]
+   1º: cana[-0.76,0.76] alt 42%
+   últ: cana[-0.80,0.80] alt 44%
+15 cachorrinhos    32.80–36.57 (3.77 s)  [altura mín. 40%]
+   1º: jesus[-0.82,0.82] alt 87%
+   últ: jesus[-0.87,0.87] alt 92%
+16 firme           36.57–40.07 (3.50 s)  [altura mín. 40%]
+   1º: cana[-0.78,0.78] alt 43%
+   últ: cana[-0.82,0.82] alt 45%
+17 migalhas        40.07–43.17 (3.10 s)
+   1º: 
+   últ: 
+18 olha            43.17–44.97 (1.80 s)  [altura mín. 25%]
+   1º: cana[-0.95,-0.00] alt 25% jesus[-0.08,0.91] alt 36%
+   últ: cana[-0.99,-0.00] alt 26% jesus[-0.08,0.94] alt 37%
+19 fe              44.97–48.13 (3.17 s)  [altura mín. 40%]
+   1º: jesus[-0.84,0.84] alt 89%
+   últ: jesus[-0.88,0.88] alt 93%
+20 cura            48.13–50.63 (2.50 s)
+   1º: 
+   últ: 
+21 silencio        50.63–53.23 (2.60 s)  [altura mín. 25%]
+   1º: cana[0.14,0.83] alt 26%
+   últ: cana[0.14,0.86] alt 27%
+22 fronteira       53.23–56.00 (2.77 s)  [altura mín. 25%]
+   1º: cana[-0.09,0.74] alt 44% filha[-0.63,-0.02] alt 32%
+   últ: cana[-0.09,0.76] alt 45% filha[-0.65,-0.03] alt 33%
+objetos: nenhum cartão dentro de objeto
+objeto-chave (menor altura por plano): 17 migalhas cachorrinho 21%
+olhos fechados: nenhum trecho > 2 s fora de oração
+OK: nenhum nomeado cortado ou bloqueado; planos conferidos
