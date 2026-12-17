@@ -1,0 +1,4 @@
+done /Users/meu-box/Desktop/vídeos/motor/historias/118-romanos11/out/video.mp4 1646 frames 36s
+video,54.866667,
+audio,54.860000
+→ /Users/meu-box/Desktop/vídeos/video/v119/115_rom-11-13-15-29-32_cartoon.mp4

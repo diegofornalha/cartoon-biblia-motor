@@ -1,0 +1,2 @@
+quadros com céu medido 1556 de 1646 | azul: menor max−min 47.5 em 43.00 s faixa 10% lum 92 | dourado: menor max−min 78.2 em 24.63 s faixa 5% lum 86 | faixas cinza 0 | quadros com branco estourado junto ao céu (≥60 px) 0 | maior 0 
+FRANJA NEUTRA em resolução cheia (corridas ≥ 3 px junto ao céu): quadros que acusam (≥ 1500 px) 0 de 1646 | maior 396 px em 32.47 s, faixa [x0,y,largura] [256,1240,48]

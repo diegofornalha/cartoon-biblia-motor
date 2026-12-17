@@ -1,0 +1,70 @@
+01 escreve         0.00–2.70 (2.70 s)  [altura mín. 40%]
+   1º: paulo[-0.76,0.22] alt 51%
+   últ: paulo[-0.79,0.23] alt 53%
+02 corre           2.70–5.13 (2.43 s)  [altura mín. 40%]
+   1º: paulo[-0.91,0.47] alt 73%
+   últ: paulo[-0.93,0.48] alt 74%
+03 cabeca          5.13–7.07 (1.93 s)  [altura mín. 40%]
+   1º: paulo[-0.54,0.27] alt 43%
+   últ: paulo[-0.55,0.28] alt 44%
+04 gentios         7.07–9.03 (1.97 s)  [altura mín. 25%]
+   1º: vizinha[-0.81,-0.28] alt 27% fiel[-0.26,0.26] alt 27% moco[0.28,0.81] alt 27%
+   últ: vizinha[-0.84,-0.29] alt 28% fiel[-0.27,0.27] alt 28% moco[0.29,0.84] alt 28%
+05 voces           9.03–11.93 (2.90 s)  [altura mín. 40%]
+   1º: paulo[-0.70,0.36] alt 56%
+   últ: paulo[-0.71,0.37] alt 57%
+06 ciume           11.93–14.43 (2.50 s)  [altura mín. 25%]
+   1º: povo1[0.27,0.91] alt 33% povo2[-0.94,-0.28] alt 34%
+   últ: povo1[0.29,0.95] alt 35% povo2[-0.98,-0.29] alt 35%
+07 salvar          14.43–15.73 (1.30 s)  [altura mín. 40%]
+   1º: povo1[-0.85,0.85] alt 89%
+   últ: povo1[-0.89,0.89] alt 94%
+08 solta           15.73–18.00 (2.27 s)  [altura mín. 40%]
+   1º: paulo[-0.79,0.39] alt 63%
+   últ: paulo[-0.81,0.40] alt 64%
+09 rejeicao        18.00–19.13 (1.13 s)  [altura mín. 25%]
+   1º: povo1[0.27,0.90] alt 33% povo2[-0.87,-0.26] alt 32%
+   últ: povo1[0.27,0.90] alt 33% povo2[-0.87,-0.26] alt 32%
+10 reconciliacao   19.13–21.00 (1.87 s)  [altura mín. 25%]
+   1º: vizinha[-0.88,-0.31] alt 30% fiel[-0.29,0.29] alt 31% moco[0.32,0.91] alt 31%
+   últ: vizinha[-0.90,-0.31] alt 31% fiel[-0.30,0.30] alt 31% moco[0.32,0.94] alt 32%
+11 reintegracao    21.00–22.70 (1.70 s)  [altura mín. 25%]
+   1º: povo1[-0.32,0.25] alt 30% povo2[-0.95,-0.37] alt 30%
+   últ: povo1[0.37,0.95] alt 30% povo2[-0.25,0.32] alt 30%
+12 vida            22.70–24.60 (1.90 s)
+   1º: 
+   últ: 
+13 ninguem         24.60–26.50 (1.90 s)  [altura mín. 40%]
+   1º: paulo[-0.54,0.27] alt 43%
+   últ: paulo[-0.55,0.28] alt 44%
+14 desobedientes   26.50–28.77 (2.27 s)  [altura mín. 25%]
+   1º: vizinha[-0.91,-0.32] alt 30% fiel[-0.29,0.29] alt 30% moco[0.32,0.91] alt 30%
+   últ: vizinha[-0.82,-0.29] alt 28% fiel[-0.26,0.26] alt 28% moco[0.29,0.82] alt 28%
+15 receberam       28.77–32.47 (3.70 s)  [altura mín. 25%]
+   1º: fiel[-0.33,0.33] alt 35%
+   últ: fiel[-0.34,0.34] alt 36%
+16 eles            32.47–34.70 (2.23 s)  [altura mín. 25%]
+   1º: povo1[0.26,0.88] alt 32% povo2[-0.84,-0.25] alt 31%
+   últ: povo1[0.27,0.90] alt 33% povo2[-0.87,-0.26] alt 32%
+17 dada            34.70–36.47 (1.77 s)  [altura mín. 25%]
+   1º: vizinha[-0.93,-0.32] alt 32% fiel[-0.30,0.30] alt 32% moco[0.33,0.96] alt 33%
+   últ: vizinha[-0.96,-0.33] alt 33% fiel[-0.31,0.31] alt 33% moco[0.34,0.99] alt 34%
+18 receberem       36.47–38.67 (2.20 s)  [altura mín. 25%]
+   1º: povo1[-0.33,0.33] alt 35%
+   últ: povo1[-0.34,0.34] alt 36%
+19 crava           38.67–40.87 (2.20 s)  [altura mín. 40%]
+   1º: paulo[-0.70,0.36] alt 56%
+   últ: paulo[-0.71,0.37] alt 57%
+20 irrevogaveis    40.87–44.27 (3.40 s)  [altura mín. 25%]
+   1º: povo1[0.25,0.85] alt 31% povo2[-0.88,-0.26] alt 32%
+   últ: povo1[0.25,0.85] alt 31% povo2[-0.88,-0.26] alt 32%
+21 fecha           44.27–45.97 (1.70 s)  [altura mín. 40%]
+   1º: paulo[-0.86,0.50] alt 59%
+   últ: paulo[-0.89,0.51] alt 60%
+22 todos           45.97–54.87 (8.90 s)  [altura mín. 25%]
+   1º: fiel[-0.88,-0.31] alt 30% povo1[-0.28,0.28] alt 30% moco[0.31,0.88] alt 30%
+   últ: fiel[-0.93,-0.33] alt 31% povo1[-0.30,0.30] alt 31% moco[0.33,0.93] alt 31%
+objetos: nenhum cartão dentro de objeto
+objeto-chave (menor altura por plano): 12 vida broto 21% | 21 fecha pergaminho 11%
+olhos fechados: nenhum trecho > 2 s fora de oração
+OK: nenhum nomeado cortado ou bloqueado; planos conferidos
