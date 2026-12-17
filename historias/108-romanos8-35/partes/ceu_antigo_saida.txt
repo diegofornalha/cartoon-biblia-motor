@@ -1,0 +1,1 @@
+quadros com céu medido 1691 de 1832 | azul: menor max−min 29.2 em 13.67 s faixa 10% lum 55 | dourado: menor max−min 56.6 em 47.77 s faixa 5% lum 139 | faixas cinza 0

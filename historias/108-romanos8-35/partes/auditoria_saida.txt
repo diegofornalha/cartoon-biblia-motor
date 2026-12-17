@@ -1,0 +1,95 @@
+01 escreve         0.00–1.27 (1.27 s)  [altura mín. 40%]
+   1º: paulo[-0.76,0.22] alt 51%
+   últ: paulo[-0.79,0.23] alt 53%
+02 galera          1.27–4.63 (3.37 s)  [altura mín. 25%]
+   1º: vizinha[-0.81,-0.28] alt 27% fiel[-0.26,0.26] alt 27% moco[0.28,0.81] alt 27%
+   últ: vizinha[-0.84,-0.29] alt 28% fiel[-0.27,0.27] alt 28% moco[0.29,0.84] alt 28%
+03 pressao         4.63–6.97 (2.33 s)  [altura mín. 25%]
+   1º: vizinha[-0.88,-0.31] alt 30% fiel[-0.29,0.29] alt 31% moco[0.32,0.91] alt 31%
+   últ: vizinha[-0.90,-0.31] alt 31% fiel[-0.30,0.30] alt 31% moco[0.32,0.94] alt 32%
+04 solta           6.97–9.03 (2.07 s)  [altura mín. 40%]
+   1º: paulo[-0.79,0.40] alt 63%
+   últ: paulo[-0.81,0.40] alt 64%
+05 separar         9.03–11.83 (2.80 s)  [altura mín. 40%]
+   1º: fiel[-0.40,0.40] alt 42%
+   últ: fiel[-0.42,0.42] alt 44%
+06 listando        11.83–13.10 (1.27 s)  [altura mín. 40%]
+   1º: paulo[-0.76,0.22] alt 51%
+   últ: paulo[-0.78,0.23] alt 52%
+07 tribulacao      13.10–14.87 (1.77 s)  [altura mín. 40%]
+   1º: fiel[-0.40,0.40] alt 41%
+   últ: fiel[-0.41,0.41] alt 43%
+08 perseguicao     14.87–15.87 (1.00 s)  [altura mín. 25%]
+   1º: moco[-0.74,-0.00] alt 34%
+   últ: moco[0.05,0.78] alt 34%
+09 fome nudez      15.87–17.23 (1.37 s)  [altura mín. 25%]
+   1º: vizinha[-0.90,-0.02] alt 45% pobre[0.02,0.90] alt 45%
+   últ: vizinha[-0.90,-0.02] alt 45% pobre[0.02,0.90] alt 45%
+10 perigo          17.23–18.07 (0.83 s)  [altura mín. 25%]
+   1º: fiel[-0.65,0.26] alt 36%
+   últ: fiel[-0.68,0.27] alt 37%
+11 espada          18.07–19.10 (1.03 s)  [altura mín. 25%]
+   1º: moco[-0.13,0.47] alt 32%
+   últ: moco[-0.35,0.25] alt 32%
+12 quebrar         19.10–21.73 (2.63 s)  [altura mín. 25%]
+   1º: fiel[-0.61,0.61] alt 45%
+   últ: fiel[-0.60,0.60] alt 33%
+13 responde        21.73–24.90 (3.17 s)  [altura mín. 40%]
+   1º: paulo[-0.79,0.39] alt 63%
+   últ: paulo[-0.81,0.40] alt 64%
+14 serio           24.90–26.97 (2.07 s)  [altura mín. 40%]
+   1º: paulo[-0.54,0.27] alt 43%
+   últ: paulo[-0.55,0.28] alt 44%
+15 doi             26.97–31.23 (4.27 s)  [altura mín. 40%]
+   1º: paulo[-0.70,0.36] alt 56%
+   últ: paulo[-0.71,0.37] alt 57%
+16 levanta         31.23–33.30 (2.07 s)  [altura mín. 25%]
+   1º: fiel[-0.70,0.70] alt 39%
+   últ: fiel[-0.75,0.75] alt 56%
+17 vencedor        33.30–34.70 (1.40 s)  [altura mín. 40%]
+   1º: fiel[-0.90,0.90] alt 95%
+   últ: fiel[-0.95,0.95] alt 100%
+18 amou            34.70–37.37 (2.67 s)  [altura mín. 25%]
+   1º: fiel[-0.33,0.33] alt 35%
+   últ: fiel[-0.34,0.34] alt 36%
+19 fecha           37.37–39.40 (2.03 s)  [altura mín. 40%]
+   1º: paulo[-0.86,0.50] alt 59%
+   últ: paulo[-0.89,0.51] alt 60%
+20 certeza         39.40–40.83 (1.43 s)  [altura mín. 40%]
+   1º: paulo[-0.85,0.85] alt 89%
+   últ: paulo[-0.87,0.87] alt 92%
+21 morte vida      40.83–42.23 (1.40 s)
+   1º: 
+   últ: 
+22 anjos           42.23–43.07 (0.83 s)  [altura mín. 25%]
+   1º: fiel[-0.25,0.25] alt 26% anjo1[-0.84,-0.33] alt 26% anjo2[0.33,0.84] alt 26%
+   últ: fiel[-0.25,0.25] alt 26% anjo1[-0.84,-0.33] alt 26% anjo2[0.33,0.84] alt 26%
+23 poderes         43.07–44.13 (1.07 s)  [altura mín. 40%]
+   1º: fiel[-0.47,0.47] alt 49%
+   últ: fiel[-0.48,0.48] alt 51%
+24 futuro          44.13–46.17 (2.03 s)  [altura mín. 25%]
+   1º: fiel[-0.97,-0.27] alt 37%
+   últ: fiel[0.27,0.97] alt 37%
+25a altura         46.17–47.00 (0.83 s)  [altura mín. 25%]
+   1º: fiel[-0.32,0.61] alt 40%
+   últ: fiel[-0.36,0.66] alt 43%
+25b profundidade   47.00–48.00 (1.00 s)  [altura mín. 25%]
+   1º: fiel[-0.24,0.60] alt 35%
+   últ: fiel[-0.25,0.62] alt 35%
+26 nada            48.00–50.23 (2.23 s)  [altura mín. 25%]
+   1º: fiel[-0.47,0.47] alt 48%
+   últ: fiel[-0.47,0.47] alt 48%
+27 amor            50.23–53.53 (3.30 s)  [altura mín. 40%]
+   1º: fiel[-0.85,0.85] alt 89%
+   últ: fiel[-0.89,0.89] alt 94%
+28 seguranca       53.53–57.20 (3.67 s)  [altura mín. 40%]
+   1º: fiel[-0.57,0.57] alt 60%
+   últ: fiel[-0.60,0.60] alt 63%
+29 desaba          57.20–61.07 (3.87 s)  [altura mín. 25%]
+   1º: fiel[-0.94,-0.35] alt 30%
+   últ: fiel[-0.96,-0.36] alt 31%
+objetos: nenhum cartão dentro de objeto
+objeto-chave (menor altura por plano): 09 fome nudez tigela vazia 11% | 19 fecha pergaminho 11% | 20 certeza pergaminho 26% | 21 morte vida lamparina e broto 19%
+olhos fechados: nenhum trecho > 2 s fora de oração
+OK: nenhum nomeado cortado ou bloqueado; planos conferidos
+rc=0

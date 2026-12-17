@@ -1,0 +1,5 @@
+done /Users/meu-box/Desktop/vídeos/motor/historias/108-romanos8-35/out/video.mp4 1831 frames 32s
+video,61.066667,
+audio,61.040000
+→ /Users/meu-box/Desktop/vídeos/video/v109/105_carta-de-sao-paulo-aos-romanos-8-35-37-39_cartoon.mp4
+rc=0
