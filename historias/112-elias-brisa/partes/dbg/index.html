@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#8aa}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { drawRobed } from './toon2.js';
+const g = document.getElementById('c').getContext('2d');
+const E = { pele: '#d9a47a', manto: '#8a6038', pelos: true, faixa: '#4a2e1a', cabelo: '#d8d2c8', estilo: 'longo', barba: '#e6e2da' };
+const V = [
+ [E, { e: 'sad' }],
+ [{ ...E, capuz: '#8a6038' }, { e: 'serenoN' }],
+ [{ ...E, capuz: '#8a6038' }, { e: 'reverente', queixo: 0.9 }],
+ [{ ...E, capuz: '#8a6038' }, { e: 'reverente', queixo: 0.5, cabeca: -6 }],
+ [{ ...E, capuz: '#8a6038', cabelo: '#8a6038' }, { e: 'neutral', rostoChao: true, queixo: 0.6 }],
+ [E, { e: 'choque' }],
+];
+window.render = t => { g.fillStyle = '#8aa'; g.fillRect(0, 0, 1080, 1920);
+  V.forEach(([D, p], i) => { g.save(); g.translate((i % 3) * 360, Math.floor(i / 3) * 520); g.scale(0.45, 0.45); g.translate(100, 0);
+    drawRobed(g, { armL: 0.3, bendL: -0.3, armR: 0.3, bendR: -0.3, ...p }, D); g.restore(); }); };
+window.render(0); window.READY = true; window.DUR = 1;
+</script></body></html>
