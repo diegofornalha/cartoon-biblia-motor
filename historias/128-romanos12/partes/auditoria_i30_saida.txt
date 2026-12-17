@@ -1,0 +1,57 @@
+01 escreve         0.00–2.20 (2.20 s)  [altura mín. 40%]
+   1º: paulo[-0.79,0.23] alt 50%
+   últ: paulo[-0.84,0.24] alt 52%
+02 galera          2.20–6.97 (4.77 s)  [altura mín. 25%]
+   1º: pobre[-0.92,-0.41] alt 26% vizinha[-0.47,0.03] alt 26% fiel[-0.03,0.46] alt 26% moco[0.40,0.89] alt 26%
+   últ: pobre[-0.94,-0.42] alt 27% vizinha[-0.48,0.03] alt 27% fiel[-0.03,0.48] alt 27% moco[0.42,0.93] alt 27%
+03 sincero         6.97–8.87 (1.90 s)  [altura mín. 40%]
+   1º: paulo[-0.54,0.27] alt 43%
+   últ: paulo[-0.55,0.28] alt 44%
+04 misericordia    8.87–11.57 (2.70 s)  [altura mín. 40%]
+   1º: paulo[-0.92,0.26] alt 63%
+   últ: paulo[-0.95,0.27] alt 64%
+05 entrega         11.57–13.50 (1.93 s)  [altura mín. 40%]
+   1º: fiel[-0.53,0.53] alt 55%
+   últ: fiel[-0.56,0.56] alt 59%
+06 sacrificio      13.50–16.60 (3.10 s)  [altura mín. 25%]
+   1º: fiel[-0.32,0.32] alt 34%
+   últ: fiel[-0.34,0.34] alt 35%
+07 ritual          16.60–19.70 (3.10 s)  [altura mín. 40%]
+   1º: paulo[-0.54,0.27] alt 43%
+   últ: paulo[-0.55,0.28] alt 44%
+08 racional        19.70–23.10 (3.40 s)  [altura mín. 40%]
+   1º: paulo[-0.82,0.25] alt 56%
+   últ: paulo[-0.83,0.26] alt 58%
+09 pao             23.10–26.30 (3.20 s)  [altura mín. 40%]
+   1º: vizinha[-0.00,0.93] alt 48% pobre[-0.91,0.00] alt 47%
+   últ: vizinha[-0.00,0.95] alt 50% pobre[-0.94,0.00] alt 49%
+10 padrao          26.30–28.00 (1.70 s)  [altura mín. 25%]
+   1º: fiel[-0.97,-0.48] alt 26% povo2[-0.11,0.38] alt 26% moco[0.32,0.81] alt 26%
+   últ: fiel[-0.83,-0.34] alt 26% povo2[0.03,0.51] alt 26% moco[0.45,0.94] alt 26%
+11 forma           28.00–29.80 (1.80 s)  [altura mín. 30%]
+   1º: fiel[0.01,0.83] alt 41%
+   últ: fiel[-0.93,-0.16] alt 39%
+12 pera            29.80–33.57 (3.77 s)  [altura mín. 40%]
+   1º: povo2[-0.88,0.02] alt 44% moco[0.02,0.88] alt 42%
+   últ: povo2[-0.94,0.01] alt 46% moco[0.03,0.95] alt 45%
+13 mente           33.57–36.77 (3.20 s)  [altura mín. 40%]
+   1º: fiel[-0.61,0.61] alt 65%
+   últ: fiel[-0.65,0.65] alt 69%
+14 jeito           36.77–41.00 (4.23 s)  [altura mín. 40%]
+   1º: paulo[-0.82,0.25] alt 56%
+   últ: paulo[-0.83,0.26] alt 58%
+15 direto          41.00–43.07 (2.07 s)  [altura mín. 40%]
+   1º: paulo[-0.79,0.17] alt 44%
+   últ: paulo[-0.81,0.17] alt 45%
+16 vontade         43.07–48.67 (5.60 s)  [altura mín. 25%]
+   1º: pobre[-0.92,-0.41] alt 26% vizinha[-0.47,0.03] alt 26% fiel[-0.03,0.46] alt 26% moco[0.40,0.89] alt 26%
+   últ: pobre[-0.94,-0.42] alt 27% vizinha[-0.48,0.03] alt 27% fiel[-0.03,0.48] alt 27% moco[0.42,0.94] alt 27%
+17 fora            48.67–52.60 (3.93 s)  [altura mín. 40%]
+   1º: paulo[-0.92,0.26] alt 63%
+   últ: paulo[-0.95,0.27] alt 64%
+18 dentro          52.60–56.97 (4.37 s)  [altura mín. 40%]
+   1º: fiel[-0.60,0.60] alt 62%
+   últ: fiel[-0.63,0.63] alt 66%
+objetos: nenhum cartão dentro de objeto
+olhos fechados: nenhum trecho > 2 s fora de oração
+OK: nenhum nomeado cortado ou bloqueado; planos conferidos
