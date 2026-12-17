@@ -1,0 +1,4 @@
+done /Users/meu-box/Desktop/vídeos/motor/historias/123-romanos11-33/out/video.mp4 1308 frames 32s
+video,43.600000,
+audio,43.596009
+→ /Users/meu-box/Desktop/vídeos/video/v124/120_carta-de-sao-paulo-aos-romanos-11-33-36_cartoon.mp4
