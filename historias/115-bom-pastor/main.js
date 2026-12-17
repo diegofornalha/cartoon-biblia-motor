@@ -772,18 +772,22 @@ function ovelha(la = '#fbf8f0', cara = '#3a3036', perna = cara) {
 //   para BAIXO, de perfil: PERNA_C), q.semPernas (as pernas dela somem: nos ombros quem aparece são as PATAS da frente do peito), q.bale 0..1 (a cabeça erguida chamando)
 // [revisão 1 · 4] as pernas da ovelha CARREGADA ficam PENDURADAS PARA BAIXO, de perfil (nunca apontadas para a câmera: viravam cilindros pretos de ponta), o par da frente
 //   em x +0,30 e o de trás em x −0,55 (fora do contorno do manto, dos dois lados), para as mãos do cartão ficarem desenhadas POR CIMA delas
+const PERNA_LEN = 0.37, PERNA_ERGUE = 0.07;   // [r3 · 1] do pivô à sola do casco; quanto o par que avança sobe (local)
 const PERNA_C = [0.36, 0.38, 0.05, 0, 0.60, -0.45];   // x da frente, y do pivô, z (o par lado a lado), giro para a frente (0), abertura, x de trás
 function bicho(a, x, z, ry, t, q = {}) {
   const { walk = null, cab = 0, vira = 0, s = 1, y = 0, pernas = 0, carrega = 0, bale = 0, semPernas = false } = q;
   a.G.visible = true; a.G.position.set(x, y, z); a.G.rotation.set(0, ry, 0); a.G.scale.setScalar(s); a.sombra.visible = y < 0.05;
-  const pul = walk === null ? 0 : Math.abs(Math.sin(walk)) * 0.03;
-  a.pernas.forEach((p, i) => { const [bx, by, bz] = p.userData.base, fr = i >= 2; p.visible = !semPernas;
-    p.position.set(lerp(bx, fr ? PERNA_C[0] : PERNA_C[5], carrega), lerp(by, PERNA_C[1], carrega), lerp(bz, i % 2 ? -PERNA_C[2] : PERNA_C[2], carrega));
-    p.rotation.set(-PERNA_C[3] * carrega, 0, walk === null ? lerp(pernas * Math.sin(t * 9 + i * 1.7) * 0.25, fr ? PERNA_C[4] : -PERNA_C[4], carrega) : Math.sin(walk + (i === 0 || i === 3 ? 0 : Math.PI)) * 0.5); });
-  a.corpo.position.y = pul;
-  a.H.position.set(0.36, 0.74 + pul - 0.18 * cab + 0.06 * bale, 0);
+  // [r3 · 1] o PASSO em PARES DIAGONAIS (0+3 e 1+2): o par de APOIO varre para trás COM o casco no chão (o corpo desce o que o giro sobe: nunca flutua) e o outro par
+  //   avança ERGUIDO; em todo quadro ≥ 2 cascos no chão (na troca, os 4). A sombra fica no chão.
+  const th = walk === null ? 0 : Math.sin(walk) * 0.5, desce = walk === null ? 0 : PERNA_LEN * (1 - Math.cos(th));
+  a.pernas.forEach((p, i) => { const [bx, by, bz] = p.userData.base, fr = i >= 2, par = i === 0 || i === 3 ? 1 : -1; p.visible = !semPernas;
+    const ergue = walk === null ? 0 : PERNA_ERGUE * Math.max(0, par * Math.cos(walk));   // avançando (o giro cresce para a frente) = no ar
+    p.position.set(lerp(bx, fr ? PERNA_C[0] : PERNA_C[5], carrega), lerp(by, PERNA_C[1], carrega) - desce + ergue, lerp(bz, i % 2 ? -PERNA_C[2] : PERNA_C[2], carrega));
+    p.rotation.set(-PERNA_C[3] * carrega, 0, walk === null ? lerp(pernas * Math.sin(t * 9 + i * 1.7) * 0.25, fr ? PERNA_C[4] : -PERNA_C[4], carrega) : par * th); });
+  a.corpo.position.y = -desce;
+  a.H.position.set(0.36, 0.74 - desce - 0.18 * cab + 0.06 * bale, 0);
   a.H.rotation.set(0, vira, -0.9 * cab + 0.35 * bale + Math.sin(t * 1.3 + x * 3) * 0.05);
-  a.rabo.position.y = 0.62 + Math.sin(t * 7 + x) * 0.015;
+  a.rabo.position.y = 0.62 - desce + Math.sin(t * 7 + x) * 0.015;
   a.G.updateMatrixWorld(true);
 }
 // a OVELHA PERDIDA (a protagonista: branquinha, a cara um pouco mais clara para ler de longe) e o REBANHO ("cem" / "noventa e nove": manchas de cor variadas, em
@@ -795,6 +799,7 @@ const REB0 = V3(PX - 1.2, 0, -3.8);   // o centro do rebanho
 const REB_S = 0.80;   // [revisão 1] o rebanho e a ovelha perdida (OV_S 0,65) menores: a ovelha carregada passa a ≤ 35% da altura do pastor (o PEGAR de 107 com dono); regra 157: 5% de diferença
 // [revisão 1 · 12] o REBANHO em BOLO irregular: cada ovelha virada para um lado qualquer (0–360°), e nenhuma trinca A → B → C com passos iguais (± 20%), virando ≤ 35° e
 //   viradas para o mesmo lado (± 35°): a "lagarta" (fila reta ou curva) do v116 não pode nascer (a O3 confere na tela)
+const REB_SEMENTES = [0, 1013, 2027, 3041, 4057, 5077, 6089, 7103, 8111, 9127];   // [r3 · 3] as sementes tentadas no sorteio do rebanho
 const REB_POS = (() => { const out = []; let i = 0; const dA = (a, b) => Math.abs(((a - b + 3 * Math.PI) % (2 * Math.PI)) - Math.PI);
   const lagarta = c => { const all = [...out, c]; for (const A of all) for (const B of all) for (const C of all) { if (A === B || B === C || A === C || (A !== c && B !== c && C !== c)) continue;
       const d1 = Math.hypot(B[0] - A[0], B[1] - A[1]), d2 = Math.hypot(C[0] - B[0], C[1] - B[1]); if (d1 > 1.5 || Math.abs(d2 - d1) > 0.2 * d1) continue;
@@ -811,10 +816,31 @@ const REB_POS = (() => { const out = []; let i = 0; const dA = (a, b) => Math.ab
   const lagT = c => { const all = [...out, c].map(p => { const s0 = tela(p[0], p[1]), s1 = tela(p[0] + 0.3 * Math.cos(p[2]), p[1] - 0.3 * Math.sin(p[2])); return [s0[0], -s0[1], Math.atan2(-(s1[1] - s0[1]), s1[0] - s0[0])]; }), ci = all.length - 1;
     for (let a = 0; a <= ci; a++) for (let b = 0; b <= ci; b++) for (let d = 0; d <= ci; d++) { if (a === b || b === d || a === d || (a !== ci && b !== ci && d !== ci)) continue; const A = all[a], B = all[b], C = all[d], d1 = Math.hypot(B[0] - A[0], B[1] - A[1]), d2 = Math.hypot(C[0] - B[0], C[1] - B[1]);
       if (d1 > 220 || Math.abs(d2 - d1) > 0.2 * d1) continue; if (dA(Math.atan2(B[1] - A[1], B[0] - A[0]), Math.atan2(C[1] - B[1], C[0] - B[0])) > 0.61) continue; if (dA(A[2], B[2]) < 0.61 && dA(B[2], C[2]) < 0.61 && dA(A[2], C[2]) < 0.61) return true; } return false; };
-  while (out.length < REB_N && i < 12000) { i++; const ang = rnd(i * 3.7) * Math.PI * 2, rr = Math.sqrt(rnd(i * 5.3)) * (0.88 + 0.14 * Math.sin(3 * ang + 1.3) + 0.09 * Math.sin(5 * ang + 0.4)), nx = 0.70 * rr * Math.cos(ang), ny = 0.17 + 0.33 * rr * Math.sin(ang);
+  // [r3 · 3] a LINHA de 3 com as ovelhas viradas para QUALQUER lado (a O3c), medida na TELA de cada câmera onde o rebanho aparece (07 no começo/meio/fim, 08 e 09), com
+  //   folga sobre a O3c (passos iguais ± 17%, virando ≤ 33°, passo até 1,65× a típica do plano): o sorteio já rejeita; o bolo fica (passos desiguais e uma curva)
+  const camL = (al, d, dy, fov, tip) => { const c = new THREE.PerspectiveCamera(fov, W / H, 0.05, 900); c.position.set(al[0], al[1] + dy, al[2] + d); c.lookAt(al[0], al[1], al[2]); c.updateMatrixWorld(); return { c, tip }; };
+  const a07 = [REB0.x + 0.4, 0.6, REB0.z + 0.6], cams3 = [camL(a07, 8.6, 3.4, 40, 110), camL(a07, 8.45, 3.35, 40, 110), camL(a07, 8.3, 3.3, 40, 110),
+    camL([REB0.x - 3.85, 0.45, REB0.z + 2.6], 5.4, 0.55, 38, 110), camL([REB0.x + 0.3, 0.95, REB0.z + 3.2], 7.0, 0.6, 40, 60)];
+  const linha3 = c => { const all = [...out, c], ci = all.length - 1;
+    for (const { c: cm, tip } of cams3) { const S = all.map(p => { const v = V3(p[0], 0, p[1]).project(cm); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H, v.z]; }), ok = S.map(q => q[2] < 1 && q[0] > -20 && q[0] < W + 20 && q[1] > -20 && q[1] < H + 20);
+      if (!ok[ci]) continue;
+      for (let a = 0; a <= ci; a++) for (let b = 0; b <= ci; b++) for (let d = 0; d <= ci; d++) { if (a === b || b === d || a === d || (a !== ci && b !== ci && d !== ci) || !ok[a] || !ok[b] || !ok[d]) continue;
+        const A = S[a], B = S[b], C = S[d], d1 = Math.hypot(B[0] - A[0], B[1] - A[1]), d2 = Math.hypot(C[0] - B[0], C[1] - B[1]);
+        if (d1 > 1.65 * tip || d1 < 0.018 * W || Math.abs(d2 - d1) > 0.17 * d1) continue; if (dA(Math.atan2(B[1] - A[1], B[0] - A[0]), Math.atan2(C[1] - B[1], C[0] - B[0])) > 0.58) continue; return true; } }
+    return false; };
+  // [r3 · 3] o chão do bolo (nx, ny normalizados → x, z) e o BURACO: o maior vão (px, na tela do 07) entre um ponto do MIOLO do bolo e a ovelha mais perto
+  const chao = (nx, ny) => { const dx = nx * 0.2047, dyy = fy + ny * 0.364 * uy, dzz = fz + ny * 0.364 * uz, tt = (0.3 - Cy) / dyy; return [ax + tt * dx, Cz + tt * dzz]; };
+  const buraco = () => { const S = out.map(p => tela(p[0], p[1])); let m = 0; for (let a = 0; a < 24; a++) for (const r of [0, 0.2, 0.4, 0.6]) { const ang = a / 24 * 2 * Math.PI, g = tela(...chao(0.70 * r * Math.cos(ang), 0.17 + 0.33 * r * Math.sin(ang)));
+      m = Math.max(m, Math.min(...S.map(q => Math.hypot(q[0] - g[0], q[1] - g[1])))); } return m; };
+  // vários sorteios (a mesma regra, sementes diferentes): fica o mais CHEIO e, entre eles, o de MENOR buraco no miolo (nada de ferradura nem anel)
+  const sorteia = off => { out.length = 0; i = 0;
+  while (out.length < REB_N && i < 15000) { i++; const j = i * 1.0 + off; const ang = rnd(j * 3.7) * Math.PI * 2, rr = Math.sqrt(rnd(j * 5.3)) * (0.88 + 0.14 * Math.sin(3 * ang + 1.3) + 0.09 * Math.sin(5 * ang + 0.4)), nx = 0.70 * rr * Math.cos(ang), ny = 0.17 + 0.33 * rr * Math.sin(ang);
     const dx = fz * 0 + nx * 0.2047, dyy = fy + ny * 0.364 * uy, dzz = fz + ny * 0.364 * uz, tt = (0.3 - Cy) / dyy, x = ax + tt * dx, z = Cz + tt * dzz;
-    const c = [x, z, rnd(i * 7.1) * Math.PI * 2, rnd(i * 2.3) > 0.45 ? 1 : 0];
-    if (out.every(([x2, z2]) => Math.hypot(x - x2, z - z2) > 0.64) && !lagarta(c) && !lagT(c) && !fila4(c)) out.push(c); }
+    const c = [x, z, rnd(j * 7.1) * Math.PI * 2, rnd(j * 2.3) > 0.45 ? 1 : 0];
+    if (out.every(([x2, z2]) => Math.hypot(x - x2, z - z2) > 0.64) && !lagarta(c) && !lagT(c) && !fila4(c) && !linha3(c)) out.push(c); }
+    return { off, n: out.length, b: buraco(), pos: out.map(p => [...p]) }; };
+  const tent = REB_SEMENTES.map(sorteia), nMax = Math.max(...tent.map(r => r.n)), best = tent.filter(r => r.n >= nMax - 1).sort((a, b) => a.b - b.b)[0];
+  out.length = 0; out.push(...best.pos); out.info = { off: best.off, n: best.n, buraco: best.b, tent: tent.map(r => [r.off, r.n, Math.round(r.b)]) };
   return out; })();
 // o rebanho no pasto (chamado DEPOIS da câmera do plano): pastando (cabeça baixa) ou de cabeça erguida; a ovelha que ficaria FATIADA pela borda em algum quadro do plano
 //   (3 amostras da câmera, como as nuvens e o cenário: regras 65/68/165) sai do plano inteiro
@@ -2131,13 +2157,13 @@ let _pernasP = null;   // [[A, B] × 4] do quadro (posto pelo pegaOvelha, usado 
 function arcoOmbro(sd, A, B, f, lag = 0) { const sx = OMBRO[sd], pa = [Math.hypot(A[0] - sx, A[1] - 455), Math.atan2(A[0] - sx, A[1] - 455)], pb = [Math.hypot(B[0] - sx, B[1] - 455), Math.atan2(B[0] - sx, B[1] - 455)];
   const g = lag > 0 ? (f < lag ? sm(f / lag) : 1) : 0, r = lag > 0 ? (f < lag ? lerp(pa[0], 241, g) : lerp(241, pb[0], (f - lag) / (1 - lag))) : lerp(pa[0], pb[0], f) + 5 * Math.sin(Math.PI * f);
   const a = lerp(pa[1], pb[1], lag > 0 ? sm(clamp((f - lag * 0.6) / (1 - lag * 0.6))) : f); return [sx + r * Math.sin(a), 455 + r * Math.cos(a)]; }
-const B_SOLTA = [474, 539];   // onde a mão direita deixa a barriga dela (b em 30,40), já com a ovelha subindo para o ombro
+const T_OMB = 30.64, T_PEITO = 30.98;   // [r3 · 2] a mão direita solta a barriga quando ela já descansa nos ombros (≤ 3 cm: 30,63) e chega à pata do peito antes do kB passar da metade (31,0)
 function pegaOvelha(k, x, z, pr, t) { preCartao(k, x, z, pr); const Rr = camR(), ryP = Math.atan2(-Rr.z, Rr.x);
   const C0 = OV_LAJE(), C3 = atras(poseCartao(k, 300 + OMB_DU, OMB_V), OMB_Z);
   // [revisão 2 · 1–4] a mão direita ESTICA até a barriga dela (ki) e ENCOSTA em "pega" (30,00), à vista; ela SOBE ao lado dele até os ombros (k1) com a mão embaixo da
   //   barriga (o cotovelo BAIXO); em 30,40 ela segue no embalo até os ombros e o braço pende por fora e sobe rente à barriga até o peito; a esquerda também (kL, a concha
   //   do motor, em tempos diferentes: as mãos nunca se encontram abaixo do cinto); as pernas penduram (kc) e, em "coloca", cada par vem PELO LADO, por cima do cinto, até a mão do seu lado (kB)
-  const ki = clamp((t - 29.80) / 0.20), k1 = ease(t, 30.05, 30.72), kc = ease(t, 30.20, 30.62), kL = clamp((t - 30.42) / 0.28), kB = ease(t, 30.78, 31.10);
+  const ki = clamp((t - 29.80) / 0.20), k1 = ease(t, 30.05, 30.72), kc = ease(t, 30.20, 30.62), kL = clamp((t - 30.42) / 0.28), kB = ease(t, 30.86, 31.15);
   const C = C0.clone().lerp(C3, k1); C.addScaledVector(atras(V3(0, 0, 0), 1), 0.08 * Math.sin(Math.PI * k1));   // um arco para TRÁS no meio da subida (longe do cartão)
   bicho(OVELHA_P, C.x, C.z, lerp(OV_RY, ryP, k1), t, { s: OV_S, y: k1 > 0 ? C.y - 0.56 * OV_S : LED_H, carrega: kc, cab: OMB_CAB * kc, vira: OMB_VIRA * kc, semPernas: true });
   OVELHA_P.G.updateMatrixWorld(true);
@@ -2147,15 +2173,16 @@ function pegaOvelha(k, x, z, pr, t) { preCartao(k, x, z, pr); const Rr = camR(),
   // a DIREITA
   let R; const m1 = [421, 690];
   if (t < 30.0) { const h = arcoOmbro(1, m1, b, sm(ki)); R = ikRamo(1, h[0], h[1], ki < 0.5 ? 1 : -1); }
-  else if (t < 30.40) R = ikRamo(1, b[0], b[1], -1);
-  else if (t < 30.55) R = angCaminho({ ...SOLTO_O, ...ikRamo(1, ...B_SOLTA, -1) }, SOLTO_O, (t - 30.40) / 0.15);   // solta a barriga (ela segue no embalo até os ombros) e o braço pende por FORA
-  else R = conchaDe(SOLTO_O, (t - 30.55) / 0.26, MAOS_PATAS);   // e sobe rente à barriga até o peito (a concha do motor, como a esquerda; nunca passa pela barba)
+  // [r3 · 2] a mão direita FICA na barriga dela (b) até ela DESCANSAR nos ombros (T_OMB: o corpo a < 3 cm do lugar); só então vem, curta, pela frente do peito até a pata
+  else if (t < T_OMB) R = ikRamo(1, b[0], b[1], -1);
+  else if (t < T_OMB + 0.10) R = angCaminho({ ...SOLTO_O, ...ikRamo(1, b[0], b[1], -1) }, SOLTO_O, (t - T_OMB) / 0.10);   // ela já descansa: a mão solta e o braço pende por FORA
+  else R = conchaDe(SOLTO_O, (t - T_OMB - 0.10) / (T_PEITO - T_OMB - 0.10), MAOS_PATAS);   // e sobe rente à barriga até o peito (a concha do motor; nunca passa pela barba)
   // a ESQUERDA: solta até 30,40; sobe rente à barriga até o peito (a concha do motor: o cotovelo colado ao corpo)
   const Lc = conchaDe(SOLTO_O, kL, MAOS_PATAS), arms = { ...SOLTO_O, armL: Lc.armL, bendL: Lc.bendL, armR: R.armR, bendR: R.bendR };
-  const toca = t >= 30.0 - 1e-6 && t < 30.40, naMao = t >= 30.04 && t < 30.40;
+  const toca = t >= 30.0 - 1e-6 && t < T_OMB, naMao = t >= 30.04 && t < T_OMB;
   // [revisão 2 · a] a PEGADA medida no DESENHO da ovelha (a lã da barriga, gB), nunca na mão; depois de 30,40 valem P2 (as mãos na ovelha desenhada) e O2 (nas patas)
   _pega = { nome: 'ovelha', naMao, tocando: toca, mao: poseCartao(k, ...bracoPos(arms, 1).mao), grip: gB.clone(), obj: OVELHA_P.G, dono: k, lado: 1, animal: true };
-  _ovProt = 'pega'; if (t >= 30.0 - 1e-6) _pegaOv = { k, esq: kB >= 0.5, dir: t < 30.40 || kB >= 0.5 }; _kpPega = kB; _pernasP = { P4 };
+  _ovProt = 'pega'; if (t >= 30.0 - 1e-6) _pegaOv = { k, esq: kB >= 0.5, dir: t < T_OMB || kB >= 0.5 }; _kpPega = kB; _pernasP = { P4 };
   return arms; }
 // o PÃO na mão (de 047/066: um pão redondo pequeno desenhado na mão, por baixo dos dedos), à altura do peito, cada um do seu lado
 const PAO_JR = { ...SOLTO_O, ...ikBaixo(1, 420, 560), paoMao: 'd' };
@@ -3012,7 +3039,12 @@ function auditoria115(res, vis) {
       let fila = null; for (let i = 0; i < q.length && !fila; i++) for (let j = 0; j < q.length && !fila; j++) { if (j === i) continue; const A = q[i], B = q[j], d1 = Math.hypot(B.x - A.x, B.y - A.y); if (d1 > 1.6 * tip || d1 < 0.02 * W) continue;
         for (let l = 0; l < q.length && !fila; l++) { if (l === i || l === j) continue; const C = q[l], d2 = Math.hypot(C.x - B.x, C.y - B.y); if (Math.abs(d2 - d1) > 0.15 * d1) continue;
           if (dAng(Math.atan2(B.y - A.y, B.x - A.x), Math.atan2(C.y - B.y, C.x - B.x)) > Math.PI / 6) continue; if (dAng(A.ang, B.ang) > Math.PI / 6 || dAng(B.ang, C.ang) > Math.PI / 6 || dAng(A.ang, C.ang) > Math.PI / 6) continue; fila = [A, B, C]; } }
-      if (fila) res.caixas.push(`REBANHO em FILA (regra 35: lagarta; 3 ovelhas em passos iguais, viradas para o mesmo lado, perto de x ${fila[1].x.toFixed(0)}, y ${fila[1].y.toFixed(0)})`); } }
+      if (fila) res.caixas.push(`REBANHO em FILA (regra 35: lagarta; 3 ovelhas em passos iguais, viradas para o mesmo lado, perto de x ${fila[1].x.toFixed(0)}, y ${fila[1].y.toFixed(0)})`);
+      // [revisão 3 · d] (O3c · regra 35) a mesma LINHA de 3 (passos iguais ± 15%, virando ≤ 30°, ≤ 1,6× a típica) com as ovelhas viradas para lados DIFERENTES também é fila
+      if (!fila) { let lin = null; for (let i = 0; i < q.length && !lin; i++) for (let j = 0; j < q.length && !lin; j++) { if (j === i) continue; const A = q[i], B = q[j], d1 = Math.hypot(B.x - A.x, B.y - A.y); if (d1 > 1.6 * tip || d1 < 0.02 * W) continue;
+          for (let l = 0; l < q.length && !lin; l++) { if (l === i || l === j) continue; const C = q[l], d2 = Math.hypot(C.x - B.x, C.y - B.y); if (Math.abs(d2 - d1) > 0.15 * d1) continue;
+            if (dAng(Math.atan2(B.y - A.y, B.x - A.x), Math.atan2(C.y - B.y, C.x - B.x)) > Math.PI / 6) continue; lin = [A, B, C, d2 / d1]; } }
+        if (lin) res.caixas.push(`REBANHO em LINHA de 3 (regra 35: passos iguais, viradas para lados diferentes, passo ×${lin[3].toFixed(2)}, perto de x ${lin[1].x.toFixed(0)}, y ${lin[1].y.toFixed(0)})`); } } }
   // (O4 · regras 65/68/181 + revisão 1 · 12) nenhuma ovelha do rebanho FATIADA pela borda do quadro, nem a menos de 5% da borda (INTERNA da moldura, quando à vista)
   for (const a of REBANHO) { if (!a.G.visible) continue; const b = new THREE.Box3().setFromObject(a.G); let dentro = 0, fora = 0, perto = 0;
     for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) { const q = proj(x, y, z); if (q[2] < 1 && Math.abs(q[0]) <= 1 && Math.abs(q[1]) <= 1) { dentro++; if (Math.abs(q[0]) > 1 - 2 * (mi + 0.05) || Math.abs(q[1]) > 1 - 2 * (mi + 0.05)) perto++; } else fora++; }
@@ -3030,13 +3062,24 @@ function auditoria115(res, vis) {
   //   a ≤ 2,5% da largura do ponto da pegada, que é um ponto do DESENHO do objeto (_pega.grip: a lã da barriga da ovelha), enquanto toca ou segura
   if (_pega && (_pega.naMao || _pega.tocando) && _pega.dono && _pose[_pega.dono] && _pose[_pega.dono].arms && cards[_pega.dono].m.visible) { const k = _pega.dono, [u, v] = bracoPos(_pose[k].arms, _pega.lado).mao, h = SPx(poseCartao(k, u, v)), g = SPx(_pega.grip), d = Math.hypot(h[0] - g[0], h[1] - g[1]) / W;
     if (d > 0.025) res.caixas.push(`PEGAR: a mão DESENHADA de ${k} a ${(d * 100).toFixed(1)}% da pegada no desenho de ${_pega.nome} (> 2,5%)`); }
+  // [revisão 3 · b] (P3b · regras 16/102) a OVELHA que se MOVE (o corpo anda > 0,5 mm de um quadro para o outro, no mesmo plano) tem APOIO: uma mão DESENHADA a ≤ 2,5%
+  //   da ovelha DESENHADA (lã, cabeça, pernas, patas), ou o OMBRO (o corpo a ≤ 3 cm do lugar onde ela descansa nos ombros de quem a carrega), ou o CHÃO/a laje (um casco
+  //   à vista a ≤ 3 cm do chão ou do topo da laje). Nada disso = ela FLUTUA
+  if (OVELHA_P.G.visible) { const f = Math.round(_t * 30), G = OVELHA_P.G.position.clone(), A = _ovMov[f - 1]; _ovMov[f] = { cena: _cena, G };
+    if (A && A.cena === _cena && A.G.distanceTo(G) > 0.0005) { let apoio = null; const fs = ovFormas();
+      for (const [k] of vis) { const po = _pose[k]; if (!po || !po.arms || apoio) continue; const u1 = pxU(k);
+        for (const sd of [-1, 1]) { const [u, v] = bracoPos(po.arms, sd).mao, h = SPx(poseCartao(k, u, v)), dm = Math.min(...fs.map(c => Math.hypot(h[0] - c.x, h[1] - c.y) - c.r)) - 19 * u1; if (dm <= 0.025 * W) { apoio = 'mão'; break; } } }
+      const ko = (_carrega || _pegaOv || {}).k; if (!apoio && ko && cards[ko].m.visible) { const C = atras(poseCartao(ko, 300 + OMB_DU, OMB_V), OMB_Z); if (G.distanceTo(V3(C.x, C.y - 0.56 * OV_S, C.z)) <= 0.03) apoio = 'ombro'; }
+      if (!apoio) for (const p of OVELHA_P.pernas) { if (!p.visible) continue; const y = p.localToWorld(V3(0, -0.37, 0)).y; if (y <= 0.03 || Math.abs(y - LED_H) <= 0.03) { apoio = 'chão'; break; } }
+      if (!apoio) res.caixas.push(`OVELHA SEM APOIO: se move sem mão, ombro ou chão (flutua; regras 16/102)`); } }
   // [revisão 2 · b] (V1 · regras 82/96) MÃO ABAIXO DO CINTO na frente do corpo (a VIRILHA): o punho desenhado abaixo do cinto (v > 615) e a menos de 105 px do meio (u 195–405)
-  //   por mais de 4 quadros seguidos (0,13 s: a passagem rente à barriga da concha do motor leva 3–4; a pose da revisão 2 ficava 6) = ERRO; as DUAS mãos ali juntas (< 110 px) em 2 quadros seguidos = ERRO
+  //   por mais de 3 quadros seguidos (0,1 s, regra 82) = ERRO; a ÚNICA exceção é a concha do motor do 05 (Jesus, as duas passagens do pão), até 4 quadros; as DUAS mãos ali juntas (< 110 px) em 2 quadros seguidos = ERRO
   { const f = Math.round(_t * 30); for (const [k] of vis) { const po = _pose[k]; if (!po || !po.arms || po.luz || po.aj > 0.3 || po.sd > 0.3) continue;
       const M = [-1, 1].map(sd => bracoPos(po.arms, sd).mao), z = M.map(([u, v]) => v > 615 && Math.abs(u - 300) < 105), A = _virAnt[k + '|' + (f - 1)], id = k + '|' + f;
       const n = z.map((d, i) => d ? ((A && A.cena === _cena ? A.n[i] : 0) + 1) : 0), j = z[0] && z[1] && Math.abs(M[1][0] - M[0][0]) < 110 ? ((A && A.cena === _cena ? A.j : 0) + 1) : 0;
       _virAnt[id] = { cena: _cena, n, j };
-      n.forEach((c, i) => { if (c > 4) res.caixas.push(`MÃO ${i ? 'direita' : 'esquerda'} de ${k} ABAIXO DO CINTO na frente do corpo (virilha: v ${M[i][1].toFixed(0)}, u ${M[i][0].toFixed(0)}) por ${c} quadros (regras 82/96)`); });
+      const conc05 = k === 'jesus' && _cena.startsWith('05') && ((_t >= 11.04 && _t <= 11.43) || (_t >= 12.01 && _t <= 12.40));   /* [revisão 3 · a] a concha do motor no 05 (pão: 11,04–11,43 e 12,01–12,40) leva 4 quadros; só ali */
+      n.forEach((c, i) => { if (c > (conc05 ? 4 : 3)) res.caixas.push(`MÃO ${i ? 'direita' : 'esquerda'} de ${k} ABAIXO DO CINTO na frente do corpo (virilha: v ${M[i][1].toFixed(0)}, u ${M[i][0].toFixed(0)}) por ${c} quadros (regras 82/96)`); });
       if (j > 1) res.caixas.push(`MÃOS de ${k} JUNTAS abaixo do cinto (virilha) por ${j} quadros (regras 82/96)`); } }
   // [revisão 2 · c] (V2 · regra 71) PUPILAS NO ALTO do olho (cima > 0,3): com o olho aberto lê como REVIRAR os olhos; o olhar para o alto é a cabeça erguida (ergue)
   for (const [k] of vis) { const po = _pose[k]; if (po && (po.cima || 0) > 0.3) res.caixas.push(`PUPILAS NO ALTO do olho de ${k} (cima ${po.cima.toFixed(2)} > 0,3: revirar os olhos, regra 71)`); }
@@ -3057,7 +3100,7 @@ function auditoria115(res, vis) {
       else if (cA !== cB) res.caixas.push(`OBJETO TROCA DE COR num quadro: as pernas da ovelha (${cA} → ${cB}, regras 2/43/160)`);
       else if (L.length && (gB / gA > 1.4 || gA / gB > 1.4)) res.caixas.push(`OBJETO TROCA DE FORMA num quadro: a grossura das pernas da ovelha × ${(gB / gA).toFixed(2)} (regras 2/43/160)`); } }
 }
-const _virAnt = {}, _pernaAnt = {};
+const _virAnt = {}, _pernaAnt = {}, _ovMov = {};
 const H_W = H / W;
 if (TESTE === 'keysBuraco') { const i = KEYS_I.findIndex(([a]) => Math.abs(a - 15.082) < 0.01); if (i >= 0) KEYS_I.splice(i, 1); }   // um buraco como o reprovado no v102 (uma palavra-chave sem proteção)
 
@@ -3197,8 +3240,10 @@ function testeQuebra(T, t) {
   // [revisão 2] os casos NOVOS, NO LIMITE
   // (a) a mão DESENHADA a 2,6% da pegada no desenho (a lã da barriga): o código não muda a pegada, só o cartão
   if (T === 'pegaGrip' && em('13') && Pp && t > 30.1 && t < 30.35) for (let i = 0; i < 6; i++) { const [u, v] = bracoPos(Pp.arms, 1).mao, h = SPx(poseCartao('pastor', u, v)), g = SPx(_pega.grip), d = Math.hypot(h[0] - g[0], h[1] - g[1]), ppu = pxU('pastor'); Object.assign(Pp.arms, ikRamo(1, u, v + (0.026 * W - d) / ppu, -1)); }
-  // (b) a mão abaixo do cinto na frente do corpo por 5 quadros (o limite é 4); as duas juntas ali por 2 quadros (o limite é 1)
-  if (T === 'virilha' && em('18') && Jp && t > 38.49 && t < 38.645) Object.assign(Jp.arms, ikRamo(1, 404, 616, 1));
+  // (b) a mão abaixo do cinto na frente do corpo (limite 3 quadros; só a concha do 05 vai a 4); as duas juntas ali por 2 quadros (o limite é 1)
+  if (T === 'virilha' && em('18') && Jp && t > 38.49 && t < 38.61) Object.assign(Jp.arms, ikRamo(1, 404, 616, 1));   // [revisão 3 · a] 4 quadros (o limite é 3)
+  if (T === 'virilha05' && em('05') && Jp && t > 11.59 && t < 11.71) Object.assign(Jp.arms, ikRamo(1, 404, 616, 1));   // no 05 FORA das passagens do pão: 4 quadros (o limite é 3)
+  if (T === 'virilha05janela' && em('05') && Jp && t > 11.09 && t < 11.245) Object.assign(Jp.arms, ikRamo(1, 404, 616, 1));   // DENTRO da passagem do pão: 5 quadros (o limite da exceção é 4)
   if (T === 'virilhaJuntas' && em('18') && Jp && t > 38.49 && t < 38.54) Object.assign(Jp.arms, ikRamo(-1, 250, 640, -1), ikRamo(1, 359, 640, 1));
   // (c) as pupilas no alto (cima 0,31; o limite é 0,3)
   if (T === 'pupilaAlta' && em('18') && Jp) Jp.cima = 0.31;
@@ -3215,10 +3260,21 @@ function testeQuebra(T, t) {
       const B = v[1].G, s0 = SPx(B.position), ppm = fPx() / cam.position.distanceTo(B.position); B.position.addScaledVector(R, 0.18 * tip / ppm); B.updateMatrixWorld(true); } }
   // (d) as mãos juntas nas patas, mas em v 561 (a exceção das patas só vale com as duas mãos em v ≤ 560)
   if (T === 'juntasPatas' && em('14') && Pp) Object.assign(Pp.arms, ikRamo(-1, 284, 561, -1), ikRamo(1, 316, 561, 1));
+  // [revisão 3 · b] APOIO NO LIMITE: a mão a 2,6% da ovelha desenhada (o limite é 2,5%); a ovelha a 3,1 cm do lugar dela nos ombros (3 cm), sem mão; o casco a 3,1 cm do chão (3 cm)
+  if (T === 'apoioMao' && em('13') && Pp && t > 30.1 && t < 30.35) { const fs = ovFormas(), u1 = pxU('pastor'), [u0, v0] = bracoPos(Pp.arms, 1).mao;
+    const dmU = u => { const h = SPx(poseCartao('pastor', u, v0)); return Math.min(...fs.map(c => Math.hypot(h[0] - c.x, h[1] - c.y) - c.r)) - 19 * u1; }; let a = 300, b = u0;
+    if (dmU(a) > 0.026 * W) { for (let i = 0; i < 30; i++) { const m = (a + b) / 2; if (dmU(m) > 0.026 * W) a = m; else b = m; } Object.assign(Pp.arms, ikRamo(1, a, v0, -1)); } }   // a mão DIREITA puxada para o corpo até 2,6% de TODA a ovelha desenhada
+  if (T === 'apoioOmbro' && em('13') && Pp && t > 30.75) { Object.assign(Pp.arms, SOLTO_O); MAO3.forEach(m => m.g.visible = false); const C = atras(poseCartao('pastor', 300 + OMB_DU, OMB_V), OMB_Z), d = Math.round(t * 30) % 2 ? 0.002 : -0.002;
+    OVELHA_P.G.position.set(C.x, C.y - 0.56 * OV_S + 0.031, C.z).addScaledVector(camR(), d); OVELHA_P.G.updateMatrixWorld(true); }
+  if (T === 'apoioChao' && em('08')) { OVELHA_P.pernas.forEach(p => p.rotation.set(0, 0, 0)); OVELHA_P.G.updateMatrixWorld(true); const y = Math.min(...OVELHA_P.pernas.map(p => p.localToWorld(V3(0, -0.37, 0)).y)); OVELHA_P.G.position.y += 0.031 - y; OVELHA_P.G.updateMatrixWorld(true); }
+  // [revisão 3 · d] 3 ovelhas em LINHA, viradas para lados diferentes (0°, 120°, 240°), o 2º passo 1,14× o 1º (o limite é ± 15%)
+  if (T === 'rebanhoLinha3' && em('07')) { const v = REBANHO.filter(a => a.G.visible).slice(0, 3), O = chao(-0.45, -0.55), R = camR(); [0, 0.42, 0.42 * 2.14].forEach((x, i) => { const P = O.clone().addScaledVector(R, x), a = v[i]; a.G.position.set(P.x, a.G.position.y, P.z); a.G.rotation.y = i * 2 * Math.PI / 3; a.G.updateMatrixWorld(true); }); }
   if (T === 'pegaEscondida' && em('13') && t > 30.1 && t < 30.4) { const Cb = OVELHA_P.corpo.getWorldPosition(V3(0, 0, 0)); ovMv(cam.position.clone().sub(Cb).setY(0).normalize().multiplyScalar(0.9)); }   // a ovelha NA FRENTE das mãos
   if (T === 'objetoCobreRosto' && em('13') && t > 30.1 && t < 30.4) { const F = frente(poseCartao('pastor', 330, 380), 0.35); OVELHA_P.G.position.set(F.x, F.y - 0.56 * OV_S, F.z); OVELHA_P.G.updateMatrixWorld(true); }
   if (T === 'objetoAtravessaCartao' && em('13') && t > 30.1 && t < 30.4) { const F = poseCartao('pastor', 300, 640); OVELHA_P.G.position.set(F.x, F.y - 0.56 * OV_S, F.z); OVELHA_P.G.updateMatrixWorld(true); }
-  if (T === 'ovelhaPula' && em('13') && t > 30.55 && t < 30.8 && Math.round(t * 30) % 2) { const Cb = OVELHA_P.corpo.getWorldPosition(V3(0, 0, 0)); ovMv(cam.position.clone().sub(Cb).setY(0).normalize().multiplyScalar(1.0)); }   // num quadro atrás, no outro na frente
+  // [revisão 3 · c] NO LIMITE: o centro do corpo a 2,5 cm ATRÁS do plano do cartão num quadro e 2,5 cm na FRENTE no outro (a menor travessia: 5 cm)
+  if (T === 'ovelhaPula' && em('13') && t > 30.75) { const m = cards.pastor.m, a = yawDe(m), n = V3(Math.sin(a), 0, Math.cos(a)); if (n.dot(cam.position.clone().sub(m.position)) < 0) n.negate();
+    const Cb = OVELHA_P.corpo.getWorldPosition(V3(0, 0, 0)), sd = n.dot(Cb.clone().sub(m.position)), alvo = Math.round(t * 30) % 2 ? 0.025 : -0.025; ovMv(n.multiplyScalar(alvo - sd)); }
   if (T === 'ombroMaoLonge' && em('14') && Pp) maoLonge(-1, 0.032, ovFormas().filter(c => c.tipo === 'pata'), true);   // NO LIMITE: 3,2% das patas
   if (T === 'ombroMaoEscondida' && em('14')) MAO3.forEach(m => m.g.visible = false);   // sem as mãos desenhadas por cima das patas (as duas: juntas, um disco cobre as duas mãos)
   if (T === 'jesusPalpebra' && em('18') && Jp) Jp.e = 'falaCalmo';

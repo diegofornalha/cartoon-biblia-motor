@@ -134,8 +134,10 @@ function testeQuebra(T, t) {
   // [revisão 2] os casos NOVOS, NO LIMITE
   // (a) a mão DESENHADA a 2,6% da pegada no desenho (a lã da barriga): o código não muda a pegada, só o cartão
   if (T === 'pegaGrip' && em('13') && Pp && t > 30.1 && t < 30.35) for (let i = 0; i < 6; i++) { const [u, v] = bracoPos(Pp.arms, 1).mao, h = SPx(poseCartao('pastor', u, v)), g = SPx(_pega.grip), d = Math.hypot(h[0] - g[0], h[1] - g[1]), ppu = pxU('pastor'); Object.assign(Pp.arms, ikRamo(1, u, v + (0.026 * W - d) / ppu, -1)); }
-  // (b) a mão abaixo do cinto na frente do corpo por 5 quadros (o limite é 4); as duas juntas ali por 2 quadros (o limite é 1)
-  if (T === 'virilha' && em('18') && Jp && t > 38.49 && t < 38.645) Object.assign(Jp.arms, ikRamo(1, 404, 616, 1));
+  // (b) a mão abaixo do cinto na frente do corpo (limite 3 quadros; só a concha do 05 vai a 4); as duas juntas ali por 2 quadros (o limite é 1)
+  if (T === 'virilha' && em('18') && Jp && t > 38.49 && t < 38.61) Object.assign(Jp.arms, ikRamo(1, 404, 616, 1));   // [revisão 3 · a] 4 quadros (o limite é 3)
+  if (T === 'virilha05' && em('05') && Jp && t > 11.59 && t < 11.71) Object.assign(Jp.arms, ikRamo(1, 404, 616, 1));   // no 05 FORA das passagens do pão: 4 quadros (o limite é 3)
+  if (T === 'virilha05janela' && em('05') && Jp && t > 11.09 && t < 11.245) Object.assign(Jp.arms, ikRamo(1, 404, 616, 1));   // DENTRO da passagem do pão: 5 quadros (o limite da exceção é 4)
   if (T === 'virilhaJuntas' && em('18') && Jp && t > 38.49 && t < 38.54) Object.assign(Jp.arms, ikRamo(-1, 250, 640, -1), ikRamo(1, 359, 640, 1));
   // (c) as pupilas no alto (cima 0,31; o limite é 0,3)
   if (T === 'pupilaAlta' && em('18') && Jp) Jp.cima = 0.31;
@@ -152,10 +154,21 @@ function testeQuebra(T, t) {
       const B = v[1].G, s0 = SPx(B.position), ppm = fPx() / cam.position.distanceTo(B.position); B.position.addScaledVector(R, 0.18 * tip / ppm); B.updateMatrixWorld(true); } }
   // (d) as mãos juntas nas patas, mas em v 561 (a exceção das patas só vale com as duas mãos em v ≤ 560)
   if (T === 'juntasPatas' && em('14') && Pp) Object.assign(Pp.arms, ikRamo(-1, 284, 561, -1), ikRamo(1, 316, 561, 1));
+  // [revisão 3 · b] APOIO NO LIMITE: a mão a 2,6% da ovelha desenhada (o limite é 2,5%); a ovelha a 3,1 cm do lugar dela nos ombros (3 cm), sem mão; o casco a 3,1 cm do chão (3 cm)
+  if (T === 'apoioMao' && em('13') && Pp && t > 30.1 && t < 30.35) { const fs = ovFormas(), u1 = pxU('pastor'), [u0, v0] = bracoPos(Pp.arms, 1).mao;
+    const dmU = u => { const h = SPx(poseCartao('pastor', u, v0)); return Math.min(...fs.map(c => Math.hypot(h[0] - c.x, h[1] - c.y) - c.r)) - 19 * u1; }; let a = 300, b = u0;
+    if (dmU(a) > 0.026 * W) { for (let i = 0; i < 30; i++) { const m = (a + b) / 2; if (dmU(m) > 0.026 * W) a = m; else b = m; } Object.assign(Pp.arms, ikRamo(1, a, v0, -1)); } }   // a mão DIREITA puxada para o corpo até 2,6% de TODA a ovelha desenhada
+  if (T === 'apoioOmbro' && em('13') && Pp && t > 30.75) { Object.assign(Pp.arms, SOLTO_O); MAO3.forEach(m => m.g.visible = false); const C = atras(poseCartao('pastor', 300 + OMB_DU, OMB_V), OMB_Z), d = Math.round(t * 30) % 2 ? 0.002 : -0.002;
+    OVELHA_P.G.position.set(C.x, C.y - 0.56 * OV_S + 0.031, C.z).addScaledVector(camR(), d); OVELHA_P.G.updateMatrixWorld(true); }
+  if (T === 'apoioChao' && em('08')) { OVELHA_P.pernas.forEach(p => p.rotation.set(0, 0, 0)); OVELHA_P.G.updateMatrixWorld(true); const y = Math.min(...OVELHA_P.pernas.map(p => p.localToWorld(V3(0, -0.37, 0)).y)); OVELHA_P.G.position.y += 0.031 - y; OVELHA_P.G.updateMatrixWorld(true); }
+  // [revisão 3 · d] 3 ovelhas em LINHA, viradas para lados diferentes (0°, 120°, 240°), o 2º passo 1,14× o 1º (o limite é ± 15%)
+  if (T === 'rebanhoLinha3' && em('07')) { const v = REBANHO.filter(a => a.G.visible).slice(0, 3), O = chao(-0.45, -0.55), R = camR(); [0, 0.42, 0.42 * 2.14].forEach((x, i) => { const P = O.clone().addScaledVector(R, x), a = v[i]; a.G.position.set(P.x, a.G.position.y, P.z); a.G.rotation.y = i * 2 * Math.PI / 3; a.G.updateMatrixWorld(true); }); }
   if (T === 'pegaEscondida' && em('13') && t > 30.1 && t < 30.4) { const Cb = OVELHA_P.corpo.getWorldPosition(V3(0, 0, 0)); ovMv(cam.position.clone().sub(Cb).setY(0).normalize().multiplyScalar(0.9)); }   // a ovelha NA FRENTE das mãos
   if (T === 'objetoCobreRosto' && em('13') && t > 30.1 && t < 30.4) { const F = frente(poseCartao('pastor', 330, 380), 0.35); OVELHA_P.G.position.set(F.x, F.y - 0.56 * OV_S, F.z); OVELHA_P.G.updateMatrixWorld(true); }
   if (T === 'objetoAtravessaCartao' && em('13') && t > 30.1 && t < 30.4) { const F = poseCartao('pastor', 300, 640); OVELHA_P.G.position.set(F.x, F.y - 0.56 * OV_S, F.z); OVELHA_P.G.updateMatrixWorld(true); }
-  if (T === 'ovelhaPula' && em('13') && t > 30.55 && t < 30.8 && Math.round(t * 30) % 2) { const Cb = OVELHA_P.corpo.getWorldPosition(V3(0, 0, 0)); ovMv(cam.position.clone().sub(Cb).setY(0).normalize().multiplyScalar(1.0)); }   // num quadro atrás, no outro na frente
+  // [revisão 3 · c] NO LIMITE: o centro do corpo a 2,5 cm ATRÁS do plano do cartão num quadro e 2,5 cm na FRENTE no outro (a menor travessia: 5 cm)
+  if (T === 'ovelhaPula' && em('13') && t > 30.75) { const m = cards.pastor.m, a = yawDe(m), n = V3(Math.sin(a), 0, Math.cos(a)); if (n.dot(cam.position.clone().sub(m.position)) < 0) n.negate();
+    const Cb = OVELHA_P.corpo.getWorldPosition(V3(0, 0, 0)), sd = n.dot(Cb.clone().sub(m.position)), alvo = Math.round(t * 30) % 2 ? 0.025 : -0.025; ovMv(n.multiplyScalar(alvo - sd)); }
   if (T === 'ombroMaoLonge' && em('14') && Pp) maoLonge(-1, 0.032, ovFormas().filter(c => c.tipo === 'pata'), true);   // NO LIMITE: 3,2% das patas
   if (T === 'ombroMaoEscondida' && em('14')) MAO3.forEach(m => m.g.visible = false);   // sem as mãos desenhadas por cima das patas (as duas: juntas, um disco cobre as duas mãos)
   if (T === 'jesusPalpebra' && em('18') && Jp) Jp.e = 'falaCalmo';

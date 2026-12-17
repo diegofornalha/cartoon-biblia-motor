@@ -122,13 +122,13 @@ pegaLonge 30.9 31.2 PEGAR: a mão esquerda de pastor a 3.2%
 pegaEscondida 30.15 30.35 ESCONDIDA atrás
 objetoCobreRosto 30.15 30.35 ROSTO/BARBA de pastor
 objetoAtravessaCartao 30.15 30.35 ATRAVESSA o cartão
-ovelhaPula 30.5 30.85 PASSA de
+ovelhaPula 30.7 30.95 PASSA de
 jesusPalpebra 38.5 38.9 pálpebras caídas
 cajadoSome 23.5 23.9 CAJADO sumiu
 luzCeuAntes 41.3 41.55 LUZ DIVINA fora do CÉU
 cargaDor 35.0 35.4 carregada com cara de dor
 pegaGrip 30.05 30.4 PEGAR: a mão DESENHADA de pastor a 2.6%
-virilha 38.4 38.9 ABAIXO DO CINTO na frente do corpo (virilha: v 616, u 404) por 5
+virilha 38.4 38.9 ABAIXO DO CINTO na frente do corpo (virilha: v 616, u 404) por 4
 virilhaJuntas 38.4 38.9 JUNTAS abaixo do cinto (virilha) por 2
 pupilaAlta 38.5 38.9 PUPILAS NO ALTO do olho de jesus (cima 0.31
 portaFatiada 33.6 34.0 CENÁRIO FATIADO
@@ -137,6 +137,12 @@ pernaForma 30.4 30.7 TROCA DE FORMA
 pernaSome 30.4 30.7 pernas da ovelha de 4 para 3
 rebanhoColuna 17.0 17.4 REBANHO em COLUNA
 juntasPatas 31.5 32.0 JUNTAS no meio
+virilha05 11.5 11.8 MÃO direita de jesus ABAIXO DO CINTO na frente do corpo (virilha: v 616, u 404) por 4
+virilha05janela 11.0 11.3 MÃO direita de jesus ABAIXO DO CINTO na frente do corpo (virilha: v 616, u 404) por 5
+apoioMao 30.05 30.4 OVELHA SEM APOIO
+apoioOmbro 30.7 31.0 OVELHA SEM APOIO
+apoioChao 18.6 19.0 OVELHA SEM APOIO
+rebanhoLinha3 17.0 17.4 REBANHO em LINHA de 3 (regra 35: passos iguais, viradas para lados diferentes, passo ×1.14
 L
 # a partida (regra 38) e o jump cut entre planos (regra 78) só existem no audit.mjs: a cópia com faixa e ?teste= (partes/audit-faixa.mjs = audit.mjs + TESTE/TA/TB)
 r=$(TESTE=jumpCut78 TA=22.5 TB=24.0 node $H/partes/audit-faixa.mjs $H | tr '|' '\n' | grep -m1 'JUMP CUT de pastor no corte 09' | cut -c1-150); echo "jumpCut78 => ${r:-NÃO FALHOU}"
