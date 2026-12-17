@@ -1,0 +1,72 @@
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+01 povo            0.00–3.20 (3.20 s)  [altura mín. 25%]
+   1º: pv1[-0.83,-0.27] alt 30% pv2[-0.27,0.25] alt 28% pv3[0.29,0.84] alt 29%
+   últ: pv1[-0.84,-0.27] alt 30% pv2[-0.28,0.25] alt 28% pv3[0.28,0.84] alt 29%
+02 atencao         3.20–6.77 (3.57 s)  [altura mín. 30%]
+   1º: pv2[-0.81,0.03] alt 44% anc1[-0.04,0.76] alt 42%
+   últ: pv2[-0.84,0.03] alt 46% anc1[-0.04,0.79] alt 44%
+03 chega           6.77–8.03 (1.27 s)  [altura mín. 25%]
+   1º: pv1[-0.92,-0.41] alt 26% pv2[-0.03,0.48] alt 27% anc1[0.44,0.94] alt 26%
+   últ: pv1[-0.92,-0.41] alt 26% pv2[-0.03,0.48] alt 27% anc1[0.44,0.94] alt 26%
+04 justica         8.03–10.37 (2.33 s)  [altura mín. 40%]
+   1º: anc1[-0.01,0.85] alt 45% pv1[-0.82,0.01] alt 43%
+   últ: anc1[-0.00,0.88] alt 46% pv1[-0.86,0.00] alt 45%
+05 salvacao        10.37–12.40 (2.03 s)  [altura mín. 40%]
+   1º: pv2[-0.82,0.82] alt 87%
+   últ: pv2[-0.87,0.87] alt 93%
+06 estrangeiros    12.40–15.47 (3.07 s)  [altura mín. 25%]
+   1º: es1[-0.93,-0.40] alt 28% es2[-0.07,0.42] alt 26% es4[0.41,0.93] alt 27%
+   últ: es1[-0.93,-0.40] alt 28% es2[-0.07,0.42] alt 26% es4[0.41,0.93] alt 27%
+07 unem            15.47–18.50 (3.03 s)  [altura mín. 40%]
+   1º: es1[-0.83,-0.03] alt 42% es2[0.03,0.82] alt 42%
+   últ: es1[-0.85,-0.03] alt 43% es2[0.03,0.85] alt 44%
+08 vem             18.50–20.00 (1.50 s)  [altura mín. 25%]
+   1º: es1[-0.61,-0.08] alt 28% es2[-0.11,0.38] alt 26% es4[0.35,0.87] alt 27%
+   últ: es1[-0.90,-0.37] alt 28% es2[-0.39,0.11] alt 26% es4[0.07,0.58] alt 27%
+09 sabado          20.00–22.27 (2.27 s)  [altura mín. 30%]
+   1º: es3[-0.72,0.21] alt 48%
+   últ: es3[-0.59,0.24] alt 43%
+10 alianca         22.27–24.97 (2.70 s)  [altura mín. 25%]
+   1º: es1[-0.91,-0.41] alt 26% es2[-0.44,0.03] alt 25% es4[-0.01,0.48] alt 26% es3[0.46,0.94] alt 25%
+   últ: es1[-0.92,-0.41] alt 27% es2[-0.45,0.03] alt 25% es4[-0.01,0.49] alt 26% es3[0.46,0.95] alt 25%
+11 condicao        24.97–27.67 (2.70 s)  [altura mín. 40%]
+   1º: es2[-0.85,0.85] alt 90%
+   últ: es2[-0.89,0.89] alt 94%
+12 suspense        27.67–31.10 (3.43 s)  [altura mín. 40%]
+   1º: es1[-0.58,0.58] alt 62%
+   últ: es1[-0.61,0.61] alt 65%
+13 aceito          31.10–33.57 (2.47 s)  [altura mín. 45%]
+   1º: es1[-0.82,0.82] alt 87%
+   últ: es1[-0.85,0.85] alt 90%
+14 monte           33.57–36.00 (2.43 s)  [altura mín. 25%]
+   1º: es1[-0.41,0.12] alt 28% es2[-0.87,-0.36] alt 27%
+   últ: es1[0.37,0.90] alt 28% es2[-0.12,0.38] alt 27%
+15 alegro          36.00–38.47 (2.47 s)  [altura mín. 28%]
+   1º: es1[-0.84,-0.26] alt 31% es2[0.26,0.86] alt 31%
+   últ: es1[-0.86,-0.26] alt 31% es2[0.27,0.88] alt 32%
+16 sacrificios     38.47–41.03 (2.57 s)  [altura mín. 30%]
+   1º: es1[-0.78,0.04] alt 43%
+   últ: es1[-0.80,0.05] alt 44%
+17 aceitos         41.03–43.23 (2.20 s)  [altura mín. 25%]
+   1º: es1[-0.84,-0.30] alt 28%
+   últ: es1[-0.87,-0.31] alt 29%
+18 acolhe          43.23–45.70 (2.47 s)  [altura mín. 25%]
+   1º: es2[-0.96,-0.43] alt 27% pv2[-0.46,0.02] alt 26% anc1[-0.00,0.50] alt 27% es1[0.45,0.95] alt 26%
+   últ: es2[-0.96,-0.43] alt 28% pv2[-0.47,0.02] alt 26% anc1[0.00,0.51] alt 27% es1[0.45,0.95] alt 26%
+19 casa            45.70–47.57 (1.87 s)  [altura mín. 40%]
+   1º: anc1[-0.86,0.04] alt 48% es1[-0.03,0.80] alt 44%
+   últ: anc1[-0.91,0.04] alt 50% es1[-0.03,0.84] alt 46%
+20 todos           47.57–50.50 (2.93 s)  [altura mín. 25%]
+   1º: es2[-0.95,-0.43] alt 27% pv2[-0.46,0.02] alt 26% anc1[-0.00,0.50] alt 27% es1[0.45,0.94] alt 25%
+   últ: es2[-0.95,-0.42] alt 27% pv2[-0.46,0.02] alt 26% anc1[0.00,0.50] alt 27% es1[0.45,0.94] alt 25%
+objetos: nenhum cartão dentro de objeto
+objeto-chave (menor altura por plano): 16 sacrificios oferta 11%
+olhos fechados: nenhum trecho > 2 s fora de oração
+OK: nenhum nomeado cortado ou bloqueado; planos conferidos
