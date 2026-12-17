@@ -1,0 +1,889 @@
+{
+"timestamps": [
+{
+"word": "o",
+"start": 0.04,
+"end": 0.07
+},
+{
+"word": "sobna",
+"start": 0.06,
+"end": 0.38
+},
+{
+"word": "tá",
+"start": 0.38,
+"end": 0.51
+},
+{
+"word": "lá,",
+"start": 0.51,
+"end": 0.64
+},
+{
+"word": "bem",
+"start": 0.77,
+"end": 0.938
+},
+{
+"word": "instalado",
+"start": 1.082,
+"end": 1.58
+},
+{
+"word": "como",
+"start": 1.58,
+"end": 1.85
+},
+{
+"word": "administrador",
+"start": 1.85,
+"end": 2.73
+},
+{
+"word": "do",
+"start": 2.73,
+"end": 2.86
+},
+{
+"word": "palácio,",
+"start": 2.86,
+"end": 3.29
+},
+{
+"word": "achando",
+"start": 3.62,
+"end": 3.91
+},
+{
+"word": "que",
+"start": 3.91,
+"end": 4.06
+},
+{
+"word": "o",
+"start": 4.06,
+"end": 4.14
+},
+{
+"word": "cargo",
+"start": 4.14,
+"end": 4.36
+},
+{
+"word": "dele",
+"start": 4.36,
+"end": 4.56
+},
+{
+"word": "tá",
+"start": 4.56,
+"end": 4.68
+},
+{
+"word": "garantido.",
+"start": 4.68,
+"end": 5.387
+},
+{
+"word": "aí",
+"start": 5.735,
+"end": 5.84
+},
+{
+"word": "o",
+"start": 5.84,
+"end": 5.9
+},
+{
+"word": "senhor",
+"start": 5.9,
+"end": 6.32
+},
+{
+"word": "vira",
+"start": 6.32,
+"end": 6.76
+},
+{
+"word": "pra",
+"start": 6.76,
+"end": 6.81
+},
+{
+"word": "ele",
+"start": 6.81,
+"end": 7.02
+},
+{
+"word": "e",
+"start": 7.02,
+"end": 7.09
+},
+{
+"word": "manda,",
+"start": 7.09,
+"end": 7.45
+},
+{
+"word": "bem",
+"start": 7.52,
+"end": 7.73
+},
+{
+"word": "seco:",
+"start": 7.73,
+"end": 8.01
+},
+{
+"word": "“eu",
+"start": 8.25,
+"end": 8.29
+},
+{
+"word": "vou",
+"start": 8.29,
+"end": 8.5
+},
+{
+"word": "te",
+"start": 8.546,
+"end": 8.66
+},
+{
+"word": "afastar",
+"start": 8.66,
+"end": 9.13
+},
+{
+"word": "do",
+"start": 9.13,
+"end": 9.31
+},
+{
+"word": "teu",
+"start": 9.31,
+"end": 9.48
+},
+{
+"word": "cargo",
+"start": 9.48,
+"end": 9.84
+},
+{
+"word": "e",
+"start": 9.84,
+"end": 9.91
+},
+{
+"word": "te",
+"start": 9.91,
+"end": 10.05
+},
+{
+"word": "destituir",
+"start": 10.05,
+"end": 10.88
+},
+{
+"word": "da",
+"start": 10.88,
+"end": 11.0
+},
+{
+"word": "tua",
+"start": 11.0,
+"end": 11.18
+},
+{
+"word": "posição.”",
+"start": 11.18,
+"end": 11.61
+},
+{
+"word": "e",
+"start": 11.88,
+"end": 11.95
+},
+{
+"word": "do",
+"start": 12.04,
+"end": 12.1
+},
+{
+"word": "nada",
+"start": 12.1,
+"end": 12.46
+},
+{
+"word": "já",
+"start": 12.46,
+"end": 12.56
+},
+{
+"word": "vem",
+"start": 12.56,
+"end": 12.86
+},
+{
+"word": "o",
+"start": 12.86,
+"end": 12.97
+},
+{
+"word": "nome",
+"start": 12.97,
+"end": 13.17
+},
+{
+"word": "do",
+"start": 13.17,
+"end": 13.4
+},
+{
+"word": "substituto:",
+"start": 13.4,
+"end": 14.09
+},
+{
+"word": "“naquele",
+"start": 14.439,
+"end": 14.84
+},
+{
+"word": "dia,",
+"start": 14.84,
+"end": 15.03
+},
+{
+"word": "vou",
+"start": 15.16,
+"end": 15.46
+},
+{
+"word": "chamar",
+"start": 15.46,
+"end": 15.74
+},
+{
+"word": "meu",
+"start": 15.74,
+"end": 15.93
+},
+{
+"word": "servo",
+"start": 15.93,
+"end": 16.25
+},
+{
+"word": "eliacim,",
+"start": 16.25,
+"end": 16.76
+},
+{
+"word": "filho",
+"start": 16.95,
+"end": 17.22
+},
+{
+"word": "de",
+"start": 17.22,
+"end": 17.36
+},
+{
+"word": "hilquias”,",
+"start": 17.36,
+"end": 17.909
+},
+{
+"word": "e",
+"start": 18.182,
+"end": 18.22
+},
+{
+"word": "é",
+"start": 18.22,
+"end": 18.35
+},
+{
+"word": "tipo…",
+"start": 18.35,
+"end": 18.54
+},
+{
+"word": "acabou",
+"start": 19.223,
+"end": 19.58
+},
+{
+"word": "a",
+"start": 19.58,
+"end": 19.65
+},
+{
+"word": "conversa.",
+"start": 19.65,
+"end": 20.25
+},
+{
+"word": "ele",
+"start": 20.501,
+"end": 20.7
+},
+{
+"word": "veste",
+"start": 20.7,
+"end": 21.06
+},
+{
+"word": "eliacim",
+"start": 21.06,
+"end": 21.57
+},
+{
+"word": "com",
+"start": 21.57,
+"end": 21.73
+},
+{
+"word": "a",
+"start": 21.73,
+"end": 21.79
+},
+{
+"word": "túnica",
+"start": 21.79,
+"end": 22.18
+},
+{
+"word": "e",
+"start": 22.18,
+"end": 22.24
+},
+{
+"word": "a",
+"start": 22.24,
+"end": 22.3
+},
+{
+"word": "faixa",
+"start": 22.3,
+"end": 22.63
+},
+{
+"word": "que",
+"start": 22.63,
+"end": 22.83
+},
+{
+"word": "eram",
+"start": 22.83,
+"end": 23.09
+},
+{
+"word": "do",
+"start": 23.09,
+"end": 23.22
+},
+{
+"word": "sobna",
+"start": 23.22,
+"end": 23.54
+},
+{
+"word": "e",
+"start": 23.54,
+"end": 23.6
+},
+{
+"word": "entrega",
+"start": 23.6,
+"end": 24.1
+},
+{
+"word": "o",
+"start": 24.1,
+"end": 24.14
+},
+{
+"word": "poder",
+"start": 24.14,
+"end": 24.48
+},
+{
+"word": "na",
+"start": 24.48,
+"end": 24.62
+},
+{
+"word": "mão",
+"start": 24.62,
+"end": 24.92
+},
+{
+"word": "dele,",
+"start": 25.17,
+"end": 25.5
+},
+{
+"word": "e",
+"start": 25.92,
+"end": 26.0
+},
+{
+"word": "é",
+"start": 26.0,
+"end": 26.11
+},
+{
+"word": "bem",
+"start": 26.189,
+"end": 26.32
+},
+{
+"word": "isso:",
+"start": 26.32,
+"end": 26.65
+},
+{
+"word": "“vai",
+"start": 26.92,
+"end": 27.05
+},
+{
+"word": "ser",
+"start": 27.05,
+"end": 27.18
+},
+{
+"word": "um",
+"start": 27.18,
+"end": 27.27
+},
+{
+"word": "pai",
+"start": 27.27,
+"end": 27.4
+},
+{
+"word": "pra",
+"start": 27.4,
+"end": 27.53
+},
+{
+"word": "jerusalém",
+"start": 27.53,
+"end": 27.97
+},
+{
+"word": "e",
+"start": 27.97,
+"end": 28.0
+},
+{
+"word": "pra",
+"start": 28.0,
+"end": 28.1
+},
+{
+"word": "casa",
+"start": 28.1,
+"end": 28.28
+},
+{
+"word": "de",
+"start": 28.28,
+"end": 28.44
+},
+{
+"word": "judá.”",
+"start": 28.44,
+"end": 28.54
+},
+{
+"word": "e",
+"start": 28.8,
+"end": 28.83
+},
+{
+"word": "o",
+"start": 28.83,
+"end": 28.92
+},
+{
+"word": "mais",
+"start": 29.103,
+"end": 29.2
+},
+{
+"word": "pesado",
+"start": 29.2,
+"end": 29.73
+},
+{
+"word": "é",
+"start": 29.73,
+"end": 29.8
+},
+{
+"word": "a",
+"start": 29.8,
+"end": 29.84
+},
+{
+"word": "chave",
+"start": 29.84,
+"end": 30.18
+},
+{
+"word": "da",
+"start": 30.18,
+"end": 30.33
+},
+{
+"word": "casa",
+"start": 30.33,
+"end": 30.63
+},
+{
+"word": "de",
+"start": 30.63,
+"end": 30.78
+},
+{
+"word": "davi",
+"start": 30.78,
+"end": 31.08
+},
+{
+"word": "indo",
+"start": 31.08,
+"end": 31.38
+},
+{
+"word": "pros",
+"start": 31.38,
+"end": 31.68
+},
+{
+"word": "ombros",
+"start": 31.68,
+"end": 32.05
+},
+{
+"word": "dele,",
+"start": 32.05,
+"end": 32.43
+},
+{
+"word": "porque",
+"start": 32.752,
+"end": 33.04
+},
+{
+"word": "é",
+"start": 33.04,
+"end": 33.24
+},
+{
+"word": "“o",
+"start": 33.32,
+"end": 33.4
+},
+{
+"word": "que",
+"start": 33.468,
+"end": 33.64
+},
+{
+"word": "ele",
+"start": 33.64,
+"end": 33.84
+},
+{
+"word": "abrir",
+"start": 33.84,
+"end": 34.22
+},
+{
+"word": "ninguém",
+"start": 34.22,
+"end": 34.9
+},
+{
+"word": "fecha,",
+"start": 34.9,
+"end": 35.12
+},
+{
+"word": "e",
+"start": 35.329,
+"end": 35.36
+},
+{
+"word": "o",
+"start": 35.36,
+"end": 35.41
+},
+{
+"word": "que",
+"start": 35.41,
+"end": 35.64
+},
+{
+"word": "ele",
+"start": 35.64,
+"end": 35.87
+},
+{
+"word": "fechar",
+"start": 35.87,
+"end": 36.41
+},
+{
+"word": "ninguém",
+"start": 36.41,
+"end": 36.85
+},
+{
+"word": "abre”,",
+"start": 36.85,
+"end": 37.034
+},
+{
+"word": "como",
+"start": 37.52,
+"end": 37.85
+},
+{
+"word": "assim?",
+"start": 37.85,
+"end": 38.093
+},
+{
+"word": "aí",
+"start": 38.52,
+"end": 38.71
+},
+{
+"word": "o",
+"start": 38.71,
+"end": 38.77
+},
+{
+"word": "senhor",
+"start": 38.77,
+"end": 39.28
+},
+{
+"word": "ainda",
+"start": 39.28,
+"end": 39.7
+},
+{
+"word": "crava:",
+"start": 39.7,
+"end": 40.12
+},
+{
+"word": "“vou",
+"start": 40.465,
+"end": 40.62
+},
+{
+"word": "fixar",
+"start": 40.62,
+"end": 40.98
+},
+{
+"word": "ele",
+"start": 40.98,
+"end": 41.17
+},
+{
+"word": "como",
+"start": 41.17,
+"end": 41.49
+},
+{
+"word": "uma",
+"start": 41.49,
+"end": 41.66
+},
+{
+"word": "estaca",
+"start": 41.66,
+"end": 42.08
+},
+{
+"word": "em",
+"start": 42.08,
+"end": 42.22
+},
+{
+"word": "lugar",
+"start": 42.37,
+"end": 42.72
+},
+{
+"word": "firme”,",
+"start": 42.72,
+"end": 43.07
+},
+{
+"word": "tipo",
+"start": 43.414,
+"end": 43.58
+},
+{
+"word": "um",
+"start": 43.58,
+"end": 43.69
+},
+{
+"word": "trono",
+"start": 43.69,
+"end": 43.97
+},
+{
+"word": "de",
+"start": 43.97,
+"end": 44.08
+},
+{
+"word": "honra",
+"start": 44.08,
+"end": 44.44
+},
+{
+"word": "pra",
+"start": 44.44,
+"end": 44.53
+},
+{
+"word": "família",
+"start": 44.53,
+"end": 44.94
+},
+{
+"word": "dele,",
+"start": 44.94,
+"end": 45.17
+},
+{
+"word": "estável",
+"start": 45.491,
+"end": 46.02
+},
+{
+"word": "e",
+"start": 46.02,
+"end": 46.1
+},
+{
+"word": "reconhecido.",
+"start": 46.1,
+"end": 46.982
+},
+{
+"word": "no",
+"start": 47.336,
+"end": 47.44
+},
+{
+"word": "fim,",
+"start": 47.44,
+"end": 47.61
+},
+{
+"word": "a",
+"start": 47.74,
+"end": 47.86
+},
+{
+"word": "transferência",
+"start": 47.86,
+"end": 48.67
+},
+{
+"word": "é",
+"start": 48.67,
+"end": 48.8
+},
+{
+"word": "total:",
+"start": 48.8,
+"end": 49.07
+},
+{
+"word": "sobna",
+"start": 49.396,
+"end": 49.64
+},
+{
+"word": "sai,",
+"start": 49.64,
+"end": 49.9
+},
+{
+"word": "eliacim",
+"start": 49.9,
+"end": 50.53
+},
+{
+"word": "assume,",
+"start": 50.53,
+"end": 50.92
+},
+{
+"word": "e",
+"start": 51.05,
+"end": 51.11
+},
+{
+"word": "a",
+"start": 51.11,
+"end": 51.17
+},
+{
+"word": "confiança",
+"start": 51.17,
+"end": 51.78
+},
+{
+"word": "do",
+"start": 51.78,
+"end": 51.91
+},
+{
+"word": "povo",
+"start": 51.91,
+"end": 52.18
+},
+{
+"word": "muda",
+"start": 52.18,
+"end": 52.44
+},
+{
+"word": "de",
+"start": 52.44,
+"end": 52.56
+},
+{
+"word": "endereço",
+"start": 52.56,
+"end": 53.1
+},
+{
+"word": "num",
+"start": 53.1,
+"end": 53.32
+},
+{
+"word": "instante.",
+"start": 53.32,
+"end": 53.84
+}
+]
+}
