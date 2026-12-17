@@ -1,0 +1,55 @@
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+01 segue           0.00–2.87 (2.87 s)  [altura mín. 25%]
+   1º: jeremias[-0.88,-0.24] alt 33%
+   últ: jeremias[0.21,0.84] alt 33%
+02 peso            2.87–6.07 (3.20 s)  [altura mín. 30%]
+   1º: jeremias[-0.39,0.39] alt 41%
+   últ: jeremias[-0.41,0.54] alt 43%
+03 limite          6.07–8.27 (2.20 s)  [altura mín. 40%]
+   1º: jeremias[-0.75,0.98] alt 79%
+   últ: jeremias[-0.80,0.80] alt 85%
+04 ganhou          8.27–12.97 (4.70 s)  [altura mín. 30%]
+   1º: jeremias[-0.25,0.62] alt 46%
+   últ: jeremias[-0.27,0.66] alt 48%
+05 olha            12.97–14.30 (1.33 s)  [altura mín. 30%]
+   1º: jeremias[-0.63,0.24] alt 46%
+   últ: jeremias[-0.65,0.25] alt 47%
+06 rindo           14.30–16.27 (1.97 s)  [altura mín. 25%]
+   1º: cort1[-0.91,-0.33] alt 30% pv1[-0.26,0.32] alt 31% pv3[0.31,0.86] alt 29%
+   últ: cort1[-0.94,-0.34] alt 31% pv1[-0.28,0.33] alt 32% pv3[0.32,0.91] alt 30%
+07 zombando        16.27–19.40 (3.13 s)  [altura mín. 40%]
+   1º: cort1[-0.83,-0.06] alt 41% pv1[0.06,0.84] alt 41%
+   últ: cort1[-0.87,-0.06] alt 43% pv1[0.06,0.88] alt 43%
+08 clama           19.40–23.77 (4.37 s)  [altura mín. 30%]
+   1º: jeremias[-0.05,0.75] alt 42%
+   últ: jeremias[-0.04,0.80] alt 45%
+09 escarnio        23.77–27.57 (3.80 s)  [altura mín. 25%]
+   1º: jeremias[-0.72,-0.20] alt 26% cort1[-0.14,0.36] alt 26% pv1[0.37,0.91] alt 27%
+   últ: jeremias[-0.74,-0.20] alt 27% cort1[-0.15,0.37] alt 27% pv1[0.39,0.95] alt 28%
+10 chega           27.57–29.97 (2.40 s)  [altura mín. 40%]
+   1º: jeremias[-0.61,0.61] alt 65%
+   últ: jeremias[-0.64,0.64] alt 68%
+11 afasta          29.97–32.60 (2.63 s)  [altura mín. 25%]
+   1º: jeremias[0.21,0.87] alt 34%
+   últ: jeremias[-0.87,-0.21] alt 34%
+12 fogo            32.60–37.60 (5.00 s)  [altura mín. 40%]
+   1º: jeremias[-0.58,0.58] alt 62%
+   últ: jeremias[-0.77,0.77] alt 82%
+13 segura          37.60–40.47 (2.87 s)  [altura mín. 40%]
+   1º: jeremias[-0.64,0.64] alt 68%
+   últ: jeremias[-0.67,0.67] alt 71%
+14 nao da          40.47–43.30 (2.83 s)  [altura mín. 40%]
+   1º: jeremias[-0.56,0.56] alt 59%
+   últ: jeremias[-0.58,0.58] alt 62%
+15 fala            43.30–46.97 (3.67 s)  [altura mín. 30%]
+   1º: jeremias[-0.93,-0.30] alt 33% cort1[-0.33,0.24] alt 30% pv1[0.32,0.91] alt 31%
+   últ: jeremias[-0.96,-0.32] alt 33% cort1[-0.34,0.25] alt 31% pv1[0.33,0.94] alt 32%
+16 contra          46.97–50.07 (3.10 s)  [altura mín. 30%]
+   1º: jeremias[-0.93,-0.04] alt 47% cort1[0.04,0.88] alt 44%
+   últ: jeremias[-0.81,-0.04] alt 40% cort1[0.04,0.77] alt 38%
+objetos: nenhum cartão dentro de objeto
+olhos fechados: nenhum trecho > 2 s fora de oração
+OK: nenhum nomeado cortado ou bloqueado; planos conferidos
