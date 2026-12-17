@@ -209,7 +209,13 @@ const REB_POS = (() => { const out = []; let i = 0; const dA = (a, b) => Math.ab
 //   (3 amostras da câmera, como as nuvens e o cenário: regras 65/68/165) sai do plano inteiro
 const _rebCache = {};
 // [revisão 1 · 12] a ovelha a menos de 5% da borda (INTERNA da moldura, quando à vista) também sai do plano
-const rebPerto = o => { const b = new THREE.Box3().setFromObject(o), m = 1 - 2 * (MOLD_IN() + 0.05); for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) { const q = proj(x, y, z); if (q[2] < 1 && (Math.abs(q[0]) > m || Math.abs(q[1]) > m)) return true; } return false; };
+// [v116 fix moldura · regra 188] a ovelha DESENHADA na tela (px): cada malha visível pela esfera dela, com o contorno (o critério do ovFormas), não a caixa 3D, que sobra
+//   ~30 px além do desenho (com a linha interna MEDIDA, 0,0445, a caixa tirava do 07 uma ovelha que está a 86 px da linha)
+function ovDesTela(G) { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; const f = (H / 2) / Math.tan(cam.fov * Math.PI / 360); G.updateMatrixWorld(true);
+  G.traverse(o => { if (!o.isMesh || !o.visible) return; const g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); const C = g.boundingSphere.center.clone().applyMatrix4(o.matrixWorld), sc = new THREE.Vector3().setFromMatrixScale(o.matrixWorld), q = proj(C.x, C.y, C.z); if (q[2] >= 1) return;
+    const r = g.boundingSphere.radius * Math.max(sc.x, sc.y, sc.z) * f / cam.position.distanceTo(C), x = (q[0] + 1) / 2 * W, y = (1 - q[1]) / 2 * H; x0 = Math.min(x0, x - r); x1 = Math.max(x1, x + r); y0 = Math.min(y0, y - r); y1 = Math.max(y1, y + r); });
+  return x0 < 1e9 ? { x0, x1, y0, y1 } : null; }
+const rebPerto = o => { const c = ovDesTela(o), m = MOLD_IN() + 0.05; return !!c && (c.x0 < m * W || c.x1 > (1 - m) * W || c.y0 < m * H || c.y1 > (1 - m) * H); };
 function rebanho(t, cabErg = 0) { REBANHO.forEach((a, i) => { const [x, z, ry, pasta] = REB_POS[i] || [0, -900, 0, 0]; bicho(a, x, z, ry, t, { s: REB_S, cab: pasta ? 1 - cabErg : 0.15 * (1 - cabErg) }); });
   const key = _cena; if (!_rebCache[key] && _camSpec) { const fora = new Set(); for (const tt of [_camSpec.a, (_camSpec.a + _camSpec.b) / 2, _camSpec.b - 1e-3]) { _camSpec.f(tt); REBANHO.forEach((a, i) => { if (cortado(a.G) || rebPerto(a.G)) fora.add(i); }); } _camSpec.f(t); _rebCache[key] = fora; }
   if (TESTE !== 'rebanhoCortado' && _rebCache[key]) _rebCache[key].forEach(i => REBANHO[i].G.visible = false); }

@@ -846,7 +846,13 @@ const REB_POS = (() => { const out = []; let i = 0; const dA = (a, b) => Math.ab
 //   (3 amostras da câmera, como as nuvens e o cenário: regras 65/68/165) sai do plano inteiro
 const _rebCache = {};
 // [revisão 1 · 12] a ovelha a menos de 5% da borda (INTERNA da moldura, quando à vista) também sai do plano
-const rebPerto = o => { const b = new THREE.Box3().setFromObject(o), m = 1 - 2 * (MOLD_IN() + 0.05); for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) { const q = proj(x, y, z); if (q[2] < 1 && (Math.abs(q[0]) > m || Math.abs(q[1]) > m)) return true; } return false; };
+// [v116 fix moldura · regra 188] a ovelha DESENHADA na tela (px): cada malha visível pela esfera dela, com o contorno (o critério do ovFormas), não a caixa 3D, que sobra
+//   ~30 px além do desenho (com a linha interna MEDIDA, 0,0445, a caixa tirava do 07 uma ovelha que está a 86 px da linha)
+function ovDesTela(G) { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; const f = (H / 2) / Math.tan(cam.fov * Math.PI / 360); G.updateMatrixWorld(true);
+  G.traverse(o => { if (!o.isMesh || !o.visible) return; const g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); const C = g.boundingSphere.center.clone().applyMatrix4(o.matrixWorld), sc = new THREE.Vector3().setFromMatrixScale(o.matrixWorld), q = proj(C.x, C.y, C.z); if (q[2] >= 1) return;
+    const r = g.boundingSphere.radius * Math.max(sc.x, sc.y, sc.z) * f / cam.position.distanceTo(C), x = (q[0] + 1) / 2 * W, y = (1 - q[1]) / 2 * H; x0 = Math.min(x0, x - r); x1 = Math.max(x1, x + r); y0 = Math.min(y0, y - r); y1 = Math.max(y1, y + r); });
+  return x0 < 1e9 ? { x0, x1, y0, y1 } : null; }
+const rebPerto = o => { const c = ovDesTela(o), m = MOLD_IN() + 0.05; return !!c && (c.x0 < m * W || c.x1 > (1 - m) * W || c.y0 < m * H || c.y1 > (1 - m) * H); };
 function rebanho(t, cabErg = 0) { REBANHO.forEach((a, i) => { const [x, z, ry, pasta] = REB_POS[i] || [0, -900, 0, 0]; bicho(a, x, z, ry, t, { s: REB_S, cab: pasta ? 1 - cabErg : 0.15 * (1 - cabErg) }); });
   const key = _cena; if (!_rebCache[key] && _camSpec) { const fora = new Set(); for (const tt of [_camSpec.a, (_camSpec.a + _camSpec.b) / 2, _camSpec.b - 1e-3]) { _camSpec.f(tt); REBANHO.forEach((a, i) => { if (cortado(a.G) || rebPerto(a.G)) fora.add(i); }); } _camSpec.f(t); _rebCache[key] = fora; }
   if (TESTE !== 'rebanhoCortado' && _rebCache[key]) _rebCache[key].forEach(i => REBANHO[i].G.visible = false); }
@@ -2404,7 +2410,7 @@ function render(t) {
     //      para ela com TERNURA (nada de cara brava); em "bronca" (29,12) LARGA o cajado, que cai no chão ao lado dele (revisão 1 · 10) ———
     _cena = '12 acha'; _foco = ['pastor']; _alt = 0.30; parab();
     amb('parab');
-    const al = [LED.x - 0.1, 0.7, LED.z + 0.1]; camMove(t, 27.72, 29.80, pos(al, 28, 6.2, 1.9), pos(al, 25, 6.0, 1.8), al, al, 40);
+    const al = [LED.x - 0.1, 0.7, LED.z + 0.1]; camMove(t, 27.72, 29.80, pos(al, 28, 6.2, 1.9), pos(al, 25, 6.0, 1.8), al, al, 43);   // [v116 fix moldura] fov 40 → 43 (um pouco mais aberto, sem mexer na câmera): a ponta do cajado e a mão a ≥ 5% da linha INTERNA da moldura, e o arbusto da direita continua no plano
     bicho(OVELHA_P, LED.x, LED.z, OV_RY, t, { s: OV_S, y: LED_H, bale: 1 - ease(t, 28.6, 29.0) });
     const larga = t >= 29.0, kr = ease(t, 29.0, 29.35);   // [revisão 2 · 4] a mão SOLTA o cajado e o braço volta a pender (0,35 s, por fora: nunca no quadril)
     P_('pastor', ...PP, { e: t < 28.1 ? 'alegre' : 'ternura', look: 0.4, cabeca: 6 * ease(t, 28.1, 28.5), ...(larga ? { ...SOLTO_O, ...ikRamo(-1, ...arcoOmbro(-1, [95, 640], [179, 690], clamp((t - 29.0) / 0.35), 0.3), -1) } : { ...CAJ, cajado: true }) }); _pose.pastor.cajado = !larga;
@@ -2416,7 +2422,7 @@ function render(t) {
     //      descem pela lã até as pernas e as trazem, por cima do cinto, à frente do peito (revisão 2 · 1–3) ———
     _cena = '13 pega'; _foco = ['pastor']; _alt = 0.35; parab();
     amb('parabC');
-    const al0 = [PP[0] + 0.44, 0.95, PP[1] + 0.15], al = [PP[0] + 0.14, 0.95, PP[1] + 0.05]; camMove(t, 29.80, 31.22, pos(al0, -20, 5.0, 1.0), pos(al, -18, 4.9, 0.95), al0, al, 38);   // no começo, ele E a ovelha ao lado; no fim, a ovelha nos ombros inteira
+    const S13 = 0.22, al0 = [PP[0] + 0.44 - S13 * 0.940, 0.95, PP[1] + 0.15 - S13 * 0.342], al = [PP[0] + 0.14, 0.95, PP[1] + 0.05]; camMove(t, 29.80, 31.22, pos(al0, -20, 5.0, 1.0), pos(al, -18, 4.9, 0.95), al0, al, 45, 40.5);   // no começo, ele E a ovelha ao lado; no fim, a ovelha nos ombros inteira   // [v116 fix moldura] o começo mais aberto (fov 45, era 38) e 22 cm para a esquerda no eixo da tela (mais que isso a caixa da ovelha passa dos 5% à direita); o fim com fov 40,5: o cajado largado inteiro e a ≥ 5% da linha INTERNA da moldura, sem cruzá-la
     cajadoNoChao();
     const pr = { e: t < 30.9 ? 'ternura' : 'alegre', look: 0.3 * (1 - ease(t, 30.6, 31.0)), cabeca: 4 * (1 - ease(t, 30.6, 31.0)) };
     P_('pastor', ...PP, { ...pr, ...pegaOvelha('pastor', ...PP, pr, t) }); posPatas13('pastor');
@@ -2434,7 +2440,7 @@ function render(t) {
     //      da PORTA de casa (o batente e a folha entreaberta à direita dele, longe da cabeça: revisão 1 · 6) ———
     _cena = '15a chega'; _foco = ['pastor']; _alt = 0.25; _dirKey = 'volta'; parab();
     amb('parab');
-    const Xc = PORTA_P[0] - 0.7, al = [Xc, 0.95, CASA_PP[1] - 0.15]; camAt(pos(al, 0, 7.6, 0.35), al, 40);
+    const Xc = PORTA_P[0] - 0.7 - 0.045, al = [Xc, 0.95, CASA_PP[1] - 0.15]; camAt(pos(al, 0, 7.6, 0.35), al, 40);   // [v116 fix moldura] 4,5 cm para a esquerda: a orelha a ≥ 5% da linha INTERNA
     const q = clamp((t - 32.35) / 0.8), x = lerp(PORTA_P[0] - 1.6, PORTA_P[0] - 1.15, q), anda = q > 0 && q < 1;
     const pr = { e: t < 32.84 ? fA(32.28, 32.84) : 'alegre', look: 0.3, ...(anda ? passo(t, 6.5) : {}) };
     P_('pastor', x, CASA_PP[1], { ...pr, ...ombros('pastor', x, CASA_PP[1], pr, t) }); posPatas('pastor');
@@ -2459,7 +2465,7 @@ function render(t) {
     // ——— 17 · "achei minha ovelha que tava perdida!'": os vizinhos se alegram com ele (as mãos abertas, palmas para cima), a ovelha nos ombros à vista ———
     _cena = '17 achei'; _foco = ['pastor', 'viz1', 'viz2']; _alt = 0.25; parab();
     amb('parab');
-    const al = [PORTA_P[0] + 3.78, 0.95, CASA_PP[1] + 0.1]; camMove(t, 36.10, 37.96, pos(al, -2, 9.5, 0.35), pos(al, -1.5, 9.3, 0.35), al, al, 40);   // na parede da casa, à direita da porta; [revisão 2 · 6] a porta e o batente INTEIROS fora da moldura (nada fatiado pela borda)
+    const al = [PORTA_P[0] + 3.78 - 0.095, 0.95, CASA_PP[1] + 0.1]; camMove(t, 36.10, 37.96, pos(al, -2, 9.5, 0.35), pos(al, -1.5, 9.3, 0.35), al, al, 40);   // na parede da casa, à direita da porta; [revisão 2 · 6] a porta e o batente INTEIROS fora da moldura (nada fatiado pela borda)   // [v116 fix moldura] 9,5 cm para a esquerda: a orelha e a mão do vizinho da esquerda a ≥ 5% da linha INTERNA
     const pr = { e: fA(36.16, 37.9), look: -0.4 };
     P_('pastor', ...CASA_P17, { ...pr, ...ombros('pastor', ...CASA_P17, pr, t) }); posPatas('pastor');
     const ka = ease(t, 36.3, 36.8);
@@ -2928,7 +2934,11 @@ function auditoria110(res, vis) {
 }
 // ═════════ [115] AUDIT própria (cada regra com um caso em testeQuebra que PRECISA falhar: ?teste=…; lista em historias/115-bom-pastor/partes/testes.sh) ═════════
 // [revisão 1] com a MOLDURA dourada à vista as margens contam da borda INTERNA dela (a barra ocupa 2,57% de cada lado: ±0,4825 + 0,0175, ×1,02)
-function MOLD_IN() { return MOLDURA.visible ? 0.0257 : 0; }
+function MOLD_IN() { return MOLDURA.visible ? 0.0445 : 0; }   // [v116 fix moldura] MEDIDO no render: a linha interna em x 47 e 1032 (4,35%/4,44%), y 85 e 1835 (4,43%); o 0,0257 (a barra sem o contorno preto) subestimava (como na 116-assuncao-maria)
+// [v116 fix moldura] o CAJADO 3D desenhado na tela (px): o eixo de ponta a ponta (com o contorno das pontas, 0,012 × L) em 25 pontos, cada um com o raio do contorno (0,016 + 0,012 m)
+function cajTela() { if (!CAJADO3.visible) return null; CAJADO3.updateMatrixWorld(true); const f = fPx(), A = CAJ3_M.localToWorld(V3(0, -0.512, 0)), B = CAJ3_M.localToWorld(V3(0, 0.512, 0)); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (let i = 0; i <= 24; i++) { const P = A.clone().lerp(B, i / 24), s = SPx(P); if (s[2] >= 1) continue; const r = 0.028 * f / cam.position.distanceTo(P); x0 = Math.min(x0, s[0] - r); x1 = Math.max(x1, s[0] + r); y0 = Math.min(y0, s[1] - r); y1 = Math.max(y1, s[1] + r); }
+  return x0 < 1e9 ? { x0, x1, y0, y1 } : null; }
 function vaoCabecas(a, b) { const A = cabecaTela(a), Bc = cabecaTela(b); if (!A || !Bc) return null; const dx = Bc.px[0] - A.px[0], dy = Bc.px[1] - A.px[1], d = Math.hypot(dx, dy);
   const rr = E => { const c = dx / Math.max(d, 1e-6), s = dy / Math.max(d, 1e-6); return 1 / Math.sqrt((c * c) / (E.ax * E.ax) + (s * s) / (E.ay * E.ay)); }; return d - rr(A) - rr(Bc); }
 const SPx = Pw => { const q = proj(Pw.x, Pw.y, Pw.z); return [(q[0] + 1) / 2 * W, (1 - q[1]) / 2 * H, q[2]]; };
@@ -2968,10 +2978,17 @@ function auditoria115(res, vis) {
   if (_ovProt && OVELHA_P.G.visible) { const b = new THREE.Box3().setFromObject(OVELHA_P.corpo).union(new THREE.Box3().setFromObject(OVELHA_P.H)); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) { const s = SPx(V3(x, y, z)); x0 = Math.min(x0, s[0]); x1 = Math.max(x1, s[0]); y0 = Math.min(y0, s[1]); y1 = Math.max(y1, s[1]); }
     if ((y1 - y0) / H < 0.10) res.caixas.push(`OVELHA protagonista pequena (${((y1 - y0) / H * 100).toFixed(1)}% < 10% da altura)`);
-    if (x0 < (mi + 0.05) * W || x1 > (1 - mi - 0.05) * W || y0 < (mi + 0.03) * H || y1 > (1 - mi - 0.03) * H) res.caixas.push(`OVELHA protagonista cortada ou a menos de 5% da borda${mi ? ' interna da moldura' : ''}`); }
+    { const fs = ovFormas(); if (fs.length) { x0 = Math.min(...fs.map(c => c.x - c.r)); x1 = Math.max(...fs.map(c => c.x + c.r)); y0 = Math.min(...fs.map(c => c.y - c.r)); y1 = Math.max(...fs.map(c => c.y + c.r)); } }   // [v116 fix moldura · regra 188] a BORDA se mede na ovelha DESENHADA (tufos, cabeça, pernas, patas: ovFormas), não na caixa 3D (que, de lado ou nos ombros, sobra até 30 px além do desenho)
+    const eo = Math.min(x0 / W - mi, 1 - mi - x1 / W);
+    if (eo < 0.05 || y0 < (mi + 0.03) * H || y1 > (1 - mi - 0.03) * H) res.caixas.push(`OVELHA protagonista cortada ou a menos de 5% da borda${mi ? ' interna da moldura' : ''} (${(eo * 100).toFixed(1)}% de lado)`); }
   // (K1 · revisão 1) o OBJETO-CHAVE (_obj) inteiro e a ≥ 5% das bordas de lado (INTERNAS da moldura quando ela está à vista)
   if (_obj && Array.isArray(_obj[1])) { const c = caixaTela(_obj[1]); if (c) { const e0 = (c.x0 + 1) / 2 - mi, e1 = 1 - mi - (c.x1 + 1) / 2;
     if (e0 < 0.05 || e1 < 0.05) res.caixas.push(`OBJETO-CHAVE ${_obj[0]} a ${(Math.min(e0, e1) * 100).toFixed(1)}% da borda${mi ? ' interna da moldura' : ''} (< 5%)`); } }
+  // (K2 · v116 fix moldura · regras 6/68/156) OBJETO SOLTO e a MOLDURA: o CAJADO 3D (caindo no 12, largado no chão no 13) com a moldura à vista fica INTEIRO dentro da linha
+  //   INTERNA (cruzar = ERRO) e a ≥ 5% da largura dela nos quatro lados. Mede o DESENHO: o eixo amostrado em 25 pontos (com as pontas do contorno) + o raio do contorno (0,028 m)
+  if (mi && CAJADO3.visible) { const c = cajTela(); if (c) { const e = [c.x0 / W - mi, 1 - mi - c.x1 / W, (c.y0 / H - mi) * H / W, (1 - mi - c.y1 / H) * H / W], m = Math.min(...e), lado = ['esquerda', 'direita', 'de cima', 'de baixo'][e.indexOf(m)];
+    if (m < 0) res.caixas.push(`OBJETO CRUZANDO a linha interna da moldura: o cajado passa ${(-m * W).toFixed(0)} px da linha ${lado} (regras 6/68: objeto cortado pela moldura)`);
+    else if (m < 0.05) res.caixas.push(`OBJETO cajado a ${(m * 100).toFixed(1)}% (${(m * W).toFixed(0)} px) da linha ${lado} INTERNA da moldura (< 5%)`); } }
   // (P2 · regras 16/102 + revisão 1 · 1–3) PEGAR A OVELHA: desde o toque, as DUAS mãos DESENHADAS (as do cartão, não o alvo declarado) a ≤ 3% da largura da ovelha
   //   DESENHADA (os tufos, a cabeça, as pernas ou as patas, na tela); e nenhuma mão escondida atrás da lã que está NA FRENTE do cartão (sem a mão desenhada por cima)
   if (_pegaOv && cards[_pegaOv.k].m.visible) { const k = _pegaOv.k, po = _pose[k], fs = ovFormas(), u1 = pxU(k), cd = cam.position.distanceTo(cards[k].m.position);
@@ -3047,7 +3064,8 @@ function auditoria115(res, vis) {
         if (lin) res.caixas.push(`REBANHO em LINHA de 3 (regra 35: passos iguais, viradas para lados diferentes, passo ×${lin[3].toFixed(2)}, perto de x ${lin[1].x.toFixed(0)}, y ${lin[1].y.toFixed(0)})`); } } }
   // (O4 · regras 65/68/181 + revisão 1 · 12) nenhuma ovelha do rebanho FATIADA pela borda do quadro, nem a menos de 5% da borda (INTERNA da moldura, quando à vista)
   for (const a of REBANHO) { if (!a.G.visible) continue; const b = new THREE.Box3().setFromObject(a.G); let dentro = 0, fora = 0, perto = 0;
-    for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) { const q = proj(x, y, z); if (q[2] < 1 && Math.abs(q[0]) <= 1 && Math.abs(q[1]) <= 1) { dentro++; if (Math.abs(q[0]) > 1 - 2 * (mi + 0.05) || Math.abs(q[1]) > 1 - 2 * (mi + 0.05)) perto++; } else fora++; }
+    for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) { const q = proj(x, y, z); if (q[2] < 1 && Math.abs(q[0]) <= 1 && Math.abs(q[1]) <= 1) dentro++; else fora++; }
+    if (dentro && !fora && rebPerto(a.G)) perto++;   // [v116 fix moldura · regra 188] o "perto da borda" na ovelha DESENHADA (ovDesTela), não na caixa 3D
     if (dentro && fora) { res.caixas.push('OVELHA do rebanho FATIADA pela borda do quadro (regras 65/68/181)'); break; }
     if (perto) { res.caixas.push(`OVELHA do rebanho a menos de 5% da borda${mi ? ' interna da moldura' : ''}`); break; } }
   // [revisão 2 · 7] (O3b · regra 35) COLUNA/FILA de 4+ ovelhas ALINHADAS na tela, para qualquer lado que olhem: 4 centros a ≤ 0,2× a distância típica entre vizinhas
@@ -3217,6 +3235,7 @@ function testeQuebra(T, t) {
   if (T === 'pequenoReage' && em('15b') && cards.viz1.m.visible) { _grupo = null; _foco = ['viz2', 'viz3']; altPara('viz1', 0.24); }   // [revisão 1] o vizinho que VIRA a cabeça com 24% (no limite)
   if (T === 'ovelhaPequena' && em('12')) { OVELHA_P.G.scale.multiplyScalar(0.35); OVELHA_P.G.updateMatrixWorld(true); }
   if (T === 'ovelhaBorda' && em('12')) ovMv(camR().multiplyScalar(-1.2));
+  if (T === 'ovelhaBordaLimite' && em('12')) for (let i = 0; i < 6; i++) { const fs = ovFormas(); if (!fs.length) break; const d = (1 - MOLD_IN() - 0.049) * W - Math.max(...fs.map(c => c.x + c.r)); if (Math.abs(d) < 0.3) break; const ppm = fPx() / cam.position.distanceTo(OVELHA_P.G.position); ovMv(camR().multiplyScalar(d / ppm)); }   // [v116 fix moldura] NO LIMITE: a ovelha DESENHADA a 4,9% da linha INTERNA direita
   if (T === 'ombroMao' && em('14') && Pp) Object.assign(Pp.arms, ikBaixo(-1, 200, 600));
   if (T === 'ombroCabeca' && em('14')) ovMv(camR().multiplyScalar(-0.22));
   if (T === 'ombroFrente' && em('14')) ovMv(cam.position.clone().sub(OVELHA_P.G.position).setY(0).normalize().multiplyScalar(0.9));
@@ -3280,9 +3299,13 @@ function testeQuebra(T, t) {
   if (T === 'jesusPalpebra' && em('18') && Jp) Jp.e = 'falaCalmo';
   if (T === 'cajadoSome' && em('10') && Pp) Pp.cajado = false;
   if (T === 'luzCeuAntes' && em('20') && t < 41.6) { const B = atras(poseCartao('jesus', 330, -560), 2.0); glowT('p', B.x, B.y, B.z, 5.5, 0.4, 3.0); }
-  if (T === 'bordaMoldura' && em('07') && cards.pastor.m.visible) bordaPara('pastor', MOLD_IN() + 0.04);   // a 6,6% da borda da TELA, mas 4% da borda INTERNA da moldura
-  if (T === 'objChaveMoldura' && em('08')) { const c = caixaTela([OVELHA_P.G]); if (c) { const ppm = fPx() / cam.position.distanceTo(OVELHA_P.G.position); ovMv(camR().multiplyScalar(-((c.x0 + 1) / 2 - (MOLD_IN() + 0.035)) * W / ppm)); } }   // o objeto-chave a 3,5% da borda INTERNA
-  if (T === 'rebanhoMoldura' && em('07')) { const a = REBANHO.find(a => a.G.visible); if (a) { const b = new THREE.Box3().setFromObject(a.G), q = proj(b.min.x, b.min.y, b.max.z), ppm = fPx() / cam.position.distanceTo(a.G.position), dx = ((q[0] + 1) / 2 - (MOLD_IN() + 0.035)) * W / ppm; a.G.position.addScaledVector(camR(), -dx); a.G.updateMatrixWorld(true); } }
+  if (T === 'bordaMoldura' && em('07') && cards.pastor.m.visible) bordaPara('pastor', MOLD_IN() + 0.049);   // [v116 fix moldura] NO LIMITE: 4,9% pedido (o bordaPara converge a 4,8%, 52 px) da borda INTERNA da moldura MEDIDA (0,0445): o limite é 5% (regra 140)
+  if (T === 'objChaveMoldura' && em('08')) for (let i = 0; i < 6; i++) { const c = caixaTela([OVELHA_P.G]); if (!c) break; const d = ((MOLD_IN() + 0.049) - (c.x0 + 1) / 2) * W; if (Math.abs(d) < 0.3) break; const ppm = fPx() / cam.position.distanceTo(OVELHA_P.G.position); ovMv(camR().multiplyScalar(d / ppm)); }   // [v116 fix moldura] NO LIMITE: a ovelha a 4,9% da borda INTERNA medida (o limite é 5%)
+  // [v116 fix moldura] o CAJADO largado no chão do 13: a 4,9% da linha INTERNA esquerda (NO LIMITE: precisa falhar) e cruzando a linha (2% para fora)
+  const cajPara = alvo => { for (let i = 0; i < 6; i++) { const c = cajTela(); if (!c) break; const d = alvo * W - c.x0; if (Math.abs(d) < 0.3) break; const ppm = fPx() / cam.position.distanceTo(CAJ3_M.position); CAJ3_M.position.addScaledVector(camR(), d / ppm); CAJADO3.updateMatrixWorld(true); } };
+  if (T === 'cajadoMoldura' && em('13')) cajPara(MOLD_IN() + 0.049);
+  if (T === 'cajadoCruza' && em('13')) cajPara(MOLD_IN() - 0.02);
+  if (T === 'rebanhoMoldura' && em('07')) { const a = REBANHO.find(a => a.G.visible); if (a) for (let i = 0; i < 6; i++) { const c = ovDesTela(a.G); if (!c) break; const d = (MOLD_IN() + 0.049) * W - c.x0; if (Math.abs(d) < 0.3) break; const ppm = fPx() / cam.position.distanceTo(a.G.position); a.G.position.addScaledVector(camR(), d / ppm); a.G.updateMatrixWorld(true); } }   // [v116 fix moldura] NO LIMITE: a ovelha DESENHADA a 4,9% da linha INTERNA (o limite é 5%)
   if (T === 'cargaDor' && em('16') && Pp) { _pega = { nome: 'ovelha', naMao: true, tocando: true, mao: poseCartao('pastor', 300, 480), grip: poseCartao('pastor', 300, 480), obj: OVELHA_P.G, dono: 'pastor', lado: 1 }; _pegou = true; Pp.e = 'chora'; }
 }
 // câmera parada de um close (para o teste do jump cut)

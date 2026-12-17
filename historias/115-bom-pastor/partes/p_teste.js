@@ -111,6 +111,7 @@ function testeQuebra(T, t) {
   if (T === 'pequenoReage' && em('15b') && cards.viz1.m.visible) { _grupo = null; _foco = ['viz2', 'viz3']; altPara('viz1', 0.24); }   // [revisão 1] o vizinho que VIRA a cabeça com 24% (no limite)
   if (T === 'ovelhaPequena' && em('12')) { OVELHA_P.G.scale.multiplyScalar(0.35); OVELHA_P.G.updateMatrixWorld(true); }
   if (T === 'ovelhaBorda' && em('12')) ovMv(camR().multiplyScalar(-1.2));
+  if (T === 'ovelhaBordaLimite' && em('12')) for (let i = 0; i < 6; i++) { const fs = ovFormas(); if (!fs.length) break; const d = (1 - MOLD_IN() - 0.049) * W - Math.max(...fs.map(c => c.x + c.r)); if (Math.abs(d) < 0.3) break; const ppm = fPx() / cam.position.distanceTo(OVELHA_P.G.position); ovMv(camR().multiplyScalar(d / ppm)); }   // [v116 fix moldura] NO LIMITE: a ovelha DESENHADA a 4,9% da linha INTERNA direita
   if (T === 'ombroMao' && em('14') && Pp) Object.assign(Pp.arms, ikBaixo(-1, 200, 600));
   if (T === 'ombroCabeca' && em('14')) ovMv(camR().multiplyScalar(-0.22));
   if (T === 'ombroFrente' && em('14')) ovMv(cam.position.clone().sub(OVELHA_P.G.position).setY(0).normalize().multiplyScalar(0.9));
@@ -174,8 +175,12 @@ function testeQuebra(T, t) {
   if (T === 'jesusPalpebra' && em('18') && Jp) Jp.e = 'falaCalmo';
   if (T === 'cajadoSome' && em('10') && Pp) Pp.cajado = false;
   if (T === 'luzCeuAntes' && em('20') && t < 41.6) { const B = atras(poseCartao('jesus', 330, -560), 2.0); glowT('p', B.x, B.y, B.z, 5.5, 0.4, 3.0); }
-  if (T === 'bordaMoldura' && em('07') && cards.pastor.m.visible) bordaPara('pastor', MOLD_IN() + 0.04);   // a 6,6% da borda da TELA, mas 4% da borda INTERNA da moldura
-  if (T === 'objChaveMoldura' && em('08')) { const c = caixaTela([OVELHA_P.G]); if (c) { const ppm = fPx() / cam.position.distanceTo(OVELHA_P.G.position); ovMv(camR().multiplyScalar(-((c.x0 + 1) / 2 - (MOLD_IN() + 0.035)) * W / ppm)); } }   // o objeto-chave a 3,5% da borda INTERNA
-  if (T === 'rebanhoMoldura' && em('07')) { const a = REBANHO.find(a => a.G.visible); if (a) { const b = new THREE.Box3().setFromObject(a.G), q = proj(b.min.x, b.min.y, b.max.z), ppm = fPx() / cam.position.distanceTo(a.G.position), dx = ((q[0] + 1) / 2 - (MOLD_IN() + 0.035)) * W / ppm; a.G.position.addScaledVector(camR(), -dx); a.G.updateMatrixWorld(true); } }
+  if (T === 'bordaMoldura' && em('07') && cards.pastor.m.visible) bordaPara('pastor', MOLD_IN() + 0.049);   // [v116 fix moldura] NO LIMITE: 4,9% pedido (o bordaPara converge a 4,8%, 52 px) da borda INTERNA da moldura MEDIDA (0,0445): o limite é 5% (regra 140)
+  if (T === 'objChaveMoldura' && em('08')) for (let i = 0; i < 6; i++) { const c = caixaTela([OVELHA_P.G]); if (!c) break; const d = ((MOLD_IN() + 0.049) - (c.x0 + 1) / 2) * W; if (Math.abs(d) < 0.3) break; const ppm = fPx() / cam.position.distanceTo(OVELHA_P.G.position); ovMv(camR().multiplyScalar(d / ppm)); }   // [v116 fix moldura] NO LIMITE: a ovelha a 4,9% da borda INTERNA medida (o limite é 5%)
+  // [v116 fix moldura] o CAJADO largado no chão do 13: a 4,9% da linha INTERNA esquerda (NO LIMITE: precisa falhar) e cruzando a linha (2% para fora)
+  const cajPara = alvo => { for (let i = 0; i < 6; i++) { const c = cajTela(); if (!c) break; const d = alvo * W - c.x0; if (Math.abs(d) < 0.3) break; const ppm = fPx() / cam.position.distanceTo(CAJ3_M.position); CAJ3_M.position.addScaledVector(camR(), d / ppm); CAJADO3.updateMatrixWorld(true); } };
+  if (T === 'cajadoMoldura' && em('13')) cajPara(MOLD_IN() + 0.049);
+  if (T === 'cajadoCruza' && em('13')) cajPara(MOLD_IN() - 0.02);
+  if (T === 'rebanhoMoldura' && em('07')) { const a = REBANHO.find(a => a.G.visible); if (a) for (let i = 0; i < 6; i++) { const c = ovDesTela(a.G); if (!c) break; const d = (MOLD_IN() + 0.049) * W - c.x0; if (Math.abs(d) < 0.3) break; const ppm = fPx() / cam.position.distanceTo(a.G.position); a.G.position.addScaledVector(camR(), d / ppm); a.G.updateMatrixWorld(true); } }   // [v116 fix moldura] NO LIMITE: a ovelha DESENHADA a 4,9% da linha INTERNA (o limite é 5%)
   if (T === 'cargaDor' && em('16') && Pp) { _pega = { nome: 'ovelha', naMao: true, tocando: true, mao: poseCartao('pastor', 300, 480), grip: poseCartao('pastor', 300, 480), obj: OVELHA_P.G, dono: 'pastor', lado: 1 }; _pegou = true; Pp.e = 'chora'; }
 }

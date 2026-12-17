@@ -97,6 +97,7 @@ altVisivel 4.5 4.9 ALTURA VISÍVEL de pub2 24
 pequenoReage 33.8 34.4 PEQUENO REAGE: viz1 muda (expressão/olhar/cabeça/braços) com 24
 ovelhaPequena 28.0 28.4 OVELHA protagonista pequena
 ovelhaBorda 28.0 28.4 OVELHA protagonista cortada
+ovelhaBordaLimite 28.0 28.4 interna da moldura (4.9% de lado)
 ombroMaoLonge 31.5 31.9 OMBROS: a mão esquerda de pastor longe das patas (3.2%
 ombroMaoEscondida 31.5 31.9 ESCONDIDA pelas patas
 ombroCabeca 31.5 31.9 OMBROS: a cabeça
@@ -116,8 +117,10 @@ molduraFora 38.5 38.9 MOLDURA dourada fora
 rebanhoReta 17.0 17.4 REBANHO em FILA
 rebanhoCurva 17.0 17.4 REBANHO em FILA
 rebanhoMoldura 17.0 17.4 menos de 5% da borda interna
-bordaMoldura 17.0 17.4 INTERNA da moldura (< 5%
-objChaveMoldura 18.6 19.0 da borda interna da moldura (< 5%)
+bordaMoldura 17.0 17.4 pastor a 4.8% (52 px) da borda esquerda INTERNA da moldura (< 5%
+objChaveMoldura 18.6 19.0 OBJETO-CHAVE ovelha a 4.9% da borda interna da moldura (< 5%)
+cajadoMoldura 30.0 30.4 OBJETO cajado a 4.9%
+cajadoCruza 30.0 30.4 OBJETO CRUZANDO a linha interna
 pegaLonge 30.9 31.2 PEGAR: a mão esquerda de pastor a 3.2%
 pegaEscondida 30.15 30.35 ESCONDIDA atrás
 objetoCobreRosto 30.15 30.35 ROSTO/BARBA de pastor

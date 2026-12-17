@@ -119,7 +119,7 @@
     //      para ela com TERNURA (nada de cara brava); em "bronca" (29,12) LARGA o cajado, que cai no chão ao lado dele (revisão 1 · 10) ———
     _cena = '12 acha'; _foco = ['pastor']; _alt = 0.30; parab();
     amb('parab');
-    const al = [LED.x - 0.1, 0.7, LED.z + 0.1]; camMove(t, 27.72, 29.80, pos(al, 28, 6.2, 1.9), pos(al, 25, 6.0, 1.8), al, al, 40);
+    const al = [LED.x - 0.1, 0.7, LED.z + 0.1]; camMove(t, 27.72, 29.80, pos(al, 28, 6.2, 1.9), pos(al, 25, 6.0, 1.8), al, al, 43);   // [v116 fix moldura] fov 40 → 43 (um pouco mais aberto, sem mexer na câmera): a ponta do cajado e a mão a ≥ 5% da linha INTERNA da moldura, e o arbusto da direita continua no plano
     bicho(OVELHA_P, LED.x, LED.z, OV_RY, t, { s: OV_S, y: LED_H, bale: 1 - ease(t, 28.6, 29.0) });
     const larga = t >= 29.0, kr = ease(t, 29.0, 29.35);   // [revisão 2 · 4] a mão SOLTA o cajado e o braço volta a pender (0,35 s, por fora: nunca no quadril)
     P_('pastor', ...PP, { e: t < 28.1 ? 'alegre' : 'ternura', look: 0.4, cabeca: 6 * ease(t, 28.1, 28.5), ...(larga ? { ...SOLTO_O, ...ikRamo(-1, ...arcoOmbro(-1, [95, 640], [179, 690], clamp((t - 29.0) / 0.35), 0.3), -1) } : { ...CAJ, cajado: true }) }); _pose.pastor.cajado = !larga;
@@ -131,7 +131,7 @@
     //      descem pela lã até as pernas e as trazem, por cima do cinto, à frente do peito (revisão 2 · 1–3) ———
     _cena = '13 pega'; _foco = ['pastor']; _alt = 0.35; parab();
     amb('parabC');
-    const al0 = [PP[0] + 0.44, 0.95, PP[1] + 0.15], al = [PP[0] + 0.14, 0.95, PP[1] + 0.05]; camMove(t, 29.80, 31.22, pos(al0, -20, 5.0, 1.0), pos(al, -18, 4.9, 0.95), al0, al, 38);   // no começo, ele E a ovelha ao lado; no fim, a ovelha nos ombros inteira
+    const S13 = 0.22, al0 = [PP[0] + 0.44 - S13 * 0.940, 0.95, PP[1] + 0.15 - S13 * 0.342], al = [PP[0] + 0.14, 0.95, PP[1] + 0.05]; camMove(t, 29.80, 31.22, pos(al0, -20, 5.0, 1.0), pos(al, -18, 4.9, 0.95), al0, al, 45, 40.5);   // no começo, ele E a ovelha ao lado; no fim, a ovelha nos ombros inteira   // [v116 fix moldura] o começo mais aberto (fov 45, era 38) e 22 cm para a esquerda no eixo da tela (mais que isso a caixa da ovelha passa dos 5% à direita); o fim com fov 40,5: o cajado largado inteiro e a ≥ 5% da linha INTERNA da moldura, sem cruzá-la
     cajadoNoChao();
     const pr = { e: t < 30.9 ? 'ternura' : 'alegre', look: 0.3 * (1 - ease(t, 30.6, 31.0)), cabeca: 4 * (1 - ease(t, 30.6, 31.0)) };
     P_('pastor', ...PP, { ...pr, ...pegaOvelha('pastor', ...PP, pr, t) }); posPatas13('pastor');
@@ -149,7 +149,7 @@
     //      da PORTA de casa (o batente e a folha entreaberta à direita dele, longe da cabeça: revisão 1 · 6) ———
     _cena = '15a chega'; _foco = ['pastor']; _alt = 0.25; _dirKey = 'volta'; parab();
     amb('parab');
-    const Xc = PORTA_P[0] - 0.7, al = [Xc, 0.95, CASA_PP[1] - 0.15]; camAt(pos(al, 0, 7.6, 0.35), al, 40);
+    const Xc = PORTA_P[0] - 0.7 - 0.045, al = [Xc, 0.95, CASA_PP[1] - 0.15]; camAt(pos(al, 0, 7.6, 0.35), al, 40);   // [v116 fix moldura] 4,5 cm para a esquerda: a orelha a ≥ 5% da linha INTERNA
     const q = clamp((t - 32.35) / 0.8), x = lerp(PORTA_P[0] - 1.6, PORTA_P[0] - 1.15, q), anda = q > 0 && q < 1;
     const pr = { e: t < 32.84 ? fA(32.28, 32.84) : 'alegre', look: 0.3, ...(anda ? passo(t, 6.5) : {}) };
     P_('pastor', x, CASA_PP[1], { ...pr, ...ombros('pastor', x, CASA_PP[1], pr, t) }); posPatas('pastor');
@@ -174,7 +174,7 @@
     // ——— 17 · "achei minha ovelha que tava perdida!'": os vizinhos se alegram com ele (as mãos abertas, palmas para cima), a ovelha nos ombros à vista ———
     _cena = '17 achei'; _foco = ['pastor', 'viz1', 'viz2']; _alt = 0.25; parab();
     amb('parab');
-    const al = [PORTA_P[0] + 3.78, 0.95, CASA_PP[1] + 0.1]; camMove(t, 36.10, 37.96, pos(al, -2, 9.5, 0.35), pos(al, -1.5, 9.3, 0.35), al, al, 40);   // na parede da casa, à direita da porta; [revisão 2 · 6] a porta e o batente INTEIROS fora da moldura (nada fatiado pela borda)
+    const al = [PORTA_P[0] + 3.78 - 0.095, 0.95, CASA_PP[1] + 0.1]; camMove(t, 36.10, 37.96, pos(al, -2, 9.5, 0.35), pos(al, -1.5, 9.3, 0.35), al, al, 40);   // na parede da casa, à direita da porta; [revisão 2 · 6] a porta e o batente INTEIROS fora da moldura (nada fatiado pela borda)   // [v116 fix moldura] 9,5 cm para a esquerda: a orelha e a mão do vizinho da esquerda a ≥ 5% da linha INTERNA
     const pr = { e: fA(36.16, 37.9), look: -0.4 };
     P_('pastor', ...CASA_P17, { ...pr, ...ombros('pastor', ...CASA_P17, pr, t) }); posPatas('pastor');
     const ka = ease(t, 36.3, 36.8);
