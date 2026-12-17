@@ -75,5 +75,8 @@ maoQuadrilObjeto 44.3 44.8 OBJETO NO QUADRIL
 entregaEscondida 44.3 44.7 escondido entre as mãos
 insertSolto2 45.15 45.38 solta do pão
 maoBarbaQueixo 44.3 44.8 CABELO/BARBA DESENHADOS
+maoBarba285 44.3 44.8 CABELO/BARBA DESENHADOS
 L
 for n in partidaCurta partidaCam; do r=$(node $S/audit-teste2.mjs $H $n 4.56 9.0 2>&1 | grep "✗" | tr '|' '\n' | grep -m1 "PARTIDA" | cut -c1-150); echo "$n (audit.mjs) => ${r:-NÃO FALHOU}"; done
+# [v110 rev6 · regra 140] CONTROLE da fronteira da V8b: a mão a ~3,2% da barba desenhada (queixo −0,45) PRECISA PASSAR (nenhum erro de CABELO/BARBA)
+for n in maoBarba320; do r=$(node ferramentas/audit-teste.mjs $H $n 44.3 44.8 2>&1 | grep "✗" | tr '|' '\n' | grep -m1 "CABELO/BARBA DESENHADOS" | cut -c1-150); echo "$n (controle, precisa passar) => ${r:+ERRO: FALHOU: $r}${r:-PASSOU}"; done

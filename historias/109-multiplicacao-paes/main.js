@@ -1671,6 +1671,7 @@ function insertPao109(t) { const g = INS.g; g.setTransform(1, 0, 0, 1, 0, 0);
   INS.t.needsUpdate = true; }
 // [v110 rev4] o INSERT da passagem para TIAGO (17b): o peito dele de três-quartos, as mãos em concha no PEITO, a mão de Jesus vem de CIMA com a metade
 const T_TOQUE2 = 45.38;
+let MB_V285 = 551, MB_V320 = 558;   // (as alturas da mão para os casos de fronteira da V8b: medidas com window.__mbV)
 function insertTiago(t) { const g = INS.g; g.setTransform(1, 0, 0, 1, 0, 0);
   const tT = T_TOQUE2, kd = ease(t, 45.08, tT), kr = ease(t, tT + 0.06, tT + 0.32), ku = ease(t, tT + 0.2, tT + 0.55), kw = ease(t, 45.75, 46.18);
   g.filter = 'blur(10px)';
@@ -1981,7 +1982,10 @@ function render(t) {
     const qd = TESTE === 'maoQuadrilObjeto';
     // [v110 rev5 · regras 107/199] Jesus segura a metade BAIXA, o braço esquerdo reto e relaxado junto do corpo (longe do cabelo/barba compridos; queixo normal)
     const BAIXO_E = { ...SOLTO_O, ...ikBaixo(-1, 226, 690) }, mb = TESTE === 'maoBarbaQueixo';   // (?teste=maoBarbaQueixo: a pose da rev4, a mão no peito com o queixo −0,45)
-    poe({ jesus: { e: 'alegre', look: 0.5, cabeca: 4, queixo: mb ? -0.45 : 0, segura: true, ...(qd ? QUAD : mb ? PEITO_E : BAIXO_E) },
+    // [v110 rev6 · regra 140] a FRONTEIRA da V8b: ?teste=maoBarba285 põe a mão a ~2,85% da barba desenhada (precisa FALHAR) e ?teste=maoBarba320 a ~3,2% (controle: PASSA);
+    //   window.__mbV (só depuração) varre a altura da mão
+    const mbV = TESTE === 'maoBarba285' ? MB_V285 : TESTE === 'maoBarba320' ? MB_V320 : (typeof window.__mbV === 'number' ? window.__mbV : null);
+    poe({ jesus: { e: 'alegre', look: 0.5, cabeca: 4, queixo: mb || mbV !== null ? -0.45 : 0, segura: true, ...(qd ? QUAD : mb ? PEITO_E : mbV !== null ? { ...SOLTO_O, ...ikRamo(-1, 300, mbV, -1) } : BAIXO_E) },
 
       d1: { e: 'alegre', look: lerp(0.4, -0.5, kv), cabeca: lerp(3, -4, kv) }, d3: { e: 'alegre', look: lerp(-0.3, 0.5, kv), cabeca: lerp(-3, 4, kv) } }, ['jesus', 'd1', 'd3'],
       k => ({ jesus: J, d1: [J[0] - 0.77, J[1] + 0.05], d3: [D4P[0] + 0.78, D4P[1] - 0.05] })[k]);   // (os quatro numa linha: ninguém atrás de ninguém)
@@ -2250,6 +2254,19 @@ function jumpCut(A, Bs) { const err = [];
 // ═════════ [109] AUDIT própria (cada regra com um caso em testeQuebra que PRECISA falhar: ?teste=…) ═════════
 const RAIVA = ['angry', 'bravo', 'grita', 'focus', 'falaFocus', 'corajoso', 'falaCorajoso', 'firme', 'falaFirme', 'panico'];
 const FERIDA = ['ferida', 'sangue', 'curativo', 'atadura', 'chaga', 'muleta'];   // ('faixa' é o cinto de todos)
+// [v110 rev5/6] V8b: a distância (fração da LARGURA da tela) da borda da mão sd de k (punho 19 px) ao pixel mais perto na cor do cabelo/barba no canvas do cartão
+//   (± 14 por canal E mais perto da cor do cabelo que do INK: o traço antisserrilhado da mão fica de fora); procura até 3% + folga; nada perto = 1; mão fora do canvas = null
+function distBarbaDesenhada(k, sd) { const po = _pose[k] || {}, D = ELENCO[k]; if (!po.arms || !D) return null;
+  const cols = [...new Set([D.cabelo, D.barba].filter(Boolean))].map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16))); if (!cols.length) return null;
+  const c = cards[k], q = c.q, s0 = poseCartao(k, 300, 400), s1 = poseCartao(k, 300, 500), q0 = proj(s0.x, s0.y, s0.z), q1 = proj(s1.x, s1.y, s1.z), esc = Math.abs(q1[1] - q0[1]) / 2 * H / 100;
+  const LIMc = 0.06 * W / Math.max(esc, 1e-3), st = Math.max(1, Math.floor(q)), [u, v] = bracoPos(po.arms, sd).mao, R = LIMc + 19 + 4;
+  const x0 = Math.max(0, Math.floor((u - R + 100) * q)), y0 = Math.max(0, Math.floor((v - R) * q)), x1 = Math.min(800 * q, Math.ceil((u + R + 100) * q)), y1 = Math.min(1000 * q, Math.ceil((v + R) * q));
+  if (x1 <= x0 || y1 <= y0) return null; const d = c.g.getImageData(x0, y0, x1 - x0, y1 - y0).data, w = x1 - x0; let dmin = 1e9;
+  for (let j = 0; j < y1 - y0; j += st) for (let i = 0; i < w; i += st) { const o = (j * w + i) * 4; if (d[o + 3] < 200) continue;
+    const dI = (d[o] - 0x24) ** 2 + (d[o + 1] - 0x17) ** 2 + (d[o + 2] - 0x26) ** 2;   // (a distância ao INK #241726: o traço antisserrilhado da própria mão fica de fora)
+    if (!cols.some(cc => Math.abs(d[o] - cc[0]) <= 14 && Math.abs(d[o + 1] - cc[1]) <= 14 && Math.abs(d[o + 2] - cc[2]) <= 14 && (d[o] - cc[0]) ** 2 + (d[o + 1] - cc[1]) ** 2 + (d[o + 2] - cc[2]) ** 2 < dI)) continue;
+    dmin = Math.min(dmin, Math.hypot((x0 + i) / q - 100 - u, (y0 + j) / q - v) - 19); }
+  return dmin > 1e8 ? 1 : dmin * esc / W; }
 function auditoria109(res, vis) {
   const vk = vis.map(([k]) => k);
   // (V1 · regras 1/53/57/196 + pedido) SENTADO no capim só com a câmera a ≥ 35° E de TRÊS-QUARTOS (o rosto virado: |look| ≥ 0,3 e |cabeça| ≥ 3); sentado em banco é proibido;
@@ -2313,17 +2330,8 @@ function auditoria109(res, vis) {
   if (_insert && _ins2d && _ins2d.tToque && !(_ins2d.objH / 1920 >= 0.10)) res.caixas.push(`ENTREGA no insert com o objeto a ${(_ins2d.objH / 19.2).toFixed(1)}% da tela (< 10%)`);
   // (V8b · revisão v110-5 · regras 107/199) com o QUEIXO ERGUIDO (queixo < 0) a elipse modelada da V8 sobe mais que o desenho: mede a mão contra o CABELO/BARBA DESENHADOS
   //   (os pixels do canvas do cartão na cor do cabelo/barba, ± 14 por canal: o traço INK fica de fora); a borda da mão (punho 19 px) a < 3% da largura na tela = ERRO
-  for (const k of vk) { const po = _pose[k] || {}, D = ELENCO[k]; if (!po.arms || po.luz || !D || !((po.queixo || 0) < -0.01)) continue;   // (queixo > 0 desce a elipse da V8: ela já é mais rígida que o desenho)
-    const cols = [...new Set([D.cabelo, D.barba].filter(Boolean))].map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16))); if (!cols.length) continue;
-    const c = cards[k], q = c.q, s0 = poseCartao(k, 300, 400), s1 = poseCartao(k, 300, 500), q0 = proj(s0.x, s0.y, s0.z), q1 = proj(s1.x, s1.y, s1.z), esc = Math.abs(q1[1] - q0[1]) / 2 * H / 100;
-    const LIMc = 0.03 * W / Math.max(esc, 1e-3), st = Math.max(1, Math.floor(q));
-    for (const sd of [-1, 1]) { const [u, v] = bracoPos(po.arms, sd).mao, R = LIMc + 19 + 4;
-      const x0 = Math.max(0, Math.floor((u - R + 100) * q)), y0 = Math.max(0, Math.floor((v - R) * q)), x1 = Math.min(800 * q, Math.ceil((u + R + 100) * q)), y1 = Math.min(1000 * q, Math.ceil((v + R) * q));
-      if (x1 <= x0 || y1 <= y0) continue; const d = c.g.getImageData(x0, y0, x1 - x0, y1 - y0).data, w = x1 - x0; let dmin = 1e9;
-      for (let j = 0; j < y1 - y0; j += st) for (let i = 0; i < w; i += st) { const o = (j * w + i) * 4; if (d[o + 3] < 200) continue;
-        if (!cols.some(cc => Math.abs(d[o] - cc[0]) <= 14 && Math.abs(d[o + 1] - cc[1]) <= 14 && Math.abs(d[o + 2] - cc[2]) <= 14)) continue;
-        dmin = Math.min(dmin, Math.hypot((x0 + i) / q - 100 - u, (y0 + j) / q - v) - 19); }
-      if (dmin * esc < 0.03 * W) res.caixas.push(`MÃO ${sd < 0 ? 'esquerda' : 'direita'} de ${k} a ${(Math.max(0, dmin) * esc / W * 100).toFixed(1)}% do CABELO/BARBA DESENHADOS (queixo ${(po.queixo).toFixed(2)}; < 3%: lê coçar/segurar a barba)`); } }
+  for (const k of vk) { const po = _pose[k] || {}; if (!po.arms || po.luz || !ELENCO[k] || !((po.queixo || 0) < -0.01)) continue;
+    for (const sd of [-1, 1]) { const dp = distBarbaDesenhada(k, sd); if (dp !== null && dp < 0.03) res.caixas.push(`MÃO ${sd < 0 ? 'esquerda' : 'direita'} de ${k} a ${(Math.max(0, dp) * 100).toFixed(1)}% do CABELO/BARBA DESENHADOS (queixo ${(po.queixo).toFixed(2)}; < 3%: lê coçar/segurar a barba)`); } }
   // (V2 · regra 20) NENHUMA LETRA: carta, rolo ou pergaminho na mão de ninguém
   for (const k of vk) { const po = _pose[k] || {}; if (po.carta || po.rolo) res.caixas.push(`${k} com carta/rolo (letra proibida)`); }
   // (V3 · regras 134/179 + pedido) a CONTA na palavra: "cinco pães e dois peixes" (32,56–33,6) e "doze cestos" (50,72–51,2) com _conta ligada e o número certo
@@ -2502,7 +2510,7 @@ function testeQuebra(T, t) {
   if (T === 'olhosCima' && em('16') && Jp) Jp.cima = 1;   // as pupilas no alto (revirar os olhos)
   if (T === 'verboSemAcao') { /* (T_SENTA atrasado 0,9 s lá em cima: o povo só começa a sentar depois da palavra) */ }
   if (T === 'finalSemTodos' && em('24')) cards.f6.m.visible = false;   // o velho de cabelo branco (21b) fora do final
-  if (T === 'maoQuadrilObjeto' || T === 'entregaEscondida' || T === 'insertSolto2' || T === 'maoBarbaQueixo') { /* (montados no próprio 17b/17c do p_render: a metade no quadril; a passagem 3D pequena; a mão de Jesus solta da metade) */ }
+  if (T === 'maoQuadrilObjeto' || T === 'entregaEscondida' || T === 'insertSolto2' || T === 'maoBarbaQueixo' || T === 'maoBarba285' || T === 'maoBarba320') { /* (montados no próprio 17b/17c do p_render: a metade no quadril; a passagem 3D pequena; a mão de Jesus solta da metade) */ }
   if (T === 'objPequeno' && em('12')) for (const A of [CESTO5, ...PAES5, ...PEIXES2]) { A.m.scale.multiplyScalar(0.45); A.m.updateMatrixWorld(); }   // o cesto encolhido (o mínimo REAL de 10%)
   if (T === 'maoBarba' && em('05') && Jp && t > 15.0) Object.assign(Jp.arms, ikBaixo(-1, 285, 470));   // o punho de Jesus pousado na borda da barba (V8)
   if (T === 'juntasSemPao' && em('10') && Jp) Object.assign(Jp.arms, ikRamo(-1, 270, 520, -1), ikRamo(1, 330, 520, 1));   // as mãos juntas no peito SEM o pão (X2: a isenção é só de quem segura)

@@ -116,6 +116,7 @@ function insertPao109(t) { const g = INS.g; g.setTransform(1, 0, 0, 1, 0, 0);
   INS.t.needsUpdate = true; }
 // [v110 rev4] o INSERT da passagem para TIAGO (17b): o peito dele de três-quartos, as mãos em concha no PEITO, a mão de Jesus vem de CIMA com a metade
 const T_TOQUE2 = 45.38;
+let MB_V285 = 551, MB_V320 = 558;   // (as alturas da mão para os casos de fronteira da V8b: medidas com window.__mbV)
 function insertTiago(t) { const g = INS.g; g.setTransform(1, 0, 0, 1, 0, 0);
   const tT = T_TOQUE2, kd = ease(t, 45.08, tT), kr = ease(t, tT + 0.06, tT + 0.32), ku = ease(t, tT + 0.2, tT + 0.55), kw = ease(t, 45.75, 46.18);
   g.filter = 'blur(10px)';
@@ -426,7 +427,10 @@ function render(t) {
     const qd = TESTE === 'maoQuadrilObjeto';
     // [v110 rev5 · regras 107/199] Jesus segura a metade BAIXA, o braço esquerdo reto e relaxado junto do corpo (longe do cabelo/barba compridos; queixo normal)
     const BAIXO_E = { ...SOLTO_O, ...ikBaixo(-1, 226, 690) }, mb = TESTE === 'maoBarbaQueixo';   // (?teste=maoBarbaQueixo: a pose da rev4, a mão no peito com o queixo −0,45)
-    poe({ jesus: { e: 'alegre', look: 0.5, cabeca: 4, queixo: mb ? -0.45 : 0, segura: true, ...(qd ? QUAD : mb ? PEITO_E : BAIXO_E) },
+    // [v110 rev6 · regra 140] a FRONTEIRA da V8b: ?teste=maoBarba285 põe a mão a ~2,85% da barba desenhada (precisa FALHAR) e ?teste=maoBarba320 a ~3,2% (controle: PASSA);
+    //   window.__mbV (só depuração) varre a altura da mão
+    const mbV = TESTE === 'maoBarba285' ? MB_V285 : TESTE === 'maoBarba320' ? MB_V320 : (typeof window.__mbV === 'number' ? window.__mbV : null);
+    poe({ jesus: { e: 'alegre', look: 0.5, cabeca: 4, queixo: mb || mbV !== null ? -0.45 : 0, segura: true, ...(qd ? QUAD : mb ? PEITO_E : mbV !== null ? { ...SOLTO_O, ...ikRamo(-1, 300, mbV, -1) } : BAIXO_E) },
 
       d1: { e: 'alegre', look: lerp(0.4, -0.5, kv), cabeca: lerp(3, -4, kv) }, d3: { e: 'alegre', look: lerp(-0.3, 0.5, kv), cabeca: lerp(-3, 4, kv) } }, ['jesus', 'd1', 'd3'],
       k => ({ jesus: J, d1: [J[0] - 0.77, J[1] + 0.05], d3: [D4P[0] + 0.78, D4P[1] - 0.05] })[k]);   // (os quatro numa linha: ninguém atrás de ninguém)

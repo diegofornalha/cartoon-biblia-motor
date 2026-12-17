@@ -68,7 +68,7 @@ function testeQuebra(T, t) {
   if (T === 'olhosCima' && em('16') && Jp) Jp.cima = 1;   // as pupilas no alto (revirar os olhos)
   if (T === 'verboSemAcao') { /* (T_SENTA atrasado 0,9 s lá em cima: o povo só começa a sentar depois da palavra) */ }
   if (T === 'finalSemTodos' && em('24')) cards.f6.m.visible = false;   // o velho de cabelo branco (21b) fora do final
-  if (T === 'maoQuadrilObjeto' || T === 'entregaEscondida' || T === 'insertSolto2' || T === 'maoBarbaQueixo') { /* (montados no próprio 17b/17c do p_render: a metade no quadril; a passagem 3D pequena; a mão de Jesus solta da metade) */ }
+  if (T === 'maoQuadrilObjeto' || T === 'entregaEscondida' || T === 'insertSolto2' || T === 'maoBarbaQueixo' || T === 'maoBarba285' || T === 'maoBarba320') { /* (montados no próprio 17b/17c do p_render: a metade no quadril; a passagem 3D pequena; a mão de Jesus solta da metade) */ }
   if (T === 'objPequeno' && em('12')) for (const A of [CESTO5, ...PAES5, ...PEIXES2]) { A.m.scale.multiplyScalar(0.45); A.m.updateMatrixWorld(); }   // o cesto encolhido (o mínimo REAL de 10%)
   if (T === 'maoBarba' && em('05') && Jp && t > 15.0) Object.assign(Jp.arms, ikBaixo(-1, 285, 470));   // o punho de Jesus pousado na borda da barba (V8)
   if (T === 'juntasSemPao' && em('10') && Jp) Object.assign(Jp.arms, ikRamo(-1, 270, 520, -1), ikRamo(1, 330, 520, 1));   // as mãos juntas no peito SEM o pão (X2: a isenção é só de quem segura)
