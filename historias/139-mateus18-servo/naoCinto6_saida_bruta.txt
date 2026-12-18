@@ -1,0 +1,7 @@
+04 setenta         10.70–11.37 (0.67 s)  ← PLANO CURTO  [altura mín. 40%]
+   1º: jesus[-0.66,0.66] alt 70%
+   últ: jesus[-0.67,0.67] alt 71%
+   ✗ 11.00 PALMA de jesus na cabeça/barba (ponta dos dedos em v 477 < 484) | 11.00 MÃO direita de jesus a 2.9% do contorno da própria cabeça/barba (< 3%) | 11.00 MÃO direita de jesus SALTA 23.0% da largura num quadro (> 5%: regra 2) | 11.00 NÃO com a mão direita de jesus ERGUIDA (v 541.00 < 560: lê aceno/"oi") | 11.03 PALMA de jesus na cabeça/barba (ponta dos dedos em v 477 < 484) | 11.03 NÃO com a mão direita de jesus ERGUIDA (v 541.00 < 560: lê aceno/"oi") | 11.07 PALMA de jesus na cabeça/barba (ponta dos dedos em v 477 < 484) | 11.07 NÃO com a mão direita de jesus ERGUIDA (v 541.00 < 560: lê aceno/"oi") | 11.10 PALMA de jesus na cabeça/barba (ponta dos dedos em v 477 < 484) | 11.10 NÃO com a mão direita de jesus ERGUIDA (v 541.00 < 560: lê aceno/"oi") | 11.13 PALMA de jesus na cabeça/barba (ponta dos dedos em v 477 < 484) | 11.13 NÃO com a mão direita de jesus ERGUIDA (v 541.00 < 560: lê aceno/"oi") | 11.17 PALMA de jesus na cabeça/barba (ponta dos dedos em v 477 < 484) | 11.17 NÃO com a mão direita de jesus ERGUIDA (v 541.00 < 560: lê aceno/"oi") | 11.20 MÃO direita de jesus SALTA 23.1% da largura num quadro (> 5%: regra 2) | PLANO CURTO
+objetos: nenhum cartão dentro de objeto
+olhos fechados: nenhum trecho > 2 s fora de oração
+TOTAL de quadros com problema: 16

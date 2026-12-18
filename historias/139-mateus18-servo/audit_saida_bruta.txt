@@ -1,0 +1,73 @@
+01 estrada         0.00–2.57 (2.57 s)  [altura mín. 30%]
+   1º: pedro[-0.75,-0.00] alt 40% jesus[0.00,0.75] alt 40%
+   últ: pedro[-0.80,-0.00] alt 42% jesus[0.00,0.80] alt 42%
+02 engasgado       2.57–5.47 (2.90 s)  [altura mín. 40%]
+   1º: pedro[-0.65,0.65] alt 69%
+   últ: pedro[-0.69,0.69] alt 73%
+03 pergunta        5.47–9.67 (4.20 s)  [altura mín. 30%]
+   1º: pedro[-0.79,0.01] alt 42% jesus[-0.01,0.76] alt 41%
+   últ: pedro[-0.82,0.01] alt 44% jesus[-0.01,0.80] alt 43%
+04 setenta         9.67–13.63 (3.97 s)  [altura mín. 40%]
+   1º: jesus[-0.65,0.65] alt 69%
+   últ: jesus[-0.69,0.69] alt 73%
+05 comparacao      13.63–15.67 (2.03 s)  [altura mín. 30%]
+   1º: pedro[-0.77,0.00] alt 41% jesus[-0.00,0.79] alt 42%
+   últ: pedro[-0.80,0.00] alt 43% jesus[-0.00,0.82] alt 43%
+06 rei             15.67–17.20 (1.53 s)  [altura mín. 30%]
+   1º: rei[-0.65,0.05] alt 42%
+   últ: rei[-0.69,0.06] alt 44%
+07 servo           17.20–20.40 (3.20 s)  [altura mín. 40%]
+   1º: servo[-0.51,0.80] alt 69%
+   últ: servo[-0.53,0.84] alt 72%
+08 ordena          20.40–24.17 (3.77 s)  [altura mín. 25%]
+   1º: servo[-0.84,-0.30] alt 28% rei[-0.07,0.45] alt 31%
+   últ: servo[-0.86,-0.31] alt 29% rei[-0.07,0.47] alt 32%
+09 ajoelha         24.17–28.20 (4.03 s)  [altura mín. 25%]
+   1º: servo[-0.92,0.05] alt 35% rei[-0.18,0.66] alt 38%
+   últ: servo[-0.90,0.05] alt 26% rei[-0.18,0.67] alt 39%
+10 compaixao       28.20–30.37 (2.17 s)  [altura mín. 40%]
+   1º: rei[-0.85,0.24] alt 49%
+   últ: rei[-0.87,0.25] alt 50%
+11 levanta         30.37–31.37 (1.00 s)  [altura mín. 30%]
+   1º: servo[-0.48,0.83] alt 36%
+   últ: servo[-0.53,0.92] alt 53%
+12 perdoa          31.37–33.27 (1.90 s)  [altura mín. 40%]
+   1º: rei[-0.90,0.18] alt 44%
+   últ: rei[-0.92,0.18] alt 45%
+13 encontra        33.27–36.77 (3.50 s)  [altura mín. 25%]
+   1º: servo[-0.98,-0.36] alt 33% colega[0.35,0.97] alt 36%
+   últ: servo[-0.19,0.43] alt 33% colega[0.35,0.97] alt 36%
+14 cobra           36.77–39.97 (3.20 s)  [altura mín. 30%]
+   1º: servo[-0.91,0.06] alt 51% colega[-0.06,0.86] alt 54%
+   últ: servo[-0.94,0.06] alt 53% colega[-0.06,0.90] alt 56%
+15 paciencia       39.97–42.40 (2.43 s)  [altura mín. 40%]
+   1º: colega[-0.65,0.65] alt 76%
+   últ: colega[-0.68,0.68] alt 79%
+16 prender         42.40–44.47 (2.07 s)  [altura mín. 40%]
+   1º: servo[-0.85,0.43] alt 68%
+   últ: servo[-0.89,0.44] alt 70%
+17 veem            44.47–45.47 (1.00 s)  [altura mín. 30%]
+   1º: s1[-0.79,0.03] alt 43% s2[-0.03,0.82] alt 45%
+   últ: s1[-0.82,0.03] alt 45% s2[-0.03,0.84] alt 46%
+18 escolta         45.47–46.47 (1.00 s)  [altura mín. 30%]
+   1º: colega[-0.96,-0.37] alt 35% guarda[-0.30,0.29] alt 34%
+   últ: colega[-0.28,0.31] alt 35% guarda[0.37,0.97] alt 34%
+19 contam          46.47–48.57 (2.10 s)  [altura mín. 25%]
+   1º: s2[-0.95,-0.44] alt 27% s1[-0.50,-0.00] alt 26% rei[0.11,0.58] alt 28%
+   últ: s2[-0.96,-0.45] alt 27% s1[-0.50,-0.00] alt 26% rei[0.11,0.59] alt 28%
+20 perdoei         48.57–52.47 (3.90 s)  [altura mín. 25%]
+   1º: servo[-0.93,-0.07] alt 31% rei[-0.16,0.59] alt 34%
+   últ: servo[-0.94,-0.07] alt 32% rei[-0.16,0.59] alt 34%
+21 entrega         52.47–53.97 (1.50 s)  [altura mín. 40%]
+   1º: rei[-0.93,0.15] alt 48%
+   últ: rei[-0.95,0.15] alt 50%
+22 sai             53.97–56.67 (2.70 s)  [altura mín. 30%]
+   1º: servo[0.27,0.87] alt 32%
+   últ: servo[-0.60,-0.00] alt 32%
+23 fim             56.67–62.27 (5.60 s)  [altura mín. 30%]
+   1º: pedro[-0.81,-0.00] alt 42% jesus[0.00,0.80] alt 42%
+   últ: pedro[-0.85,-0.00] alt 44% jesus[0.00,0.84] alt 44%
+objetos: nenhum cartão dentro de objeto
+objeto-chave (menor altura por plano): 12 perdoa o rolo 14%
+olhos fechados: nenhum trecho > 2 s fora de oração
+OK: nenhum nomeado cortado ou bloqueado; planos conferidos
