@@ -1,0 +1,3 @@
+3be482c4ea4caac1a95bd8c368a1f6b4
+quadros com céu medido 1276 de 1363 | azul: menor max−min 88.1 em 36.03 s faixa 35% lum 169 | dourado: menor max−min 50.5 em 39.93 s faixa 5% lum 42 | faixas cinza 0 | quadros com branco estourado junto ao céu (≥60 px) 0 | maior 3 px em 40.60 s [64,194,255,252,237,251]
+FRANJA NEUTRA em resolução cheia (corridas ≥ 3 px junto ao céu): quadros que acusam (≥ 1500 px) 0 de 1363 | maior 326 px em 35.53 s, faixa [x0,y,largura] [872,758,18]

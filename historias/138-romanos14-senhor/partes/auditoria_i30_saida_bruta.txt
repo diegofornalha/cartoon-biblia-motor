@@ -1,0 +1,56 @@
+98d618a713ae2c595fbca6e140cbecc8
+01 escreve         0.00–3.97 (3.97 s)  [altura mín. 40%]
+   1º: paulo[-0.69,0.20] alt 41%
+   últ: paulo[-0.74,0.21] alt 45%
+02 sozinho         3.97–7.47 (3.50 s)  [altura mín. 25%]
+   1º: vizinha[-0.94,-0.40] alt 28% fiel[-0.45,0.08] alt 28% sozinho[0.42,0.95] alt 27%
+   últ: vizinha[-0.95,-0.41] alt 28% fiel[-0.46,0.08] alt 28% sozinho[0.43,0.98] alt 28%
+03 manda           7.47–8.90 (1.43 s)  [altura mín. 40%]
+   1º: paulo[-0.80,0.24] alt 55%
+   últ: paulo[-0.85,0.24] alt 57%
+04 vem             8.90–12.27 (3.37 s)  [altura mín. 25%]
+   1º: vizinha[-0.95,-0.41] alt 28% fiel[-0.46,0.08] alt 28% sozinho[0.43,0.98] alt 28%
+   últ: vizinha[-0.95,-0.41] alt 28% fiel[-0.09,0.45] alt 28% sozinho[0.43,0.98] alt 28%
+05 rodeio          12.27–14.47 (2.20 s)  [altura mín. 40%]
+   1º: paulo[-0.89,0.20] alt 58%
+   últ: paulo[-0.94,0.22] alt 61%
+06 vive            14.47–16.60 (2.13 s)  [altura mín. 25%]
+   1º: crianca[-0.75,-0.19] alt 29% povo2[0.16,0.94] alt 40%
+   últ: crianca[-0.25,0.30] alt 28% povo2[0.16,0.94] alt 40%
+07 anciao          16.60–18.47 (1.87 s)  [altura mín. 40%]
+   1º: povo1[-0.86,0.09] alt 50% moco[-0.09,0.88] alt 51%
+   últ: povo1[-0.90,0.09] alt 52% moco[-0.09,0.92] alt 53%
+08 linha           18.47–20.57 (2.10 s)  [altura mín. 20%]
+   1º: crianca[-0.86,-0.46] alt 21% povo2[-0.57,-0.02] alt 29% povo1[-0.05,0.50] alt 29% moco[0.40,0.97] alt 30%
+   últ: crianca[-0.89,-0.48] alt 21% povo2[-0.58,-0.02] alt 30% povo1[-0.05,0.51] alt 30% moco[0.41,0.99] alt 30%
+09 crava           20.57–22.40 (1.83 s)  [altura mín. 40%]
+   1º: paulo[-0.69,0.24] alt 43%
+   últ: paulo[-0.74,0.25] alt 46%
+10 pertence        22.40–25.30 (2.90 s)  [altura mín. 25%]
+   1º: crianca[-0.96,-0.40] alt 26% povo2[-0.59,0.19] alt 38% povo1[0.12,0.94] alt 39%
+   últ: crianca[-0.98,-0.41] alt 27% povo2[-0.60,0.19] alt 39% povo1[0.13,0.96] alt 40%
+11 pera            25.30–28.60 (3.30 s)  [altura mín. 40%]
+   1º: sozinho[-0.04,0.88] alt 48% fiel[-0.93,-0.02] alt 48%
+   últ: sozinho[-0.04,0.92] alt 50% fiel[-0.99,-0.02] alt 50%
+12 ate             28.60–33.40 (4.80 s)  [altura mín. 40%]
+   1º: paulo[-0.78,0.16] alt 50%
+   últ: paulo[-0.86,0.17] alt 54%
+13 cristo          33.40–36.43 (3.03 s)  [altura mín. 40%]
+   1º: jesus[-0.55,0.55] alt 58%
+   últ: jesus[-0.61,0.61] alt 64%
+14 senhor          36.43–38.40 (1.97 s)  [altura mín. 30%]
+   1º: jesus[-0.37,0.37] alt 40%
+   últ: jesus[-0.39,0.39] alt 41%
+15 silencio        38.40–41.27 (2.87 s)  [altura mín. 40%]
+   1º: paulo[-0.60,0.17] alt 40%
+   últ: paulo[-0.65,0.19] alt 44%
+16 junta           41.27–44.30 (3.03 s)  [altura mín. 25%]
+   1º: vizinha[-0.93,-0.38] alt 28% fiel[-0.07,0.45] alt 27% sozinho[0.42,0.95] alt 27%
+   últ: vizinha[-0.93,-0.38] alt 28% fiel[-0.43,0.09] alt 27% sozinho[0.02,0.54] alt 27%
+17 sereno          44.30–45.43 (1.13 s)  [altura mín. 40%]
+   1º: paulo[-0.83,0.14] alt 52%
+   últ: paulo[-0.86,0.14] alt 53%
+objetos: nenhum cartão dentro de objeto
+olhos fechados: nenhum trecho > 2 s fora de oração
+OK: nenhum nomeado cortado ou bloqueado; planos conferidos
+exit 0
