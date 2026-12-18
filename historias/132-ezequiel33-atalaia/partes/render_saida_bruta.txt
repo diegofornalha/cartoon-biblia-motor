@@ -1,0 +1,5 @@
+done /Users/meu-box/Desktop/vídeos/motor/historias/132-ezequiel33-atalaia/out/video.mp4 1440 frames 60s
+video,48.000000,
+audio,47.990000
+→ /Users/meu-box/Desktop/vídeos/video/v133/129_profecia-de-ezequiel-33-7-9_cartoon.mp4
+md5 main.js no render: facaa70b29a149a408fbd1c237093185
