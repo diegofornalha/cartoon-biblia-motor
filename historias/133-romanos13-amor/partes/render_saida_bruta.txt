@@ -1,0 +1,6 @@
+done /Users/meu-box/Desktop/vídeos/motor/historias/133-romanos13-amor/out/video.mp4 1166 frames 34s
+video,38.866667,
+audio,38.858005
+→ /Users/meu-box/Desktop/vídeos/video/v134/130_carta-de-sao-paulo-aos-romanos-13-8-10_cartoon.mp4
+exit 0
+0698e28269556cc5be6fdb0b815895d5

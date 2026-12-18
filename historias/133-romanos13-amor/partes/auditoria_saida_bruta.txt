@@ -1,0 +1,48 @@
+01 escreve         0.00–3.27 (3.27 s)  [altura mín. 40%]
+   1º: paulo[-0.61,0.20] alt 42%
+   últ: paulo[-0.70,0.22] alt 47%
+02 galera          3.27–6.17 (2.90 s)  [altura mín. 25%]
+   1º: pobre[-0.89,-0.40] alt 25% vizinha[-0.46,0.03] alt 25% fiel[-0.03,0.46] alt 26% moco[0.40,0.89] alt 26%
+   últ: pobre[-0.94,-0.42] alt 27% vizinha[-0.48,0.03] alt 27% fiel[-0.03,0.48] alt 27% moco[0.41,0.93] alt 27%
+03 manda           6.17–7.53 (1.37 s)  [altura mín. 40%]
+   1º: paulo[-0.79,0.26] alt 55%
+   últ: paulo[-0.84,0.26] alt 58%
+04 devolve         7.53–9.37 (1.83 s)  [altura mín. 40%]
+   1º: fiel[-0.93,0.05] alt 51% moco[-0.05,0.91] alt 50%
+   últ: fiel[-0.96,0.05] alt 53% moco[-0.05,0.94] alt 52%
+05 amor            9.37–10.73 (1.37 s)  [altura mín. 40%]
+   1º: vizinha[-0.94,-0.00] alt 49% pobre[0.00,0.94] alt 49%
+   últ: vizinha[-0.97,-0.00] alt 50% pobre[0.00,0.97] alt 50%
+06 continua        10.73–13.93 (3.20 s)  [altura mín. 40%]
+   1º: paulo[-0.73,0.22] alt 44%
+   últ: paulo[-0.78,0.23] alt 47%
+07 lei             13.93–15.87 (1.93 s)
+   1º: 
+   últ: 
+08 pera            15.87–19.20 (3.33 s)  [altura mín. 40%]
+   1º: povo1[-0.09,0.88] alt 42%
+   últ: povo1[-0.13,0.89] alt 45%
+09 lista           19.20–23.27 (4.07 s)  [altura mín. 40%]
+   1º: paulo[-0.88,0.17] alt 56%
+   últ: paulo[-0.92,0.18] alt 58%
+10 acolhe          23.27–26.90 (3.63 s)  [altura mín. 40%]
+   1º: povo1[-0.83,0.08] alt 48% fiel[-0.08,0.85] alt 49%
+   últ: povo1[-0.88,0.08] alt 51% fiel[-0.09,0.89] alt 52%
+11 corta           26.90–29.40 (2.50 s)  [altura mín. 40%]
+   1º: paulo[-0.75,0.27] alt 53%
+   últ: paulo[-0.81,0.28] alt 57%
+12 agua            29.40–31.47 (2.07 s)  [altura mín. 40%]
+   1º: vizinha[-0.92,-0.00] alt 48% moco[0.00,0.92] alt 48%
+   últ: vizinha[-0.96,-0.00] alt 50% moco[0.00,0.96] alt 50%
+13 ficha           31.47–34.77 (3.30 s)  [altura mín. 40%]
+   1º: paulo[-0.60,0.18] alt 41%
+   últ: paulo[-0.66,0.20] alt 45%
+14 juntos          34.77–36.57 (1.80 s)  [altura mín. 25%]
+   1º: pobre[-0.91,-0.41] alt 26% vizinha[-0.46,0.03] alt 26% fiel[-0.03,0.46] alt 26% moco[0.40,0.89] alt 26%
+   últ: pobre[-0.95,-0.43] alt 27% vizinha[-0.49,0.03] alt 27% fiel[-0.03,0.48] alt 27% moco[0.42,0.94] alt 27%
+15 encaixa         36.57–38.87 (2.30 s)  [altura mín. 40%]
+   1º: paulo[-0.75,0.23] alt 52%
+   últ: paulo[-0.80,0.25] alt 56%
+objetos: nenhum cartão dentro de objeto
+olhos fechados: nenhum trecho > 2 s fora de oração
+OK: nenhum nomeado cortado ou bloqueado; planos conferidos

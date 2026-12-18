@@ -1,0 +1,604 @@
+{
+"timestamps": [
+{
+"word": "paulo",
+"start": 0.06,
+"end": 0.31
+},
+{
+"word": "tá",
+"start": 0.31,
+"end": 0.37
+},
+{
+"word": "ali",
+"start": 0.37,
+"end": 0.53
+},
+{
+"word": "escrevendo",
+"start": 0.53,
+"end": 1.06
+},
+{
+"word": "pros",
+"start": 1.06,
+"end": 1.27
+},
+{
+"word": "romanos,",
+"start": 1.27,
+"end": 1.64
+},
+{
+"word": "tipo",
+"start": 1.81,
+"end": 2.13
+},
+{
+"word": "com",
+"start": 2.24,
+"end": 2.4
+},
+{
+"word": "a",
+"start": 2.4,
+"end": 2.46
+},
+{
+"word": "cabeça",
+"start": 2.46,
+"end": 2.86
+},
+{
+"word": "a",
+"start": 2.86,
+"end": 2.92
+},
+{
+"word": "mil,",
+"start": 2.92,
+"end": 3.25
+},
+{
+"word": "tentando",
+"start": 3.26,
+"end": 3.63
+},
+{
+"word": "alinhar",
+"start": 3.63,
+"end": 4.0
+},
+{
+"word": "a",
+"start": 4.0,
+"end": 4.03
+},
+{
+"word": "vida",
+"start": 4.01,
+"end": 4.08
+},
+{
+"word": "da",
+"start": 4.08,
+"end": 4.22
+},
+{
+"word": "galera",
+"start": 4.22,
+"end": 4.65
+},
+{
+"word": "sem",
+"start": 4.65,
+"end": 4.86
+},
+{
+"word": "virar",
+"start": 4.86,
+"end": 5.23
+},
+{
+"word": "sermão",
+"start": 5.23,
+"end": 5.63
+},
+{
+"word": "chato.",
+"start": 5.63,
+"end": 6.003
+},
+{
+"word": "aí",
+"start": 6.308,
+"end": 6.38
+},
+{
+"word": "ele",
+"start": 6.38,
+"end": 6.59
+},
+{
+"word": "chega",
+"start": 6.59,
+"end": 6.94
+},
+{
+"word": "e",
+"start": 6.94,
+"end": 7.01
+},
+{
+"word": "manda:",
+"start": 7.01,
+"end": 7.36
+},
+{
+"word": "\"não",
+"start": 7.621,
+"end": 7.71
+},
+{
+"word": "fica",
+"start": 7.71,
+"end": 7.99
+},
+{
+"word": "devendo",
+"start": 7.99,
+"end": 8.48
+},
+{
+"word": "nada",
+"start": 8.48,
+"end": 8.76
+},
+{
+"word": "pra",
+"start": 8.76,
+"end": 8.97
+},
+{
+"word": "ninguém...",
+"start": 8.97,
+"end": 9.298
+},
+{
+"word": "só",
+"start": 9.76,
+"end": 9.91
+},
+{
+"word": "amor,",
+"start": 9.91,
+"end": 10.21
+},
+{
+"word": "tá?\"",
+"start": 10.36,
+"end": 10.44
+},
+{
+"word": "e",
+"start": 10.76,
+"end": 10.82
+},
+{
+"word": "ele",
+"start": 10.82,
+"end": 11.07
+},
+{
+"word": "continua,",
+"start": 11.07,
+"end": 11.53
+},
+{
+"word": "bem",
+"start": 11.66,
+"end": 11.85
+},
+{
+"word": "direto:",
+"start": 11.85,
+"end": 12.24
+},
+{
+"word": "\"porque",
+"start": 12.519,
+"end": 12.76
+},
+{
+"word": "quem",
+"start": 12.76,
+"end": 13.02
+},
+{
+"word": "ama",
+"start": 13.02,
+"end": 13.21
+},
+{
+"word": "o",
+"start": 13.21,
+"end": 13.28
+},
+{
+"word": "próximo,",
+"start": 13.28,
+"end": 13.72
+},
+{
+"word": "pronto,",
+"start": 13.956,
+"end": 14.24
+},
+{
+"word": "já",
+"start": 14.37,
+"end": 14.5
+},
+{
+"word": "cumpriu",
+"start": 14.54,
+"end": 14.94
+},
+{
+"word": "a",
+"start": 14.94,
+"end": 15.02
+},
+{
+"word": "lei",
+"start": 15.02,
+"end": 15.19
+},
+{
+"word": "inteira\".",
+"start": 15.19,
+"end": 15.64
+},
+{
+"word": "alguém",
+"start": 15.988,
+"end": 16.31
+},
+{
+"word": "deve",
+"start": 16.31,
+"end": 16.58
+},
+{
+"word": "ficar",
+"start": 16.58,
+"end": 16.93
+},
+{
+"word": "tipo:",
+"start": 16.93,
+"end": 17.145
+},
+{
+"word": "\"pera,",
+"start": 17.31,
+"end": 17.56
+},
+{
+"word": "e",
+"start": 17.7,
+"end": 17.76
+},
+{
+"word": "os",
+"start": 17.851,
+"end": 17.89
+},
+{
+"word": "mandamentos",
+"start": 17.89,
+"end": 18.63
+},
+{
+"word": "todos?\"",
+"start": 18.63,
+"end": 18.96
+},
+{
+"word": "e",
+"start": 19.24,
+"end": 19.31
+},
+{
+"word": "ele:",
+"start": 19.321,
+"end": 19.55
+},
+{
+"word": "\"não",
+"start": 19.69,
+"end": 19.743
+},
+{
+"word": "adulterar,",
+"start": 19.953,
+"end": 20.61
+},
+{
+"word": "não",
+"start": 20.76,
+"end": 20.99
+},
+{
+"word": "matar,",
+"start": 20.99,
+"end": 21.38
+},
+{
+"word": "não",
+"start": 21.53,
+"end": 21.76
+},
+{
+"word": "furtar,",
+"start": 21.76,
+"end": 22.22
+},
+{
+"word": "não",
+"start": 22.5,
+"end": 22.63
+},
+{
+"word": "cobiçar...",
+"start": 22.63,
+"end": 23.08
+},
+{
+"word": "tudo",
+"start": 23.52,
+"end": 23.83
+},
+{
+"word": "isso",
+"start": 23.83,
+"end": 24.1
+},
+{
+"word": "se",
+"start": 24.1,
+"end": 24.24
+},
+{
+"word": "resume",
+"start": 24.24,
+"end": 24.68
+},
+{
+"word": "em:",
+"start": 24.68,
+"end": 24.82
+},
+{
+"word": "'ama",
+"start": 24.89,
+"end": 25.11
+},
+{
+"word": "o",
+"start": 25.11,
+"end": 25.17
+},
+{
+"word": "próximo",
+"start": 25.17,
+"end": 25.69
+},
+{
+"word": "como",
+"start": 25.69,
+"end": 25.98
+},
+{
+"word": "você",
+"start": 25.98,
+"end": 26.27
+},
+{
+"word": "se",
+"start": 26.27,
+"end": 26.41
+},
+{
+"word": "ama'\".",
+"start": 26.41,
+"end": 26.778
+},
+{
+"word": "e",
+"start": 27.055,
+"end": 27.085
+},
+{
+"word": "não",
+"start": 27.07,
+"end": 27.31
+},
+{
+"word": "é",
+"start": 27.31,
+"end": 27.35
+},
+{
+"word": "amor",
+"start": 27.35,
+"end": 27.66
+},
+{
+"word": "de",
+"start": 27.66,
+"end": 27.77
+},
+{
+"word": "discurso,",
+"start": 27.77,
+"end": 28.33
+},
+{
+"word": "não;",
+"start": 28.33,
+"end": 28.474
+},
+{
+"word": "ele",
+"start": 28.67,
+"end": 28.93
+},
+{
+"word": "corta:",
+"start": 28.93,
+"end": 29.24
+},
+{
+"word": "\"amor",
+"start": 29.54,
+"end": 29.79
+},
+{
+"word": "não",
+"start": 29.79,
+"end": 30.03
+},
+{
+"word": "faz",
+"start": 30.03,
+"end": 30.27
+},
+{
+"word": "mal",
+"start": 30.27,
+"end": 30.51
+},
+{
+"word": "pro",
+"start": 30.51,
+"end": 30.75
+},
+{
+"word": "próximo\".",
+"start": 30.75,
+"end": 31.289
+},
+{
+"word": "no",
+"start": 31.63,
+"end": 31.69
+},
+{
+"word": "fim,",
+"start": 31.69,
+"end": 31.88
+},
+{
+"word": "fica",
+"start": 32.01,
+"end": 32.27
+},
+{
+"word": "esse",
+"start": 32.27,
+"end": 32.57
+},
+{
+"word": "clima",
+"start": 32.57,
+"end": 32.85
+},
+{
+"word": "meio",
+"start": 32.85,
+"end": 33.11
+},
+{
+"word": "silencioso",
+"start": 33.11,
+"end": 33.75
+},
+{
+"word": "de",
+"start": 33.75,
+"end": 33.88
+},
+{
+"word": "cair",
+"start": 33.88,
+"end": 34.13
+},
+{
+"word": "a",
+"start": 34.13,
+"end": 34.19
+},
+{
+"word": "ficha:",
+"start": 34.19,
+"end": 34.51
+},
+{
+"word": "se",
+"start": 34.881,
+"end": 34.93
+},
+{
+"word": "tem",
+"start": 34.93,
+"end": 35.12
+},
+{
+"word": "amor",
+"start": 35.12,
+"end": 35.38
+},
+{
+"word": "de",
+"start": 35.38,
+"end": 35.51
+},
+{
+"word": "verdade,",
+"start": 35.51,
+"end": 35.97
+},
+{
+"word": "o",
+"start": 36.1,
+"end": 36.16
+},
+{
+"word": "resto",
+"start": 36.16,
+"end": 36.55
+},
+{
+"word": "começa",
+"start": 36.55,
+"end": 36.93
+},
+{
+"word": "a",
+"start": 36.93,
+"end": 36.96
+},
+{
+"word": "se",
+"start": 36.94,
+"end": 37.07
+},
+{
+"word": "encaixar.",
+"start": 37.07,
+"end": 37.59
+}
+]
+}
