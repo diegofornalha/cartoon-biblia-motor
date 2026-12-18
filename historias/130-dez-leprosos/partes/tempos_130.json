@@ -1,0 +1,916 @@
+{
+"timestamps": [
+{
+"word": "jesus",
+"start": 0.04,
+"end": 0.29,
+"json": 0.0
+},
+{
+"word": "tá",
+"start": 0.29,
+"end": 0.52,
+"json": 0.357
+},
+{
+"word": "só",
+"start": 0.52,
+"end": 0.63,
+"json": 0.535
+},
+{
+"word": "seguindo",
+"start": 0.63,
+"end": 1.09,
+"json": 0.714
+},
+{
+"word": "viagem",
+"start": 1.09,
+"end": 1.43,
+"json": 1.249
+},
+{
+"word": "pra",
+"start": 1.43,
+"end": 1.66,
+"json": 1.666
+},
+{
+"word": "jerusalém,",
+"start": 1.66,
+"end": 2.16,
+"json": 1.904
+},
+{
+"word": "atravessando",
+"start": 2.444,
+"end": 3.02,
+"json": 2.558
+},
+{
+"word": "ali",
+"start": 3.02,
+"end": 3.18,
+"json": 3.332
+},
+{
+"word": "entre",
+"start": 3.18,
+"end": 3.46,
+"json": 3.57
+},
+{
+"word": "a",
+"start": 3.46,
+"end": 3.51,
+"json": 3.926
+},
+{
+"word": "galileia",
+"start": 3.51,
+"end": 4.0,
+"json": 4.045
+},
+{
+"word": "e",
+"start": 4.0,
+"end": 4.09,
+"json": 4.581
+},
+{
+"word": "a",
+"start": 4.09,
+"end": 4.2,
+"json": 4.7
+},
+{
+"word": "samaria,",
+"start": 4.2,
+"end": 4.783,
+"json": 4.819
+},
+{
+"word": "vida",
+"start": 5.12,
+"end": 5.32,
+"json": 5.354
+},
+{
+"word": "andando",
+"start": 5.32,
+"end": 5.66,
+"json": 5.652
+},
+{
+"word": "normal.",
+"start": 5.66,
+"end": 5.884,
+"json": 6.128
+},
+{
+"word": "aí",
+"start": 6.192,
+"end": 6.26,
+"json": 6.604
+},
+{
+"word": "ele",
+"start": 6.26,
+"end": 6.46,
+"json": 6.782
+},
+{
+"word": "entra",
+"start": 6.46,
+"end": 6.82,
+"json": 7.02
+},
+{
+"word": "numa",
+"start": 6.82,
+"end": 7.1,
+"json": 7.377
+},
+{
+"word": "aldeia",
+"start": 7.1,
+"end": 7.52,
+"json": 7.675
+},
+{
+"word": "e",
+"start": 7.52,
+"end": 7.59,
+"json": 8.091
+},
+{
+"word": "de",
+"start": 7.59,
+"end": 7.73,
+"json": 8.21
+},
+{
+"word": "longe,",
+"start": 7.73,
+"end": 8.08,
+"json": 8.388
+},
+{
+"word": "aparecem",
+"start": 8.08,
+"end": 8.67,
+"json": 8.805
+},
+{
+"word": "dez",
+"start": 8.67,
+"end": 8.85,
+"json": 9.34
+},
+{
+"word": "leprosos",
+"start": 8.85,
+"end": 9.41,
+"json": 9.578
+},
+{
+"word": "parados",
+"start": 9.41,
+"end": 9.9,
+"json": 10.114
+},
+{
+"word": "lá,",
+"start": 9.9,
+"end": 10.04,
+"json": 10.59
+},
+{
+"word": "gritando",
+"start": 10.18,
+"end": 10.74,
+"json": 10.828
+},
+{
+"word": "tipo:",
+"start": 10.74,
+"end": 11.06,
+"json": 11.363
+},
+{
+"word": "“jesus,",
+"start": 11.394,
+"end": 11.92,
+"json": 11.72
+},
+{
+"word": "mestre,",
+"start": 12.32,
+"end": 12.98,
+"json": 12.2
+},
+{
+"word": "tem",
+"start": 13.32,
+"end": 13.48,
+"json": 13.0
+},
+{
+"word": "compaixão",
+"start": 13.48,
+"end": 13.95,
+"json": 13.06
+},
+{
+"word": "da",
+"start": 13.95,
+"end": 14.04,
+"json": 13.64
+},
+{
+"word": "gente!”.",
+"start": 14.04,
+"end": 14.3,
+"json": 13.78
+},
+{
+"word": "e",
+"start": 14.596,
+"end": 14.63,
+"json": 14.6
+},
+{
+"word": "ele",
+"start": 14.63,
+"end": 14.85,
+"json": 14.66
+},
+{
+"word": "nem",
+"start": 14.85,
+"end": 15.07,
+"json": 14.78
+},
+{
+"word": "chega",
+"start": 15.07,
+"end": 15.44,
+"json": 14.98
+},
+{
+"word": "perto,",
+"start": 15.44,
+"end": 15.81,
+"json": 15.2
+},
+{
+"word": "só",
+"start": 15.95,
+"end": 16.1,
+"json": 15.92
+},
+{
+"word": "olha",
+"start": 16.1,
+"end": 16.4,
+"json": 16.16
+},
+{
+"word": "e",
+"start": 16.4,
+"end": 16.47,
+"json": 16.46
+},
+{
+"word": "manda",
+"start": 16.47,
+"end": 16.84,
+"json": 16.66
+},
+{
+"word": "direto:",
+"start": 16.84,
+"end": 17.28,
+"json": 16.86
+},
+{
+"word": "“vão",
+"start": 17.602,
+"end": 17.74,
+"json": 17.54
+},
+{
+"word": "se",
+"start": 17.74,
+"end": 17.86,
+"json": 17.74
+},
+{
+"word": "mostrar",
+"start": 17.86,
+"end": 18.29,
+"json": 17.88
+},
+{
+"word": "pros",
+"start": 18.29,
+"end": 18.65,
+"json": 18.22
+},
+{
+"word": "sacerdotes”.",
+"start": 18.65,
+"end": 19.206,
+"json": 18.38
+},
+{
+"word": "eles",
+"start": 19.529,
+"end": 19.75,
+"json": 19.4
+},
+{
+"word": "vão,",
+"start": 19.75,
+"end": 19.95,
+"json": 19.66
+},
+{
+"word": "obedecendo,",
+"start": 20.11,
+"end": 20.75,
+"json": 20.14
+},
+{
+"word": "e",
+"start": 20.88,
+"end": 20.924,
+"json": 21.08
+},
+{
+"word": "no",
+"start": 21.062,
+"end": 21.092,
+"json": 21.12
+},
+{
+"word": "caminho",
+"start": 21.08,
+"end": 21.54,
+"json": 21.2
+},
+{
+"word": "acontece",
+"start": 21.54,
+"end": 22.08,
+"json": 21.5
+},
+{
+"word": "o",
+"start": 22.08,
+"end": 22.14,
+"json": 21.92
+},
+{
+"word": "impossível:",
+"start": 22.14,
+"end": 22.84,
+"json": 22.14
+},
+{
+"word": "enquanto",
+"start": 23.149,
+"end": 23.67,
+"json": 23.1
+},
+{
+"word": "andam,",
+"start": 23.67,
+"end": 24.02,
+"json": 23.36
+},
+{
+"word": "ficam",
+"start": 24.16,
+"end": 24.51,
+"json": 24.02
+},
+{
+"word": "limpos,",
+"start": 24.51,
+"end": 24.93,
+"json": 24.24
+},
+{
+"word": "a",
+"start": 25.07,
+"end": 25.14,
+"json": 24.98
+},
+{
+"word": "lepra",
+"start": 25.14,
+"end": 25.54,
+"json": 25.1
+},
+{
+"word": "some.",
+"start": 25.54,
+"end": 25.78,
+"json": 25.43
+},
+{
+"word": "só",
+"start": 26.135,
+"end": 26.21,
+"json": 26.06
+},
+{
+"word": "que",
+"start": 26.21,
+"end": 26.41,
+"json": 26.24
+},
+{
+"word": "um",
+"start": 26.41,
+"end": 26.54,
+"json": 26.38
+},
+{
+"word": "percebe,",
+"start": 26.54,
+"end": 27.01,
+"json": 26.46
+},
+{
+"word": "volta",
+"start": 27.14,
+"end": 27.48,
+"json": 27.28
+},
+{
+"word": "na",
+"start": 27.48,
+"end": 27.61,
+"json": 27.5
+},
+{
+"word": "hora",
+"start": 27.61,
+"end": 27.88,
+"json": 27.7
+},
+{
+"word": "louvando",
+"start": 27.88,
+"end": 28.47,
+"json": 27.98
+},
+{
+"word": "a",
+"start": 28.47,
+"end": 28.52,
+"json": 28.42
+},
+{
+"word": "deus",
+"start": 28.52,
+"end": 28.74,
+"json": 28.54
+},
+{
+"word": "em",
+"start": 28.74,
+"end": 28.87,
+"json": 28.68
+},
+{
+"word": "voz",
+"start": 28.87,
+"end": 29.07,
+"json": 28.84
+},
+{
+"word": "alta,",
+"start": 29.07,
+"end": 29.34,
+"json": 29.02
+},
+{
+"word": "se",
+"start": 29.47,
+"end": 29.6,
+"json": 29.68
+},
+{
+"word": "joga",
+"start": 29.6,
+"end": 29.86,
+"json": 29.98
+},
+{
+"word": "no",
+"start": 29.86,
+"end": 29.99,
+"json": 30.16
+},
+{
+"word": "chão",
+"start": 29.99,
+"end": 30.24,
+"json": 30.24
+},
+{
+"word": "aos",
+"start": 30.24,
+"end": 30.63,
+"json": 30.46
+},
+{
+"word": "pés",
+"start": 30.63,
+"end": 30.84,
+"json": 30.66
+},
+{
+"word": "de",
+"start": 30.84,
+"end": 30.98,
+"json": 30.92
+},
+{
+"word": "jesus",
+"start": 30.98,
+"end": 31.34,
+"json": 31.04
+},
+{
+"word": "e",
+"start": 31.34,
+"end": 31.41,
+"json": 31.32
+},
+{
+"word": "solta",
+"start": 31.41,
+"end": 31.77,
+"json": 31.52
+},
+{
+"word": "um",
+"start": 31.77,
+"end": 31.91,
+"json": 31.86
+},
+{
+"word": "“obrigado”,",
+"start": 31.98,
+"end": 32.56,
+"json": 32.02
+},
+{
+"word": "e",
+"start": 32.78,
+"end": 32.85,
+"json": 32.56
+},
+{
+"word": "o",
+"start": 32.85,
+"end": 32.914,
+"json": 33.2
+},
+{
+"word": "mais",
+"start": 33.145,
+"end": 33.28,
+"json": 33.28
+},
+{
+"word": "doido",
+"start": 33.28,
+"end": 33.57,
+"json": 33.44
+},
+{
+"word": "é",
+"start": 33.57,
+"end": 33.67,
+"json": 33.82
+},
+{
+"word": "que",
+"start": 33.67,
+"end": 33.86,
+"json": 33.96
+},
+{
+"word": "ele",
+"start": 33.86,
+"end": 34.08,
+"json": 34.016
+},
+{
+"word": "é",
+"start": 34.08,
+"end": 34.15,
+"json": 34.072
+},
+{
+"word": "samaritano.",
+"start": 34.15,
+"end": 34.87,
+"json": 34.1
+},
+{
+"word": "jesus",
+"start": 35.282,
+"end": 35.68,
+"json": 35.12
+},
+{
+"word": "fica",
+"start": 35.68,
+"end": 36.07,
+"json": 35.44
+},
+{
+"word": "tipo:",
+"start": 36.07,
+"end": 36.264,
+"json": 35.7
+},
+{
+"word": "“pera…",
+"start": 36.53,
+"end": 36.819,
+"json": 36.46
+},
+{
+"word": "não",
+"start": 37.157,
+"end": 37.39,
+"json": 37.1
+},
+{
+"word": "eram",
+"start": 37.39,
+"end": 37.77,
+"json": 37.28
+},
+{
+"word": "dez?",
+"start": 37.77,
+"end": 38.06,
+"json": 37.4
+},
+{
+"word": "cadê",
+"start": 38.4,
+"end": 38.63,
+"json": 38.3
+},
+{
+"word": "os",
+"start": 38.63,
+"end": 38.82,
+"json": 38.54
+},
+{
+"word": "outros",
+"start": 38.82,
+"end": 39.12,
+"json": 38.64
+},
+{
+"word": "nove?",
+"start": 39.12,
+"end": 39.302,
+"json": 38.78
+},
+{
+"word": "ninguém",
+"start": 39.563,
+"end": 40.02,
+"json": 39.54
+},
+{
+"word": "voltou,",
+"start": 40.02,
+"end": 40.43,
+"json": 39.86
+},
+{
+"word": "só",
+"start": 40.64,
+"end": 40.79,
+"json": 40.58
+},
+{
+"word": "esse",
+"start": 40.79,
+"end": 41.09,
+"json": 40.7
+},
+{
+"word": "estrangeiro?”.",
+"start": 41.09,
+"end": 41.577,
+"json": 40.92
+},
+{
+"word": "aí",
+"start": 42.299,
+"end": 42.39,
+"json": 42.2
+},
+{
+"word": "ele",
+"start": 42.39,
+"end": 42.66,
+"json": 42.44
+},
+{
+"word": "olha",
+"start": 42.66,
+"end": 42.93,
+"json": 42.58
+},
+{
+"word": "pra",
+"start": 42.93,
+"end": 43.24,
+"json": 42.78
+},
+{
+"word": "esse",
+"start": 43.24,
+"end": 43.55,
+"json": 42.98
+},
+{
+"word": "que",
+"start": 43.55,
+"end": 43.78,
+"json": 43.22
+},
+{
+"word": "voltou",
+"start": 43.78,
+"end": 44.24,
+"json": 43.36
+},
+{
+"word": "e",
+"start": 44.24,
+"end": 44.31,
+"json": 43.8
+},
+{
+"word": "fala:",
+"start": 44.642,
+"end": 44.68,
+"json": 43.94
+},
+{
+"word": "“levanta",
+"start": 44.69,
+"end": 45.22,
+"json": 44.24
+},
+{
+"word": "e",
+"start": 45.22,
+"end": 45.29,
+"json": 45.12
+},
+{
+"word": "vai;",
+"start": 45.29,
+"end": 45.474,
+"json": 45.18
+},
+{
+"word": "tua",
+"start": 45.838,
+"end": 45.9,
+"json": 45.8
+},
+{
+"word": "fé",
+"start": 45.9,
+"end": 46.05,
+"json": 45.92
+},
+{
+"word": "te",
+"start": 46.05,
+"end": 46.2,
+"json": 46.22
+},
+{
+"word": "salvou”.",
+"start": 46.2,
+"end": 46.66,
+"json": 46.34
+},
+{
+"word": "e",
+"start": 47.217,
+"end": 47.247,
+"json": 46.88
+},
+{
+"word": "fica",
+"start": 47.23,
+"end": 47.58,
+"json": 47.26
+},
+{
+"word": "aquele",
+"start": 47.58,
+"end": 47.99,
+"json": 47.48
+},
+{
+"word": "silêncio",
+"start": 47.99,
+"end": 48.491,
+"json": 47.7
+},
+{
+"word": "que",
+"start": 48.623,
+"end": 48.83,
+"json": 48.28
+},
+{
+"word": "pesa:",
+"start": 48.83,
+"end": 49.061,
+"json": 48.42
+},
+{
+"word": "cura",
+"start": 49.442,
+"end": 49.68,
+"json": 49.32
+},
+{
+"word": "aconteceu",
+"start": 49.68,
+"end": 50.32,
+"json": 49.66
+},
+{
+"word": "pra",
+"start": 50.32,
+"end": 50.6,
+"json": 50.04
+},
+{
+"word": "todos,",
+"start": 50.6,
+"end": 50.95,
+"json": 50.24
+},
+{
+"word": "mas",
+"start": 51.09,
+"end": 51.3,
+"json": 51.02
+},
+{
+"word": "gratidão…",
+"start": 51.3,
+"end": 51.87,
+"json": 51.16
+},
+{
+"word": "só",
+"start": 52.0,
+"end": 52.076,
+"json": 52.26
+},
+{
+"word": "um",
+"start": 52.14,
+"end": 52.28,
+"json": 52.52
+},
+{
+"word": "escolhe",
+"start": 52.312,
+"end": 52.77,
+"json": 52.76
+},
+{
+"word": "voltar.",
+"start": 52.77,
+"end": 53.19,
+"json": 53.1
+}
+]
+}
