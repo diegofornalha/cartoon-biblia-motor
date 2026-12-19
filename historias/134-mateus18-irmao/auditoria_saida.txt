@@ -1,0 +1,71 @@
+# audit.mjs (passo padrão 1/30) — main.js md5 b43ff074256a21818228288729dd6a65 — 2026-12-18 16:07
+01 caminho         0.00–2.60 (2.60 s)  [altura mín. 20%]
+   1º: d3[-0.87,-0.45] alt 22% jesus[-0.36,0.03] alt 21% pedro[0.04,0.46] alt 22% d4[0.44,0.85] alt 21%
+   últ: d3[-0.90,-0.47] alt 22% jesus[-0.38,0.03] alt 21% pedro[0.05,0.48] alt 23% d4[0.45,0.87] alt 22%
+02 papo            2.60–7.33 (4.73 s)  [altura mín. 40%]
+   1º: jesus[-0.64,0.64] alt 68%
+   últ: jesus[-0.74,0.74] alt 78%
+03 pecar           7.33–9.23 (1.90 s)  [altura mín. 28%]
+   1º: homem[-0.81,-0.21] alt 31% a3[0.15,0.85] alt 37%
+   últ: homem[-0.80,-0.20] alt 31% a3[0.14,0.86] alt 38%
+04 vai la          9.23–11.20 (1.97 s)  [altura mín. 25%]
+   1º: homem[-0.82,-0.33] alt 26% a3[0.21,0.71] alt 26%
+   últ: homem[-0.25,0.22] alt 25% a3[0.21,0.71] alt 26%
+05 privado         11.20–15.10 (3.90 s)  [altura mín. 30%]
+   1º: homem[-0.61,-0.01] alt 31% a3[-0.01,0.61] alt 33%
+   últ: homem[-0.62,-0.01] alt 32% a3[-0.01,0.62] alt 33%
+06 ganhou          15.10–16.93 (1.83 s)  [altura mín. 38%]
+   1º: homem[-0.72,0.05] alt 41% a3[-0.06,0.79] alt 45%
+   últ: homem[-0.75,0.05] alt 42% a3[-0.05,0.82] alt 46%
+07 completa        16.93–18.73 (1.80 s)  [altura mín. 40%]
+   1º: jesus[-0.80,0.80] alt 85%
+   últ: jesus[-0.82,0.82] alt 87%
+08 testemunhas     18.73–23.87 (5.13 s)  [altura mín. 25%]
+   1º: homem[0.34,0.86] alt 27% anc1[-0.40,0.08] alt 25% d5[-0.84,-0.33] alt 26%
+   últ: homem[0.21,0.74] alt 27% anc1[-0.29,0.21] alt 26% d5[-0.77,-0.24] alt 27%
+10 ignora          23.87–25.97 (2.10 s)  [altura mín. 40%]
+   1º: a3[-0.77,0.77] alt 82%
+   últ: a3[-0.81,0.81] alt 86%
+11 igreja          25.97–28.00 (2.03 s)  [altura mín. 40%]
+   1º: jesus[-0.77,0.77] alt 82%
+   últ: jesus[-0.80,0.80] alt 85%
+12 comunidade      28.00–29.57 (1.57 s)  [altura mín. 20%]
+   1º: anc1[-0.85,-0.29] alt 20% d5[-0.28,0.26] alt 21% homem[0.29,0.87] alt 21%
+   últ: anc1[-0.86,-0.29] alt 21% d5[-0.28,0.26] alt 21% homem[0.29,0.88] alt 21%
+12b convite        29.57–31.00 (1.43 s)  [altura mín. 28%]
+   1º: homem[-0.82,-0.15] alt 35% a3[0.16,0.86] alt 36%
+   últ: homem[-0.83,-0.16] alt 35% a3[0.16,0.86] alt 36%
+13 afasta          31.00–33.13 (2.13 s)  [altura mín. 25%]
+   1º: a3[-0.72,-0.19] alt 27%
+   últ: a3[0.19,0.71] alt 27%
+14 de fora         33.13–34.70 (1.57 s)  [altura mín. 40%]
+   1º: a3[-0.73,0.73] alt 77%
+   últ: a3[-0.76,0.76] alt 81%
+15 serio           34.70–37.00 (2.30 s)  [altura mín. 25%]
+   1º: d3[-0.83,-0.31] alt 27% jesus[-0.30,0.18] alt 25% pedro[0.29,0.80] alt 26%
+   últ: d3[-0.86,-0.32] alt 28% jesus[-0.30,0.19] alt 26% pedro[0.30,0.82] alt 27%
+16 ligar           37.00–39.90 (2.90 s)  [altura mín. 30%]
+   1º: jesus[-0.43,0.43] alt 44%
+   últ: jesus[-0.44,0.44] alt 46%
+17 desligar        39.90–42.73 (2.83 s)  [altura mín. 25%]
+   1º: d3[-0.82,-0.27] alt 28% jesus[-0.31,0.17] alt 26% pedro[0.31,0.82] alt 27%
+   últ: d3[-0.85,-0.29] alt 29% jesus[-0.32,0.18] alt 26% pedro[0.32,0.84] alt 27%
+18 peso            42.73–44.87 (2.13 s)  [altura mín. 40%]
+   1º: pedro[-0.80,0.80] alt 85%
+   últ: pedro[-0.84,0.84] alt 89%
+19 segredo         44.87–47.03 (2.17 s)  [altura mín. 40%]
+   1º: jesus[-0.85,0.85] alt 90%
+   últ: jesus[-0.90,0.90] alt 95%
+20 pedirem         47.03–50.07 (3.03 s)  [altura mín. 30%]
+   1º: pedro[-0.80,0.00] alt 42% d4[0.01,0.75] alt 38%
+   últ: pedro[-0.84,0.01] alt 44% d4[-0.00,0.77] alt 40%
+21 reunidos        50.07–52.93 (2.87 s)  [altura mín. 20%]
+   1º: d3[-0.86,-0.40] alt 22% jesus[-0.35,0.07] alt 21% pedro[0.12,0.56] alt 22% d4[0.49,0.92] alt 21%
+   últ: d3[-0.82,-0.38] alt 21% jesus[-0.44,0.08] alt 26% pedro[0.11,0.53] alt 21% d4[0.46,0.87] alt 20%
+22 meio            52.93–58.50 (5.57 s)  [altura mín. 25%]
+   1º: d3[-0.93,-0.32] alt 28% jesus[-0.47,0.47] alt 43% pedro[0.32,0.93] alt 28%
+   últ: d3[-0.95,-0.33] alt 29% jesus[-0.48,0.48] alt 44% pedro[0.33,0.95] alt 29%
+objetos: nenhum cartão dentro de objeto
+olhos fechados: nenhum trecho > 2 s fora de oração
+OK: nenhum nomeado cortado ou bloqueado; planos conferidos
+# exit 0
