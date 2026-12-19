@@ -1,0 +1,76 @@
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+[page] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+01 coletoria       0.00–3.03 (3.03 s)  [altura mín. 25%]
+   1º: mateus[-0.21,0.65] alt 26%
+   últ: mateus[-0.23,0.69] alt 27%
+02 conta           3.03–6.43 (3.40 s)  [altura mín. 40%]
+   1º: mateus[-0.68,0.71] alt 41%
+   últ: mateus[-0.72,0.75] alt 43%
+03 passa           6.43–8.77 (2.33 s)  [altura mín. 25%]
+   1º: jesus[-0.07,0.77] alt 35% mateus[-0.94,-0.07] alt 26%
+   últ: jesus[-0.08,0.86] alt 37% mateus[-0.94,-0.07] alt 26%
+04 segueme         8.77–10.63 (1.87 s)  [altura mín. 40%]
+   1º: jesus[-0.78,0.78] alt 83%
+   últ: jesus[-0.81,0.81] alt 86%
+05 pera            10.63–12.73 (2.10 s)  [altura mín. 40%]
+   1º: mateus[-0.83,0.77] alt 45%
+   últ: mateus[-0.88,0.80] alt 47%
+06 levanta         12.73–15.57 (2.83 s)  [altura mín. 25%]
+   1º: mateus[-0.73,0.54] alt 38%
+   últ: mateus[-0.67,0.89] alt 57%
+07 vai atras       15.57–16.77 (1.20 s)  [altura mín. 25%]
+   1º: jesus[-0.13,0.38] alt 27% mateus[-0.66,-0.12] alt 28%
+   últ: jesus[0.27,0.82] alt 29% mateus[-0.27,0.30] alt 30%
+08 mesa            16.77–19.00 (2.23 s)  [altura mín. 25%]
+   1º: jesus[-0.64,0.47] alt 31% mateus[0.08,0.91] alt 27%
+   últ: jesus[-0.64,0.47] alt 32% mateus[0.08,0.92] alt 28%
+09 encostam        19.00–21.47 (2.47 s)  [altura mín. 25%]
+   1º: c1[-0.39,0.46] alt 29% c2[-0.69,-0.02] alt 27%
+   últ: c1[-0.03,0.82] alt 29% c2[-0.34,0.34] alt 27%
+10 malvista        21.47–22.40 (0.93 s)  [altura mín. 25%]
+   1º: m1[0.15,0.93] alt 26% c1[-0.59,0.29] alt 25% c2[-0.97,-0.22] alt 26%
+   últ: m1[0.01,0.73] alt 26% c1[-0.59,0.29] alt 25% c2[-0.97,-0.22] alt 26%
+11 sentando        22.40–24.43 (2.03 s)  [altura mín. 25%]
+   1º: c1[-0.52,0.52] alt 36% m1[0.13,0.94] alt 33% c2[-0.94,-0.13] alt 33%
+   últ: c1[-0.52,0.52] alt 28% m1[0.13,0.99] alt 26% c2[-0.99,-0.13] alt 26%
+12 fariseus        24.43–27.47 (3.03 s)  [altura mín. 25%]
+   1º: fa1[-0.57,0.16] alt 28% fa2[0.07,0.83] alt 28%
+   últ: fa1[-0.83,0.03] alt 29% fa2[-0.05,0.83] alt 29%
+13 por que         27.47–30.77 (3.30 s)  [altura mín. 20%]
+   1º: fa1[0.28,0.98] alt 27% jesus[-0.89,-0.06] alt 21% mateus[-0.42,0.23] alt 20%
+   últ: fa1[0.28,0.98] alt 28% jesus[-0.90,-0.06] alt 21% mateus[-0.43,0.23] alt 20%
+14 escuta          30.77–32.97 (2.20 s)  [altura mín. 30%]
+   1º: jesus[-0.56,0.56] alt 31%
+   últ: jesus[-0.57,0.57] alt 31%
+15 medico          32.97–35.07 (2.10 s)  [altura mín. 35%]
+   1º: jesus[-0.38,0.86] alt 39%
+   últ: jesus[-0.38,0.87] alt 39%
+16 contraplano     35.07–36.80 (1.73 s)  [altura mín. 40%]
+   1º: fa1[-0.77,0.77] alt 56%
+   últ: fa1[-0.80,0.80] alt 58%
+17 solta           36.80–38.27 (1.47 s)  [altura mín. 25%]
+   1º: jesus[-0.48,0.48] alt 26%
+   últ: jesus[-0.49,0.49] alt 27%
+18 misericordia    38.27–42.27 (4.00 s)  [altura mín. 35%]
+   1º: jesus[-0.93,0.37] alt 40%
+   últ: jesus[-0.93,0.38] alt 40%
+19 pecadores       42.27–47.00 (4.73 s)  [altura mín. 30%]
+   1º: jesus[-0.55,0.55] alt 30%
+   últ: jesus[-0.56,0.56] alt 31%
+20 ninguem         47.00–49.80 (2.80 s)  [altura mín. 25%]
+   1º: m1[-0.06,0.91] alt 29% c1[-0.96,0.31] alt 31%
+   últ: m1[-0.06,0.91] alt 30% c1[-0.98,0.31] alt 32%
+21 ficar           49.80–51.83 (2.03 s)  [altura mín. 25%]
+   1º: jesus[-0.47,0.47] alt 26%
+   últ: jesus[-0.48,0.48] alt 26%
+22 todos           51.83–52.90 (1.07 s)  [altura mín. 10%]
+   1º: jesus[-0.50,-0.02] alt 11%
+   últ: jesus[-0.51,-0.02] alt 11%
+objetos: nenhum cartão dentro de objeto
+olhos fechados: nenhum trecho > 2 s fora de oração
+OK: nenhum nomeado cortado ou bloqueado; planos conferidos
